@@ -4,7 +4,7 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-Which AI draws the best capybara riding a bicycle? We asked 26 models for the same SVG: 10 running on our own computer (Ollama) and 16 through Claude and ChatGPT subscriptions (`claude` and `codex` CLIs). No paid API. A blind judge compared the drawings in pairs, in both orders.
+Which AI draws the best capybara riding a bicycle? We asked 26 models for the same SVG: 10 running on our own computer (Ollama) and 16 through Claude and ChatGPT subscriptions (`claude` and `codex` CLIs). No paid API. AI judges compared the drawings two at a time, in both orders and without seeing the model names.
 
 Inspired by Simon Willison's pelican-riding-a-bicycle benchmark.
 
@@ -28,7 +28,7 @@ Inspired by Simon Willison's pelican-riding-a-bicycle benchmark.
 | 9 | GPT-6 Astra | 128/184 | 36/46 | 33/46 | 31/46 | 28/46 |
 | 10 | Claude Sonnet 5.5 | 126/184 | 32/46 | 27/46 | 34/46 | 33/46 |
 
-Votes won by the top 10 of 25 drawings; "–" marks the judge's own drawing. Each pair was shown in both orders, without the model names. Compared with round 3, both the judges and the question changed, and the question now looks first at whether it is a capybara: GPT-6.2 Sol went from 1st to 12th, and GPT-6.3 Astra finished 16th. One attempt per model. The 2,208 votes, each with its reason, are in `resultados/painel-*-rodada4.jsonl`. Not yet tested: GPT-6.1 Terra, GPT-5.6 Luna, and the Gemini models.
+Fable 5.1 × Opus 5.6: They are effectively tied: counting only the three judges that voted on both and the same opponents, each one won 130 of 132. The order comes from the overall percentage. Votes won by the top 10 of 25 drawings; "–" marks the judge's own drawing. Each pair was shown in both orders, without the model names. Compared with round 3, both the judges and the question changed, and the question now looks first at whether it is a capybara: GPT-6.2 Sol went from 1st to 12th, and GPT-6.3 Astra finished 16th. One attempt per model. The 2,208 votes, each with its reason, are in `resultados/painel-*-rodada4.jsonl`. Not yet tested: GPT-6.1 Terra, GPT-5.6 Luna, and the Gemini models.
 
 ## Round 3 (2026-12-27): GPT-6.2 Sol, GPT-6.3 Astra and Claude Fable 5.2
 
@@ -84,8 +84,7 @@ git clone https://github.com/inematds/arena-capivara && cd arena-capivara
 # edit arena/modelos.json with the models you have
 python3 arena/gerar.py           # asks each model for the drawing
 python3 arena/renderizar.py      # SVG -> PNG + A|B matchups
-python3 arena/julgar.py          # blind judge (Claude Sonnet 5.5 via subscription)
-python3 arena/julgar.py --juiz codex --modelo gpt-6-luna --amostra 60   # second judge
+python3 arena/julgar.py          # panel of blind judges (juizes field in modelos.json)
 python3 arena/ranking.py --tabela
 python3 arena/galeria.py         # resultados/index.html (+ en/ es/)
 ```
@@ -94,7 +93,7 @@ The matchup images (`resultados/pares/`) are not in the repository; `renderizar.
 
 New model: add it to `arena/modelos.json` with `"rodada": 5` and run the same steps. Each round has its own files; previous ones don't change.
 
-Judge panel: list the judges in `arena/modelos.json` (field `juizes`) and run `python3 arena/julgar.py --painel todos`. No judge votes on its own drawing.
+The judges are listed in `modelos.json`, in the `juizes` field: today there are four, two from Claude and two from GPT. Remove the ones you don't have. No judge votes on its own drawing.
 
 Sister project from the same talk: [Lethal Trifecta](https://inematds.github.io/triade-letal/guia/en/), when an AI agent can leak your data.
 

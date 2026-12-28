@@ -39,8 +39,8 @@
    "taxa": "Taxa · claude-sonnet-5-5"
   },
   "4": {
-   "titulo": "Quatro juízes mais fortes, e o topo ficou claro",
-   "intro": "O Claude Fable 5.1 ficou em 1º (179 de 184 votos) e o Claude Opus 5.6 em 2º (133 de 138). Nenhum dos quatro juízes, dois da Anthropic e dois da OpenAI, pôs outro modelo na frente desses dois. Entre eles deu empate: 3 a 3. O GPT-6.2 Sol, 1º da rodada 3, caiu para 12º, e o GPT-6.3 Astra ficou em 16º: agora os juízes foram orientados a olhar primeiro se o animal é mesmo uma capivara.",
+   "titulo": "Quatro juízes mais fortes, e dois empatados no topo",
+   "intro": "O Claude Fable 5.1 ficou em 1º (179 de 184 votos) e o Claude Opus 5.6 em 2º (133 de 138). Nenhum dos quatro juízes, dois da Anthropic e dois da OpenAI, pôs outro modelo na frente desses dois. É empate técnico: contando só os três juízes que votaram nos dois e os mesmos adversários, cada um venceu 130 de 132. A ordem vem da porcentagem total. Entre eles deu empate: 3 a 3. O GPT-6.2 Sol, 1º da rodada 3 para o juiz principal, caiu para 12º, e o GPT-6.3 Astra ficou em 16º: agora os juízes foram orientados a olhar primeiro se o animal é mesmo uma capivara.",
    "total": "Vitórias, soma dos juízes",
    "duelo": "O confronto mais disputado: {antes} contra {novo}",
    "duelo_txt": "Os dois primeiros colocados. O que escreveu cada juiz que podia votar, com A à esquerda e B à direita:",
@@ -48,8 +48,8 @@
     "{n} desenhos válidos: 18 de 05/10/2026, 4 de 27/12/2026 e 3 novos de {data} (Claude Sonnet 5.6, Claude Haiku 5.5 e GPT-6.2 Astra). Uma tentativa por modelo: valeu a primeira.",
     "Quatro juízes, no esforço baixo: Claude Fable 5.2, GPT-6.3 Astra, Claude Opus 5.6 e GPT-6.2 Sol. Cada par foi visto nas duas ordens, sem o nome dos modelos.",
     "Nenhum juiz votou nos confrontos do próprio desenho. Por isso o desenho de um juiz tem 138 votos e os outros têm 184. A posição segue a porcentagem de vitórias; o ELO desempata.",
-    "Mudaram duas coisas em relação à rodada 3: os juízes e a pergunta. Agora vem primeiro se é uma capivara, depois se ela está pedalando, depois a bicicleta e só por último o acabamento. Não dá para dizer quanto da mudança no ranking vem de cada uma.",
-    "Os quatro votaram igual em {un} dos {unp} confrontos que todos julgaram. Nos {cg} confrontos de um Claude contra um GPT, o Claude venceu em {c1} para o Fable, {c3} para o Opus, {c4} para o Sol e {c2} para o Astra.",
+    "Em relação à rodada 3 mudaram os juízes, a pergunta e a disputa, que ganhou três desenhos. Agora vem primeiro se é uma capivara, depois se ela está pedalando, depois a bicicleta e só por último o acabamento. Não dá para dizer quanto da mudança no ranking vem de cada uma.",
+    "Os quatro votaram igual em {un} dos {unp} confrontos que todos julgaram. Entre eles há {cg} confrontos de um Claude contra um GPT, sem contar os desenhos dos próprios juízes: o Claude venceu em {c1} para o Fable, {c3} para o Opus, {c4} para o Sol e {c2} para o Astra.",
     "Vencer é a preferência dos juízes, não um acerto. São modelos das duas empresas que mais aparecem na disputa. É uma foto, não uma sentença.",
     "No total, o lado esquerdo venceu {viesA} das vezes. Em {virou} de {pares} pares, somando os juízes, o vencedor mudou quando os desenhos trocaram de lado.",
     "Ainda não testados: GPT-6.1 Terra, GPT-5.6 Luna e os modelos Gemini.",
@@ -58,6 +58,18 @@
    "par": [
     "claude-fable-5-1",
     "claude-opus-5-6"
+   ]
+  },
+  "padrao": {
+   "titulo": "{novo}: entrada na arena",
+   "intro": "Rodada nova, com as anteriores mantidas abaixo.",
+   "total": "Vitórias, soma dos juízes",
+   "duelo": "{antes} × {novo}",
+   "duelo_txt": "O que escreveu cada juiz que podia votar, com A à esquerda e B à direita:",
+   "como": [
+    "{n} desenhos válidos, uma tentativa por modelo. Modelos novos: {novo}, em {data}.",
+    "{j} votos de juízes de IA, cada par nas duas ordens e sem o nome dos modelos. Nenhum juiz votou no próprio desenho. Vencer é preferência, não acerto.",
+    "O lado esquerdo venceu {viesA} das vezes."
    ]
   }
  },
@@ -101,8 +113,8 @@
    "taxa": "Win rate · claude-sonnet-5-5"
   },
   "4": {
-   "titulo": "Four stronger judges, and the top became clear",
-   "intro": "Claude Fable 5.1 came in 1st (179 of 184 votes) and Claude Opus 5.6 came in 2nd (133 of 138). None of the four judges, two from Anthropic and two from OpenAI, placed any other model ahead of these two. Between the two of them it was a tie: 3 to 3. GPT-6.2 Sol, 1st in round 3, dropped to 12th, and GPT-6.3 Astra landed in 16th: this time the judges were instructed to look first at whether the animal really is a capybara.",
+   "titulo": "Four stronger judges, and two tied at the top",
+   "intro": "Claude Fable 5.1 came in 1st (179 of 184 votes) and Claude Opus 5.6 came in 2nd (133 of 138). None of the four judges, two from Anthropic and two from OpenAI, placed any other model ahead of these two. They are effectively tied: counting only the three judges that voted on both and the same opponents, each one won 130 of 132. The order comes from the overall percentage. Between the two of them it was a tie: 3 to 3. GPT-6.2 Sol, 1st in round 3 for the main judge, dropped to 12th, and GPT-6.3 Astra landed in 16th: this time the judges were instructed to look first at whether the animal really is a capybara.",
    "total": "Wins, all judges combined",
    "duelo": "The most closely contested matchup: {antes} vs. {novo}",
    "duelo_txt": "The top two finishers. Here is what each judge eligible to vote wrote, with A on the left and B on the right:",
@@ -110,8 +122,8 @@
     "{n} valid drawings: 18 from October 5, 2026, 4 from December 27, 2026, and 3 new ones from {data} (Claude Sonnet 5.6, Claude Haiku 5.5 and GPT-6.2 Astra). One attempt per model: the first one counted.",
     "Four judges, at low effort: Claude Fable 5.2, GPT-6.3 Astra, Claude Opus 5.6 and GPT-6.2 Sol. Each pair was seen in both orders, without the model names.",
     "No judge voted on matchups involving its own drawing. That is why a judge's drawing has 138 votes and the others have 184. Ranking follows win percentage; ELO breaks ties.",
-    "Two things changed from round 3: the judges and the question. Now what comes first is whether it is a capybara, then whether it is pedaling, then the bicycle, and only last the finish. There is no way to say how much of the change in the ranking comes from each one.",
-    "All four voted the same way in {un} of the {unp} matchups that all of them judged. In the {cg} matchups between a Claude and a GPT, the Claude won in {c1} for Fable, {c3} for Opus, {c4} for Sol and {c2} for Astra.",
+    "Compared with round 3, the judges, the question, and the competition all changed, with the latter gaining three drawings. Now what comes first is whether it's a capybara, then whether it's pedaling, then the bicycle, and only last the finish. There's no way to tell how much of the change in the ranking comes from each one.",
+    "All four voted the same way in {un} of the {unp} matchups they all judged. Among them are {cg} matchups of a Claude against a GPT, not counting the judges' own drawings: Claude won {c1} according to Fable, {c3} according to Opus, {c4} according to Sol, and {c2} according to Astra.",
     "Winning reflects the judges' preference, not correctness. They are models from the two companies that appear most in the competition. It is a snapshot, not a verdict.",
     "Overall, the left side won {viesA} of the time. In {virou} of {pares} pairs, combining the judges, the winner changed when the drawings switched sides.",
     "Not yet tested: GPT-6.1 Terra, GPT-5.6 Luna and the Gemini models.",
@@ -120,6 +132,18 @@
    "par": [
     "claude-fable-5-1",
     "claude-opus-5-6"
+   ]
+  },
+  "padrao": {
+   "titulo": "{novo}: entering the arena",
+   "intro": "New round, with the previous ones kept below.",
+   "total": "Wins, all judges combined",
+   "duelo": "{antes} × {novo}",
+   "duelo_txt": "Here is what each judge eligible to vote wrote, with A on the left and B on the right:",
+   "como": [
+    "{n} valid drawings, one attempt per model. New models: {novo}, on {data}.",
+    "{j} votes from AI judges, each pair in both orders and without the model names. No judge voted on its own drawing. Winning reflects preference, not correctness.",
+    "The left side won {viesA} of the time."
    ]
   }
  },
@@ -163,8 +187,8 @@
    "taxa": "Tasa · claude-sonnet-5-5"
   },
   "4": {
-   "titulo": "Cuatro jueces más fuertes, y la cima quedó clara",
-   "intro": "Claude Fable 5.1 quedó en 1.º lugar (179 de 184 votos) y Claude Opus 5.6 en 2.º (133 de 138). Ninguno de los cuatro jueces, dos de Anthropic y dos de OpenAI, puso otro modelo por delante de esos dos. Entre ellos hubo empate: 3 a 3. GPT-6.2 Sol, 1.º en la ronda 3, cayó al 12.º lugar, y GPT-6.3 Astra quedó en el 16.º: ahora se les indicó a los jueces que miraran primero si el animal es realmente un capibara.",
+   "titulo": "Cuatro jueces más fuertes, y dos empatados en la cima",
+   "intro": "Claude Fable 5.1 quedó en 1.º lugar (179 de 184 votos) y Claude Opus 5.6 en 2.º (133 de 138). Ninguno de los cuatro jueces, dos de Anthropic y dos de OpenAI, puso otro modelo por delante de esos dos. Es un empate técnico: contando solo los tres jueces que votaron por ambos y los mismos adversarios, cada uno ganó 130 de 132. El orden surge del porcentaje total. Entre ellos hubo empate: 3 a 3. GPT-6.2 Sol, 1.º de la ronda 3 para el juez principal, cayó al 12.º lugar, y GPT-6.3 Astra quedó en el 16.º: ahora se les indicó a los jueces que miraran primero si el animal es realmente un capibara.",
    "total": "Victorias, suma de los jueces",
    "duelo": "El enfrentamiento más disputado: {antes} contra {novo}",
    "duelo_txt": "Los dos primeros lugares. Esto escribió cada juez que podía votar, con A a la izquierda y B a la derecha:",
@@ -172,8 +196,8 @@
     "{n} dibujos válidos: 18 del 05/10/2026, 4 del 27/12/2026 y 3 nuevos del {data} (Claude Sonnet 5.6, Claude Haiku 5.5 y GPT-6.2 Astra). Un intento por modelo: contó el primero.",
     "Cuatro jueces, en esfuerzo bajo: Claude Fable 5.2, GPT-6.3 Astra, Claude Opus 5.6 y GPT-6.2 Sol. Cada par se vio en los dos órdenes, sin el nombre de los modelos.",
     "Ningún juez votó en los enfrentamientos de su propio dibujo. Por eso el dibujo de un juez tiene 138 votos y los demás tienen 184. La posición sigue el porcentaje de victorias; el ELO desempata.",
-    "Cambiaron dos cosas respecto de la ronda 3: los jueces y la pregunta. Ahora va primero si es un capibara, después si está pedaleando, después la bicicleta y solo al final el acabado. No se puede saber cuánto del cambio en el ranking se debe a cada una.",
-    "Los cuatro votaron igual en {un} de los {unp} enfrentamientos que todos juzgaron. En los {cg} enfrentamientos de un Claude contra un GPT, Claude ganó en {c1} según Fable, {c3} según Opus, {c4} según Sol y {c2} según Astra.",
+    "Con respecto a la ronda 3, cambiaron los jueces, la pregunta y la competencia, que sumó tres dibujos. Ahora lo primero es si es un capibara, luego si está pedaleando, después la bicicleta y solo al final el acabado. No es posible decir cuánto del cambio en el ranking se debe a cada factor.",
+    "Los cuatro votaron igual en {un} de los {unp} enfrentamientos que todos juzgaron. Entre ellos hay {cg} enfrentamientos de un Claude contra un GPT, sin contar los dibujos de los propios jueces: el Claude ganó en {c1} para Fable, {c3} para Opus, {c4} para Sol y {c2} para Astra.",
     "Ganar refleja la preferencia de los jueces, no un acierto. Son modelos de las dos empresas que más aparecen en la competencia. Es una foto, no una sentencia.",
     "En total, el lado izquierdo ganó el {viesA} de las veces. En {virou} de {pares} pares, sumando los jueces, el ganador cambió cuando los dibujos cambiaron de lado.",
     "Aún sin probar: GPT-6.1 Terra, GPT-5.6 Luna y los modelos Gemini.",
@@ -182,6 +206,18 @@
    "par": [
     "claude-fable-5-1",
     "claude-opus-5-6"
+   ]
+  },
+  "padrao": {
+   "titulo": "{novo}: ingreso a la arena",
+   "intro": "Nueva ronda, con las anteriores disponibles más abajo.",
+   "total": "Victorias, suma de los jueces",
+   "duelo": "{antes} × {novo}",
+   "duelo_txt": "Esto escribió cada juez que podía votar, con A a la izquierda y B a la derecha:",
+   "como": [
+    "{n} dibujos válidos, un intento por modelo. Modelos nuevos: {novo}, el {data}.",
+    "{j} votos de jueces de IA, cada par en ambos órdenes y sin el nombre de los modelos. Ningún juez votó por su propio dibujo. Ganar refleja una preferencia, no un acierto.",
+    "El lado izquierdo ganó {viesA} de las veces."
    ]
   }
  }

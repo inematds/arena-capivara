@@ -21,8 +21,10 @@ def competidores(filtro=None):
 
 
 def painel(rodada):
-    """Os juízes do painel desta rodada (vazio nas rodadas 1 a 3)."""
-    return json.loads((ARENA / "modelos.json").read_text()).get("juizes", {}).get(str(rodada), [])
+    """Os juízes do painel desta rodada. Sem painel próprio, vale o último cadastrado; as rodadas 1 a 3 não têm."""
+    todos = json.loads((ARENA / "modelos.json").read_text()).get("juizes", {})
+    antes = [int(n) for n in todos if n.isdigit() and int(n) <= rodada]
+    return todos[str(max(antes))] if antes else []
 
 
 def ultima_rodada():

@@ -44,3 +44,4 @@ Formato: `- AAAA-MM-DD HH:MM · fato|aprendizado|glossário|armadilha · texto`
 - 28/12 01:20: a sessão caiu; Fable e Opus completos (552), Astra 352 e Sol 290. Religados como systemd arena-r4-gpt-6-3-astra e arena-r4-gpt-6-2-sol. Falta depois: ranking, textos (PT/EN/ES), guia/README, capacidades-ia, revisor, push.
 - Nei, 28/12: o vídeo da rodada 2 "sai como está e depois podemos fazer outros". Não segurar nem refazer agora.
 - 28/12: outra sessão pôs a tabela #revisor-completo na capacidades-ia (3ac0726a). Nei: "tem ter a referencia de onde veio os dados" → link da fonte na rodada 4. Em inglês, data por extenso (October 5, 2026).
+- 28/12: rodada 4 pronta localmente, não publicada. Correções da revisão em state.md; o comando que as aplicava foi negado na permissão: perguntar ao Nei antes de refazer.

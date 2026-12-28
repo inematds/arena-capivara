@@ -13,7 +13,7 @@ TXT = {
     "pt": {
         "lang": "pt-BR", "title": "Arena da Capivara — resultados",
         "h1": "Quem desenha melhor uma <span class='amb'>capivara de bicicleta</span>?",
-        "lead": "{n} modelos de IA receberam o mesmo pedido. Nenhum deles é gerador de imagem: todos escrevem código SVG. Um juiz comparou os desenhos dois a dois, sem saber quem fez cada um.",
+        "lead": "{n} modelos de IA receberam o mesmo pedido. Nenhum deles é gerador de imagem: todos escrevem código SVG. Outras IAs, como juízes, compararam os desenhos dois a dois. Desde a rodada 2, elas não veem o nome de quem fez cada um.",
         "prompt": "O pedido, igual para todos",
         "como": "Como foi medido",
         "como_itens": [
@@ -41,7 +41,7 @@ TXT = {
     "en": {
         "lang": "en", "title": "Capybara Arena — results",
         "h1": "Which AI draws the best <span class='amb'>capybara riding a bicycle</span>?",
-        "lead": "{n} AI models got the same request. None of them is an image generator: they all write SVG code. A judge compared the drawings in pairs, without knowing who made each one.",
+        "lead": "{n} AI models received the same prompt. None of them is an image generator: they all write SVG code. Other AIs, acting as judges, compared the drawings two at a time. Since round 2, they haven't seen the name of who made each one.",
         "prompt": "The request, identical for everyone (in Portuguese)",
         "como": "How it was measured",
         "como_itens": [
@@ -69,7 +69,7 @@ TXT = {
     "es": {
         "lang": "es", "title": "Arena del Capibara — resultados",
         "h1": "¿Qué IA dibuja mejor un <span class='amb'>capibara en bicicleta</span>?",
-        "lead": "{n} modelos de IA recibieron el mismo pedido. Ninguno genera imágenes: todos escriben código SVG. Un juez comparó los dibujos de dos en dos, sin saber quién hizo cada uno.",
+        "lead": "{n} modelos de IA recibieron el mismo pedido. Ninguno de ellos es un generador de imágenes: todos escriben código SVG. Otras IA, como jueces, compararon los dibujos de dos en dos. Desde la ronda 2, no ven el nombre de quién hizo cada uno.",
         "prompt": "El pedido, igual para todos (en portugués)",
         "como": "Cómo se midió",
         "como_itens": [
@@ -98,6 +98,9 @@ TXT = {
 
 # Textos das rodadas seguintes (PT é a fonte; EN/ES em arena/textos-rodadas.json, pelo tradutor central).
 RODADAS = json.loads((ARENA / "textos-rodadas.json").read_text())
+for _t in RODADAS.values():  # rodada sem texto próprio usa o "padrao"
+    for _n in range(2, ultima_rodada() + 1):
+        _t.setdefault(str(_n), _t["padrao"])
 
 CSS = """
 :root{--bg:#0b0d10;--card:#13171c;--line:#232a33;--tx:#e8e6e1;--mut:#9aa3ad;--amb:#E2A23B;--sky:#38bdf8;--pro:#cbd5e1}
@@ -173,10 +176,13 @@ def bloco(lg, dados, data, outubro=None):
     def fam(r):
         return f"<span class='tag {r['familia']}'>{t['fam'][r['familia']]}</span>"
 
+    def placar(r):
+        return f" · {r['vitorias']}/{r['confrontos']}" if juizes else ""
+
     podio = "".join(
         f"<div class='card'><img src='{img(r)}' alt='{html.escape(r['rotulo'])}' loading='lazy'>"
         f"<div class='info'><div class='pos'>{r['posicao']}º</div><div class='nm'>{html.escape(r['rotulo'])}</div>"
-        f"{fam(r)} <span class='mut'>{pct(r['taxa'])}</span></div></div>" for r in validos[:3])
+        f"{fam(r)} <span class='mut'>{pct(r['taxa'])}{placar(r)}</span></div></div>" for r in validos[:3])
 
     linhas = []
     for r in rk:

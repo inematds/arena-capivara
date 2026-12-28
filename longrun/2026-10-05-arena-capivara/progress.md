@@ -3,3 +3,4 @@
 - [x] arena: guia + resultados PT/EN/ES publicados, 0 overflow em 360px, 0 imagem quebrada
 - [x] portal: 952acfe (projetos + novidades), e37404a (EN/ES); inemabuscas 3fd610e; inemapro 88821c6
 - [ ] short da Arena: não feito (precisa protótipo aprovado pelo Nei)
+- [ ] rodada 4: votos e páginas locais prontos; faltam correções do revisor e publicação (ver state.md)

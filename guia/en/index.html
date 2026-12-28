@@ -125,7 +125,7 @@
     <div>
       <span class="chip">Open benchmark · local models + subscription · no paid API</span>
       <h1>Which AI draws the best <span class="amb">capybara on a bicycle</span>?</h1>
-      <p class="lead">We asked 26 models for the same drawing, in SVG code: 10 running on our own computer and 16 through Claude and ChatGPT subscriptions. A judge compared them head to head without knowing who made what. The kit is open: run it with your own models.</p>
+      <p class="lead">We asked 26 models for the same drawing, in SVG code: 10 running on our own computer and 16 through Claude and ChatGPT subscriptions. AI judges compared everything two at a time, without seeing the model names. The kit is open: run it with your own models.</p>
       <div class="cta">
         <a class="btn" href="../../resultados/en/">See the results</a>
         <a class="btn ghost" href="#guia">Run it on my PC</a>
@@ -149,8 +149,8 @@
 
 <section id="rodada"><div class="wrap">
   <span class="chip">Round 4 · December 28, 2026</span>
-  <h2>Four stronger judges: Fable 5.1 and Opus 5.6 come out ahead</h2>
-  <p class="sub">The judges are now Claude Fable 5.2, GPT-6.3 Astra, Claude Opus 5.6, and GPT-6.2 Sol. Claude Fable 5.1 won 179 of 184 votes and Claude Opus 5.6 won 133 of 138. None of the four judges, two from Anthropic and two from OpenAI, placed any other model ahead of these two. GPT-6.2 Sol, 1st in round 3, dropped to 12th. The judges changed, and so did the question, which now looks first at whether the animal really is a capybara.</p>
+  <h2>Four stronger judges: Fable 5.1 and Opus 5.6 tied at the top</h2>
+  <p class="sub">The judges are now Claude Fable 5.2, GPT-6.3 Astra, Claude Opus 5.6, and GPT-6.2 Sol. Claude Fable 5.1 won 179 of 184 votes and Claude Opus 5.6 won 133 of 138. None of the four judges, two from Anthropic and two from OpenAI, placed any other model ahead of these two. They are effectively tied: counting only the three judges that voted on both and the same opponents, each one won 130 of 132. The order comes from the overall percentage. GPT-6.2 Sol, 1st in round 3 for the main judge, dropped to 12th. The judges changed, and so did the question, which now looks first at whether the animal really is a capybara.</p>
   <div class="ex" style="grid-template-columns:1fr">
     <figure><img src="../assets/duelo-rodada4.jpg" alt="Claude Fable 5.1 on the left and Claude Opus 5.6 on the right" loading="lazy"><figcaption>On the left, Fable 5.1 (1st); on the right, Opus 5.6 (2nd). Head to head, they tied 3–3. <a href="../../resultados/en/">See all four rounds and the votes →</a></figcaption></figure>
   </div>
@@ -248,10 +248,8 @@
 
   <div class="step"><div class="b">5</div><div>
     <h3>Call the judge (and a second judge)</h3>
-    <p>The default is Claude Sonnet 5.5. The second judge rechecks a sample so you can see how much to trust the first.</p>
-<pre><span class="k">python3 arena/julgar.py --paralelo 4</span>
-<span class="k">python3 arena/julgar.py --juiz codex --modelo gpt-6-luna --amostra 60</span></pre>
-    <p>To evaluate with a panel, list the judges in <code>modelos.json</code> (field <code>juizes</code>) and run <code>python3 arena/julgar.py --painel todos</code>. No judge votes on its own drawing.</p>
+    <p>The judges are listed in <code>modelos.json</code>, in the <code>juizes</code> field: today there are four, two from Claude and two from GPT. Remove the ones you don't have. No judge votes on its own drawing.</p>
+<pre><span class="k">python3 arena/julgar.py --paralelo 4</span></pre>
   </div></div>
 
   <div class="step"><div class="b">6</div><div>

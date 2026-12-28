@@ -4,7 +4,7 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-Qual IA desenha a melhor capivara de bicicleta? Pedimos o mesmo SVG a 26 modelos: 10 rodando no próprio computador (Ollama) e 16 pela assinatura do Claude e do ChatGPT (CLIs `claude` e `codex`). Nenhuma API paga. Um juiz cego comparou os desenhos dois a dois, nas duas ordens.
+Qual IA desenha a melhor capivara de bicicleta? Pedimos o mesmo SVG a 26 modelos: 10 rodando no próprio computador (Ollama) e 16 pela assinatura do Claude e do ChatGPT (CLIs `claude` e `codex`). Nenhuma API paga. Juízes de IA compararam os desenhos dois a dois, nas duas ordens e sem ver o nome dos modelos.
 
 Inspirado no benchmark do pelicano de bicicleta de Simon Willison.
 
@@ -28,7 +28,7 @@ Inspirado no benchmark do pelicano de bicicleta de Simon Willison.
 | 9 | GPT-6 Astra | 128/184 | 36/46 | 33/46 | 31/46 | 28/46 |
 | 10 | Claude Sonnet 5.5 | 126/184 | 32/46 | 27/46 | 34/46 | 33/46 |
 
-Votos vencidos pelos 10 primeiros de 25 desenhos; "–" é o próprio desenho do juiz. Cada par foi visto nas duas ordens, sem o nome dos modelos. Em relação à rodada 3 mudaram os juízes e a pergunta, que agora olha primeiro se é uma capivara: o GPT-6.2 Sol foi de 1º para 12º e o GPT-6.3 Astra ficou em 16º. Uma tentativa por modelo. Os 2.208 votos, com motivo, estão em `resultados/painel-*-rodada4.jsonl`. Ainda não testados: GPT-6.1 Terra, GPT-5.6 Luna e os modelos Gemini.
+Fable 5.1 × Opus 5.6: É empate técnico: contando só os três juízes que votaram nos dois e os mesmos adversários, cada um venceu 130 de 132. A ordem vem da porcentagem total. Votos vencidos pelos 10 primeiros de 25 desenhos; "–" é o próprio desenho do juiz. Cada par foi visto nas duas ordens, sem o nome dos modelos. Em relação à rodada 3 mudaram os juízes e a pergunta, que agora olha primeiro se é uma capivara: o GPT-6.2 Sol foi de 1º para 12º e o GPT-6.3 Astra ficou em 16º. Uma tentativa por modelo. Os 2.208 votos, com motivo, estão em `resultados/painel-*-rodada4.jsonl`. Ainda não testados: GPT-6.1 Terra, GPT-5.6 Luna e os modelos Gemini.
 
 ## Rodada 3 (27/12/2026): GPT-6.2 Sol, GPT-6.3 Astra e Claude Fable 5.2
 
@@ -84,8 +84,7 @@ git clone https://github.com/inematds/arena-capivara && cd arena-capivara
 # edite arena/modelos.json com os modelos que você tem
 python3 arena/gerar.py           # pede o desenho a cada modelo
 python3 arena/renderizar.py      # SVG -> PNG + confrontos A|B
-python3 arena/julgar.py          # juiz cego (Claude Sonnet 5.5 pela assinatura)
-python3 arena/julgar.py --juiz codex --modelo gpt-6-luna --amostra 60   # 2º juiz
+python3 arena/julgar.py          # painel de juízes às cegas (campo juizes de modelos.json)
 python3 arena/ranking.py --tabela
 python3 arena/galeria.py         # resultados/index.html (+ en/ es/)
 ```
@@ -94,7 +93,7 @@ Os confrontos (`resultados/pares/`) não vão para o repositório; o `renderizar
 
 Modelo novo: acrescente em `arena/modelos.json` com `"rodada": 5` e rode os mesmos passos. Cada rodada tem os seus arquivos; as anteriores não mudam.
 
-Painel de juízes: liste em `arena/modelos.json` (campo `juizes`) e rode `python3 arena/julgar.py --painel todos`. Nenhum juiz vota no próprio desenho.
+Os juízes estão em `modelos.json`, no campo `juizes`: hoje são quatro, dois do Claude e dois do GPT. Tire os que você não tem. Nenhum juiz vota no próprio desenho.
 
 Projeto irmão, da mesma palestra: [Tríade Letal](https://inematds.github.io/triade-letal/guia/), quando um agente de IA pode vazar seus dados.
 

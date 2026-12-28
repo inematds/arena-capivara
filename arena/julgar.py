@@ -113,13 +113,16 @@ def julgar_painel(a):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--juiz", default="claude", choices=["claude", "codex"])
+    ap.add_argument("--juiz", choices=["claude", "codex"])
     ap.add_argument("--modelo", default=None)
     ap.add_argument("--amostra", type=int, default=0, help="julga só N confrontos sorteados")
     ap.add_argument("--rodada", type=int, default=ultima_rodada(), help="padrão: a mais nova de modelos.json")
     ap.add_argument("--paralelo", type=int, default=4)
     ap.add_argument("--painel", metavar="ID", help="um juiz do painel da rodada (modelos.json), ou 'todos'")
     a = ap.parse_args()
+    if not a.juiz and painel(a.rodada):  # da rodada 4 em diante o padrão é o painel
+        a.painel = a.painel or "todos"
+    a.juiz = a.juiz or "claude"
     if a.painel:
         return julgar_painel(a)
     modelo = a.modelo or ("claude-sonnet-5-5" if a.juiz == "claude" else "gpt-6-luna")
