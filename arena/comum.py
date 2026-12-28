@@ -20,6 +20,15 @@ def competidores(filtro=None):
     return dados
 
 
+def ultima_rodada():
+    return max(c.get("rodada", 1) for c in competidores())
+
+
+def arquivo_rodada(nome, rodada, ext):
+    """Um arquivo por rodada: a 1 fica sem sufixo; as outras, <nome>-rodada<N>."""
+    return RES / (f"{nome}.{ext}" if rodada == 1 else f"{nome}-rodada{rodada}.{ext}")
+
+
 def extrair_svg(texto):
     """Tira <think>, cercas de código e devolve só o primeiro <svg>...</svg> (ou None)."""
     if not texto:

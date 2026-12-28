@@ -126,7 +126,7 @@
     <div>
       <span class="chip">Benchmark aberto · modelos locais + assinatura · sem API paga</span>
       <h1>Qual IA desenha a melhor <span class="amb">capivara de bicicleta</span>?</h1>
-      <p class="lead">Pedimos o mesmo desenho, em código SVG, a 19 modelos: 10 rodando no próprio computador e 9 pela assinatura do Claude e do ChatGPT. Um juiz comparou tudo dois a dois, sem saber quem fez o quê. O kit é aberto: rode com os seus modelos.</p>
+      <p class="lead">Pedimos o mesmo desenho, em código SVG, a 20 modelos: 10 rodando no próprio computador e 10 pela assinatura do Claude e do ChatGPT. Um juiz comparou tudo dois a dois, sem saber quem fez o quê. O kit é aberto: rode com os seus modelos.</p>
       <div class="cta">
         <a class="btn" href="../resultados/">Ver o resultado</a>
         <a class="btn ghost" href="#guia">Rodar no meu PC</a>
@@ -149,6 +149,13 @@
 </div></section>
 
 <section id="rodada"><div class="wrap">
+  <span class="chip">Rodada 2 · 27/12/2026</span>
+  <h2>O Opus 5.6 entra em 2º</h2>
+  <p class="sub">O Claude Opus 5.6 venceu 34 dos 36 confrontos. O Claude Fable 5.1 continua em 1º, com 35 de 36, e entre os dois deu 1 a 1. O Opus 5.5, a versão anterior, venceu 28 de 36 e perdeu as duas vezes para o 5.6. Uma tentativa por modelo; os outros 18 desenhos são os de outubro.</p>
+  <div class="ex" style="grid-template-columns:1fr">
+    <figure><img src="assets/duelo-rodada2.jpg" alt="Opus 5.5 à esquerda e Opus 5.6 à direita" loading="lazy"><figcaption>À esquerda, o Opus 5.5; à direita, o Opus 5.6. <a href="../resultados/">Ver as duas rodadas →</a></figcaption></figure>
+  </div>
+  <p class="sub" style="margin:18px 0 44px">Nesta rodada corrigimos o juiz: em outubro, o nome do arquivo que ele recebia trazia os modelos. Refizemos os 306 confrontos às cegas e 294 vereditos se repetiram. O juiz principal é um Claude, da mesma empresa dos dois primeiros; o segundo juiz, o GPT-6 Luna, deu 33 de 36 ao Opus 5.6.</p>
   <span class="chip">Rodada 1 · 05/10/2026</span>
   <h2>O pódio</h2>
   <p class="sub">Claude Fable 5.1 venceu 97% dos confrontos. A surpresa: Qwen 3.8 27B, rodando no próprio computador, ficou em 5º de 18, à frente do GPT-5.5 e do Claude Sonnet 5.5. Command R 35B não entregou SVG válido. O segundo juiz (GPT-6 Luna) concordou com o primeiro em 92% dos 64 confrontos que refez.</p>
@@ -238,6 +245,7 @@
 <pre><span class="k">python3 arena/ranking.py --tabela</span>  <span class="c"># tabela no terminal + resultados/ranking.json</span>
 <span class="k">python3 arena/galeria.py</span>          <span class="c"># resultados/index.html (+ en/ es/)</span>
 <span class="k">python3 -m http.server 8000</span>      <span class="c"># abra http://localhost:8000/resultados/</span></pre>
+    <p>Saiu modelo novo? Acrescente em <code>modelos.json</code> com <code>"rodada": 3</code> e rode os cinco passos de novo: a rodada nova ganha arquivos próprios e a antiga não muda.</p>
   </div></div>
 </div></section>
 
@@ -260,6 +268,7 @@
   <h2>O que vem depois</h2>
   <p class="sub">A arena fica aberta. Mande sua rodada por pull request.</p>
   <div class="phase"><div class="tag">Feito</div><div class="d"><strong>Rodada 1 · 05/10/2026</strong><span>19 modelos, uma tentativa cada, juiz Claude Sonnet 5.5 + amostra com GPT-6 Luna.</span></div></div>
+  <div class="phase"><div class="tag">Feito</div><div class="d"><strong>Rodada 2 · 27/12/2026</strong><span>Entrou o Claude Opus 5.6, e os 342 confrontos foram julgados às cegas.</span></div></div>
   <div class="phase"><div class="tag">Próxima</div><div class="d"><strong>Três tentativas por modelo</strong><span>Para separar o modelo bom do desenho de sorte.</span></div></div>
   <div class="phase"><div class="tag">Ideia</div><div class="d"><strong>Rodadas da comunidade</strong><span>Cada pessoa roda com a máquina e os modelos que tem; o ranking junta as rodadas.</span></div></div>
   <div class="phase"><div class="tag">Irmão</div><div class="d"><strong>Tríade Letal</strong><span>Da mesma palestra: quando um agente de IA pode vazar seus dados. <a href="https://inematds.github.io/triade-letal/guia/" target="_blank" rel="noopener">Ver o checklist</a></span></div></div>

@@ -1,0 +1,53 @@
+{
+ "pt": {
+  "chip": "Rodada {n} · {data}",
+  "titulo": "{novo} entra na arena",
+  "intro": "Ele venceu 34 dos 36 confrontos e ficou em 2º lugar entre 19 desenhos. O Claude Fable 5.1 continua em 1º, com 35 de 36: a diferença é de um confronto, e entre os dois deu 1 a 1. O Opus 5.5, a versão anterior, venceu 28 de 36 e perdeu as duas vezes para o 5.6.",
+  "duelo": "{antes} contra {novo}",
+  "duelo_txt": "À esquerda, a versão anterior; à direita, a nova. O que o juiz escreveu:",
+  "como": [
+   "{n} desenhos: {velhos} são os de 05/10/2026, sem refazer, e 1 é o do {novo}, feito em {data}. Uma tentativa por modelo: valeu a primeira. É uma foto, não uma sentença.",
+   "Só o {novo} é novo. As versões mais recentes das outras IAs não foram testadas aqui.",
+   "Todos os {j} confrontos foram julgados em {data} pelo mesmo juiz da rodada 1 (<b>{juiz}</b>), cada par nas duas ordens. Vencer é a preferência do juiz, não um acerto.",
+   "Correção no método: na rodada 1 a imagem não mostrava nomes, mas o arquivo entregue aos juízes trazia no nome os dois modelos. Agora o arquivo tem nome neutro. Dos {tot} vereditos de outubro, {ig} se repetiram às cegas.",
+   "Segundo juiz (<b>{j2}</b>), de outra empresa: refez {p} confrontos (64 sorteados em outubro e os 36 do {novo}) e concordou em {ig2}. Só com ele, o {novo} venceu 33 de 36.",
+   "O juiz principal é um Claude, da mesma empresa do 1º e do 2º colocados. Leve isso em conta.",
+   "O lado esquerdo venceu {viesA} das vezes (50% = sem viés de posição)."
+  ],
+  "nota1": "<b>Nota de 27/12/2026.</b> Os números abaixo são os publicados em 05/10/2026, sem mudança. Descobrimos depois que o nome do arquivo entregue aos juízes trazia os dois modelos, então esta rodada não foi totalmente às cegas. Refizemos os {tot} confrontos com nome neutro: {ig} vereditos se repetiram."
+ },
+ "en": {
+  "chip": "Round {n} · {data}",
+  "titulo": "{novo} enters the arena",
+  "intro": "It won 34 of 36 matchups and placed 2nd among 19 drawings. Claude Fable 5.1 remains in 1st, with 35 of 36: the gap is a single matchup, and the two of them split theirs 1–1. Opus 5.5, the previous version, won 28 of 36 and lost both times to 5.6.",
+  "duelo": "{antes} vs. {novo}",
+  "duelo_txt": "On the left, the previous version; on the right, the new one. What the judge wrote:",
+  "como": [
+   "{n} drawings: {velhos} are the ones from 2026-10-05, not redone, and 1 is from {novo}, made on {data}. One attempt per model: the first one counted. It's a snapshot, not a final verdict.",
+   "Only {novo} is new. The latest versions of the other AIs were not tested here.",
+   "All {j} matchups were judged on {data} by the same judge as in round 1 (<b>{juiz}</b>), with each pair shown in both orders. Winning reflects the judge's preference, not correctness.",
+   "Method correction: in round 1 the image showed no names, but the name of the file handed to the judges included both models. Now the file has a neutral name. Of the {tot} October verdicts, {ig} were repeated in the blind rerun.",
+   "Second judge (<b>{j2}</b>), from another company: it redid {p} matchups (64 randomly drawn in October and the 36 involving {novo}) and agreed on {ig2}. With this judge alone, {novo} won 33 of 36.",
+   "The main judge is a Claude model, from the same company as the 1st and 2nd place finishers. Keep that in mind.",
+   "The left side won {viesA} of the time (50% = no position bias)."
+  ],
+  "nota1": "<b>Note dated 2026-12-27.</b> The numbers below are the ones published on 2026-10-05, unchanged. We later found that the name of the file handed to the judges included both models, so this round was not fully blind. We redid the {tot} matchups with a neutral file name: {ig} verdicts were repeated."
+ },
+ "es": {
+  "chip": "Ronda {n} · {data}",
+  "titulo": "{novo} entra a la arena",
+  "intro": "Ganó 34 de los 36 enfrentamientos y quedó en 2.º lugar entre 19 dibujos. Claude Fable 5.1 sigue en 1.º, con 35 de 36: la diferencia es de un enfrentamiento, y entre ambos quedaron 1 a 1. Opus 5.5, la versión anterior, ganó 28 de 36 y perdió las dos veces contra 5.6.",
+  "duelo": "{antes} contra {novo}",
+  "duelo_txt": "A la izquierda, la versión anterior; a la derecha, la nueva. Lo que escribió el juez:",
+  "como": [
+   "{n} dibujos: {velhos} son los del 05/10/2026, sin rehacer, y 1 es el de {novo}, hecho el {data}. Un intento por modelo: valió el primero. Es una foto del momento, no una sentencia.",
+   "Solo {novo} es nuevo. Las versiones más recientes de las otras IA no se probaron aquí.",
+   "Los {j} enfrentamientos fueron juzgados el {data} por el mismo juez de la ronda 1 (<b>{juiz}</b>), cada par en los dos órdenes. Ganar significa que el juez lo prefirió, no que haya acertado.",
+   "Corrección en el método: en la ronda 1 la imagen no mostraba nombres, pero el nombre del archivo entregado a los jueces incluía los dos modelos. Ahora el archivo tiene un nombre neutro. De los {tot} veredictos de octubre, {ig} se repitieron a ciegas.",
+   "Segundo juez (<b>{j2}</b>), de otra empresa: rehízo {p} enfrentamientos (64 elegidos al azar en octubre y los 36 de {novo}) y coincidió en {ig2}. Solo con este juez, {novo} ganó 33 de 36.",
+   "El juez principal es un Claude, de la misma empresa que el 1.º y el 2.º lugar. Tenlo en cuenta.",
+   "El lado izquierdo ganó el {viesA} de las veces (50% = sin sesgo de posición)."
+  ],
+  "nota1": "<b>Nota del 27/12/2026.</b> Las cifras de abajo son las publicadas el 05/10/2026, sin cambios. Después descubrimos que el nombre del archivo entregado a los jueces incluía los dos modelos, así que esta ronda no fue totalmente a ciegas. Rehicimos los {tot} enfrentamientos con un nombre neutro: {ig} veredictos se repitieron."
+ }
+}

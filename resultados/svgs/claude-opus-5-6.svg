@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fd3f4"/>
+      <stop offset="1" stop-color="#e8f8ff"/>
+    </linearGradient>
+    <linearGradient id="pelo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a9713f"/>
+      <stop offset="1" stop-color="#8a5a30"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cenário -->
+  <rect width="800" height="600" fill="url(#ceu)"/>
+  <circle cx="690" cy="90" r="45" fill="#ffd94d"/>
+  <g fill="#ffffff" opacity="0.9">
+    <ellipse cx="150" cy="100" rx="60" ry="22"/>
+    <ellipse cx="180" cy="82" rx="38" ry="24"/>
+    <ellipse cx="560" cy="60" rx="48" ry="16"/>
+    <ellipse cx="535" cy="48" rx="28" ry="17"/>
+  </g>
+  <path d="M0 430 Q200 330 420 420 T800 390 V600 H0 Z" fill="#9bd17b"/>
+  <rect y="490" width="800" height="110" fill="#6fb455"/>
+  <rect y="507" width="800" height="50" fill="#777d85"/>
+  <path d="M0 540 H800" stroke="#ffffff" stroke-width="4" stroke-dasharray="40 28"/>
+
+  <!-- Perna e pedal do lado oposto -->
+  <path d="M385 430 L364 402" stroke="#444444" stroke-width="7" stroke-linecap="round"/>
+  <path d="M325 325 Q405 345 364 396" fill="none" stroke="#6b4423" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="373" cy="398" rx="22" ry="10" fill="#4a2e17"/>
+
+  <!-- Rodas -->
+  <g fill="none" stroke="#2b2b2b">
+    <circle cx="250" cy="430" r="80" stroke-width="10"/>
+    <circle cx="560" cy="430" r="80" stroke-width="10"/>
+  </g>
+  <g stroke="#b5bcc4" stroke-width="2">
+    <path d="M250 355 V505 M175 430 H325 M197 377 L303 483 M303 377 L197 483"/>
+    <path d="M560 355 V505 M485 430 H635 M507 377 L613 483 M613 377 L507 483"/>
+  </g>
+  <circle cx="250" cy="430" r="9" fill="#444444"/>
+  <circle cx="560" cy="430" r="9" fill="#444444"/>
+
+  <!-- Quadro -->
+  <g fill="none" stroke="#e23b3b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M250 430 L330 345 L385 430 Z"/>
+    <path d="M330 345 H525 L385 430"/>
+    <path d="M560 430 L515 300"/>
+    <path d="M330 345 L322 322"/>
+  </g>
+  <path d="M515 300 L508 278 H480" fill="none" stroke="#444444" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M250 421 L385 412 M250 439 L385 448" stroke="#555555" stroke-width="3"/>
+  <path d="M280 316 Q320 306 362 318 Q350 332 320 331 Q290 332 280 316 Z" fill="#333333"/>
+
+  <!-- Corpo -->
+  <path d="M268 285 C258 215 320 165 395 150 C450 140 485 170 475 215 C465 265 410 325 335 326 C295 326 273 312 268 285 Z" fill="url(#pelo)"/>
+  <path d="M345 312 C400 300 445 255 460 215 C462 262 410 318 345 312 Z" fill="#c4935f" opacity="0.7"/>
+  <g stroke="#6f4522" stroke-width="3" stroke-linecap="round" opacity="0.6">
+    <path d="M300 235 l-9 11 M325 215 l-9 11 M312 265 l-9 11 M350 195 l-9 11 M345 240 l-9 11"/>
+  </g>
+
+  <!-- Cabeça -->
+  <ellipse cx="428" cy="88" rx="14" ry="17" fill="#6b4423"/>
+  <path d="M398 165 C385 115 410 85 460 84 C500 84 535 92 562 104 C584 114 586 160 570 176 C550 192 500 194 465 196 C430 198 405 190 398 165 Z" fill="url(#pelo)"/>
+  <path d="M545 98 C586 106 590 160 570 176 C556 186 540 184 536 170 C530 145 530 115 545 98 Z" fill="#6b4423"/>
+  <ellipse cx="568" cy="122" rx="5" ry="7" fill="#2a1a0e"/>
+  <path d="M568 158 Q545 172 520 163" fill="none" stroke="#2a1a0e" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="488" cy="118" r="8" fill="#1c120a"/>
+  <circle cx="491" cy="115" r="2.6" fill="#ffffff"/>
+  <path d="M476 107 Q488 100 500 107" fill="none" stroke="#6b4423" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="500" cy="148" rx="13" ry="8" fill="#e58f6b" opacity="0.5"/>
+
+  <!-- Capacete -->
+  <path d="M400 104 C402 55 440 42 475 50 C505 57 518 76 518 92 Q460 84 400 104 Z" fill="#2f7fd6"/>
+  <path d="M425 72 Q455 56 490 70 M418 88 Q458 72 506 82" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M430 98 Q432 160 458 194" fill="none" stroke="#24476e" stroke-width="4"/>
+  <ellipse cx="412" cy="112" rx="12" ry="15" fill="#7d4f2a"/>
+  <ellipse cx="413" cy="114" rx="6" ry="9" fill="#4a2e17"/>
+
+  <!-- Braço -->
+  <path d="M425 215 Q435 272 488 274" fill="none" stroke="#7d4f2a" stroke-width="26" stroke-linecap="round"/>
+  <ellipse cx="492" cy="275" rx="16" ry="12" fill="#4a2e17"/>
+
+  <!-- Perna e pedal da frente -->
+  <circle cx="385" cy="430" r="19" fill="none" stroke="#444444" stroke-width="7"/>
+  <path d="M385 430 L406 462" stroke="#444444" stroke-width="7" stroke-linecap="round"/>
+  <path d="M320 300 Q425 325 400 385 L402 448" fill="none" stroke="#8a5a30" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="413" cy="456" rx="26" ry="11" fill="#4a2e17"/>
+  <rect x="390" y="465" width="42" height="7" rx="3" fill="#222222"/>
+
+  <!-- Linhas de movimento -->
+  <g stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.85">
+    <path d="M90 260 H200 M60 320 H180 M100 380 H155"/>
+  </g>
+</svg>

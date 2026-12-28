@@ -4,14 +4,29 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-Qual IA desenha a melhor capivara de bicicleta? Pedimos o mesmo SVG a 19 modelos: 10 rodando no próprio computador (Ollama) e 9 pela assinatura do Claude e do ChatGPT (CLIs `claude` e `codex`). Nenhuma API paga. Um juiz cego comparou os desenhos dois a dois, nas duas ordens.
+Qual IA desenha a melhor capivara de bicicleta? Pedimos o mesmo SVG a 20 modelos: 10 rodando no próprio computador (Ollama) e 10 pela assinatura do Claude e do ChatGPT (CLIs `claude` e `codex`). Nenhuma API paga. Um juiz cego comparou os desenhos dois a dois, nas duas ordens.
 
 Inspirado no benchmark do pelicano de bicicleta de Simon Willison.
 
 ## 📖 Guia e resultado
 
 - Guia (o que é, como rodar, como montar o seu benchmark): **https://inematds.github.io/arena-capivara/guia/**
-- Resultado da rodada 1 (ranking, galeria, código de cada SVG): **https://inematds.github.io/arena-capivara/resultados/**
+- Resultado das rodadas 1 e 2 (ranking, galeria, código de cada SVG): **https://inematds.github.io/arena-capivara/resultados/**
+
+## Rodada 2 (27/12/2026): entra o Claude Opus 5.6
+
+| # | Modelo | Venceu, de 36 | Taxa |
+|---|---|---|---|
+| 1 | Claude Fable 5.1 | 35 | 97% |
+| **2** | **Claude Opus 5.6** | **34** | **94%** |
+| 3 | GPT-6.1 Sol | 31 | 86% |
+| 4 | GPT-6 Astra | 31 | 86% |
+| 5 | Claude Opus 5.5 | 28 | 78% |
+| 6 | Qwen 3.8 27B (Ollama) | 25 | 69% |
+
+Uma tentativa do Opus 5.6 contra os 18 desenhos de outubro; as versões mais recentes das outras IAs não foram testadas. Entre o Fable 5.1 e o Opus 5.6 deu 1 a 1. Mesmo juiz da rodada 1 (Claude Sonnet 5.5, da mesma empresa dos dois primeiros), 342 confrontos. O segundo juiz (GPT-6 Luna) concordou em 91 dos 100 que refez e deu 33 de 36 ao Opus 5.6.
+
+**Correção no método:** na rodada 1, o nome do arquivo entregue aos juízes trazia os dois modelos. Agora é neutro. Refeitos às cegas, 294 dos 306 vereditos de outubro se repetiram. A tabela da rodada 1, abaixo, fica como foi publicada.
 
 ## Rodada 1 (05/10/2026)
 
@@ -42,6 +57,8 @@ python3 arena/galeria.py         # resultados/index.html (+ en/ es/)
 ```
 
 Os confrontos (`resultados/pares/`) não vão para o repositório; o `renderizar.py` recria.
+
+Modelo novo: acrescente em `arena/modelos.json` com `"rodada": 3` e rode os mesmos passos. Cada rodada tem os seus arquivos; as anteriores não mudam.
 
 Projeto irmão, da mesma palestra: [Tríade Letal](https://inematds.github.io/triade-letal/guia/), quando um agente de IA pode vazar seus dados.
 

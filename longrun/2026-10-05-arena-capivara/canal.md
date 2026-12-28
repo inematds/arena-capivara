@@ -16,3 +16,14 @@ Formato: `- AAAA-MM-DD HH:MM · fato|aprendizado|glossário|armadilha · texto`
 - Tudo publicado. Corpos dos guias e scripts de montagem/tradução ficaram no scratchpad da sessão (montar.py, traduz.sh, preencher_arena.py); o guia publicado é a fonte agora.
 - duelo da página de resultados = resultados/duelo.png (copiado pelo galeria.py); resultados/pares/ fora do git.
 - Portal: outra sessão publicava ao mesmo tempo; esperei o publica.sh dela terminar (kill -0 no PID) antes de editar.
+
+## 27/12/2026 — Rodada 2 (só o Opus 5.6)
+- Pedido do Nei: nova análise com o Opus 5.6, manter a anterior, republicar, fazer vídeo e pôr o resultado em eventos.inema.pro/capacidades-ia/ sem tirar o atual ("pode ter duas linhas" = Opus 5.5 e Opus 5.6).
+- Leitura adotada: o Opus 5.6 entra como UM competidor novo; os outros 18 desenhos são os de outubro. Uma tentativa, a primeira vale.
+- `modelos.json` ganhou `"rodada": 2`; `ranking.py` grava `ranking.json` (rodada 1, congelada, tem de sair idêntica) e `ranking-rodada2.json`. `julgar.py --so <id>` julga só os pares do modelo novo. NUNCA usar `gerar.py --refazer`.
+- Juiz: Sonnet 5.5 (o mesmo); 2º juiz GPT-6 Luna nos mesmos 36.
+- capacidades-ia fica em ~/projetos/inemaeventos (editar só o PT, `scripts/translate.py`, `npm run update:header`; não commitar `shared/catalogo.json`; revisor antes do push).
+- Vídeos do kit já feitos em 26/12: ~/projetos/output/arena-capivara-ev-20261226 (16:9, x3 item 5705) e arena-capivara-short-20261226; o vídeo novo é sobre o resultado do Opus 5.6.
+- **O juiz não era cego (achado 27/12):** `julgar.py` passava o arquivo `<modelo-a>__<modelo-b>.png` ao juiz (Sonnet pelo nome no pedido; Luna recebe o caminho do `-i`). Corrigido: cópia `confronto.png`. Não cego, o Opus 5.6 deu 36/36 (Sonnet) e 35/36 (Luna); às cegas, 34/36 e 33/36. Só o cego vale; os não cegos ficaram fora do repo.
+- Em curso: os 306 (Sonnet) e os 64 (Luna) de outubro rejulgados às cegas → base da rodada 2 inteira. A rodada 1 fica como publicada, com nota datada.
+- Depois: um arquivo por rodada (`julgamentos-rodada2.jsonl`), galeria com os dois blocos, guia/README PT/EN/ES, capacidades-ia (revisor), vídeo via continua.

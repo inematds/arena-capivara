@@ -6,18 +6,21 @@ Mostra três números por modelo:
 - ELO médio de 200 ordens embaralhadas (ELO de uma passada só depende da ordem)
 - concordância com o 2º juiz, se houver julgamentos-codex.jsonl
 
-Uso: python3 arena/ranking.py --tabela     (grava resultados/ranking.json)
+Cada rodada tem o seu arquivo: a rodada 1 fica em resultados/ranking.json e as seguintes em
+resultados/ranking-rodada<N>.json, cada um com os próprios julgamentos (julgamentos-rodada<N>.jsonl).
+A rodada N conta os modelos com "rodada" <= N em modelos.json: modelo novo não muda número já publicado.
+
+Uso: python3 arena/ranking.py --tabela [--rodada N]     (sem --rodada: todas)
 """
 import argparse
 import json
 import random
 from collections import defaultdict
 
-from comum import RES, competidores
+from comum import RES, arquivo_rodada, competidores
 
 
-def carregar(nome):
-    arq = RES / nome
+def carregar(arq):
     if not arq.exists():
         return []
     regs = [json.loads(l) for l in arq.read_text().splitlines() if l.strip()]
@@ -60,18 +63,26 @@ def vies_posicao(jogos):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tabela", action="store_true")
+    ap.add_argument("--rodada", type=int)
     a = ap.parse_args()
-    jogos = carregar("julgamentos.jsonl")
-    segundo = carregar("julgamentos-codex.jsonl")
+    todas = sorted({c.get("rodada", 1) for c in competidores()})
+    for n in ([a.rodada] if a.rodada else todas):
+        calcular(n, a.tabela)
+
+
+def calcular(rodada, tabela):
+    comps = [c for c in competidores() if c.get("rodada", 1) <= rodada]
+    dentro = {c["id"] for c in comps}
+    jogos = carregar(arquivo_rodada("julgamentos", rodada, "jsonl"))
+    segundo = carregar(arquivo_rodada("julgamentos-codex", rodada, "jsonl"))
     vit, tot = defaultdict(int), defaultdict(int)
     for j in jogos:
         tot[j["a"]] += 1
         tot[j["b"]] += 1
         vit[j["vencedor"]] += 1
     notas = elo(jogos)
-    info = {c["id"]: c for c in competidores()}
     linhas = []
-    for c in competidores():
+    for c in comps:
         meta_arq = RES / "respostas" / f"{c['id']}.json"
         meta = json.loads(meta_arq.read_text()) if meta_arq.exists() else {}
         linhas.append({
@@ -94,8 +105,11 @@ def main():
         "concordancia": concordancia(jogos, segundo),
         "ranking": linhas,
     }
-    (RES / "ranking.json").write_text(json.dumps(resumo, ensure_ascii=False, indent=2))
-    if a.tabela:
+    if rodada > 1:
+        resumo = {"rodada": rodada, "novos": [c["id"] for c in comps if c.get("rodada", 1) == rodada], **resumo}
+    arquivo_rodada("ranking", rodada, "json").write_text(json.dumps(resumo, ensure_ascii=False, indent=2))
+    if tabela:
+        print(f"\n== rodada {rodada} ==")
         print(f"juiz: {resumo['juiz']} | julgamentos: {len(jogos)} | lado A venceu {resumo['vies_lado_A']}")
         if resumo["concordancia"]:
             print(f"concordância com {resumo['segundo_juiz']}: {resumo['concordancia']}")

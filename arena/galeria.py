@@ -7,7 +7,7 @@ import html
 import json
 import shutil
 
-from comum import ARENA, RES
+from comum import ARENA, RES, arquivo_rodada, competidores, ultima_rodada
 
 TXT = {
     "pt": {
@@ -96,6 +96,9 @@ TXT = {
     },
 }
 
+# Textos das rodadas seguintes (PT é a fonte; EN/ES em arena/textos-rodadas.json, pelo tradutor central).
+RODADAS = json.loads((ARENA / "textos-rodadas.json").read_text())
+
 CSS = """
 :root{--bg:#0b0d10;--card:#13171c;--line:#232a33;--tx:#e8e6e1;--mut:#9aa3ad;--amb:#E2A23B;--sky:#38bdf8;--pro:#cbd5e1}
 body.light{--bg:#f7f5f0;--card:#fff;--line:#e3ded3;--tx:#1d1d1b;--mut:#5d636b;--pro:#b45309}
@@ -126,6 +129,9 @@ ul.como{padding-left:20px}ul.como li{margin:6px 0}
 blockquote{margin:12px 0;padding:10px 16px;border-left:3px solid var(--amb);background:var(--card);border-radius:8px}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
 .gal .card .info{font-size:14px}.gal a{font-size:13px}
+.chip{display:inline-block;background:var(--amb);color:#111;font-weight:700;border-radius:99px;padding:3px 12px;font-size:14px}
+.rodada{border-top:1px solid var(--line);margin-top:20px;padding-top:28px}.novo td{background:color-mix(in srgb,var(--amb) 14%,transparent)}
+.nota{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--amb);border-radius:10px;padding:12px 16px}
 footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--mut);font-size:14px}
 @media(max-width:720px){.podio{grid-template-columns:1fr}.hide-m{display:none}nav .sec{display:none}nav .wrap{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:8px;row-gap:4px;gap:8px;font-size:14px}nav .sp{flex-basis:100%;height:0}}
 """
@@ -135,7 +141,8 @@ def pct(x):
     return f"{round((x or 0) * 100)}%"
 
 
-def pagina(lg, dados, prompt, data):
+def bloco(lg, dados, data, outubro=None):
+    """As seções de UMA rodada: pódio, como foi medido, ranking e confronto."""
     t = TXT[lg]
     pre = "" if lg == "pt" else "../"
     rk = dados["ranking"]
@@ -145,8 +152,17 @@ def pagina(lg, dados, prompt, data):
     conc = dados.get("concordancia")
     conc_txt = (t["conc"].format(j2=dados["segundo_juiz"].split(":", 1)[1], p=conc["pares"], t=pct(conc["taxa"]))
                 if conc else t["conc_nao"])
+    rod = dados.get("rodada", 1)
     itens = [s.format(n=n, loc=loc, nuv=n - loc, data=data, juiz=(dados["juiz"] or "").split(":", 1)[-1],
                       j=dados["julgamentos"], viesA=pct(dados["vies_lado_A"]), conc=conc_txt) for s in t["como_itens"]]
+    r = RODADAS[lg]
+    nota = f"<p class='nota'>{r['nota1'].format(**outubro)}</p>" if rod == 1 and outubro else ""
+    novos = set(dados.get("novos", []))
+    if rod > 1:
+        extra = {"n": len(validos), "velhos": len(validos) - len(novos), "novo": " / ".join(x["rotulo"] for x in rk if x["id"] in novos),
+                 "data": data, "j": dados["julgamentos"], "juiz": dados["juiz"].split(":", 1)[-1], "viesA": pct(dados["vies_lado_A"]),
+                 "j2": (dados["segundo_juiz"] or ":").split(":", 1)[1], "p": (conc or {}).get("pares"), "ig2": (conc or {}).get("iguais"), **outubro}
+        itens = [s.format(**extra) for s in r["como"]]
 
     def img(r):
         return f"{pre}png/{r['id']}.png"
@@ -165,7 +181,7 @@ def pagina(lg, dados, prompt, data):
             continue
         if r["valido"]:
             linhas.append(
-                f"<tr><td><b>{r['posicao']}</b></td><td><img src='{img(r)}' alt='' loading='lazy'></td>"
+                f"<tr{' class=novo' if r['id'] in novos else ''}><td><b>{r['posicao']}</b></td><td><img src='{img(r)}' alt='' loading='lazy'></td>"
                 f"<td><b>{html.escape(r['rotulo'])}</b><br><code class='mut'>{html.escape(r['modelo'])}</code></td>"
                 f"<td>{fam(r)}</td><td>{r['vitorias']}/{r['confrontos']}</td>"
                 f"<td><div class='bar'><i style='width:{pct(r['taxa'])}'></i></div>{pct(r['taxa'])}</td>"
@@ -176,20 +192,49 @@ def pagina(lg, dados, prompt, data):
                 f"<td>{fam(r)}</td><td colspan='4' class='mut'>{t['sem']}</td></tr>")
 
     duelo = ""
+    motivo = dados.get("duelo_motivo")
     if len(validos) >= 2:
-        a, b = validos[0]["id"], validos[-1]["id"]
-        motivo = dados.get("duelo_motivo")
-        duelo = (f"<section><h2>{t['duelo']}</h2><p class='mut'>{t['duelo_txt']}</p>"
-                 f"<div class='duelo'><img src='{pre}duelo.png' alt='' loading='lazy'></div>"
+        img_duelo = "duelo.png" if rod == 1 else f"duelo-rodada{rod}.png"
+        tit, sub = (t["duelo"], t["duelo_txt"]) if rod == 1 else (r_duelo(lg, dados), RODADAS[lg]["duelo_txt"])
+        duelo = (f"<section><h2>{tit}</h2><p class='mut'>{sub}</p>"
+                 f"<div class='duelo'><img src='{pre}{img_duelo}' alt='' loading='lazy'></div>"
                  + (f"<blockquote>{html.escape(motivo)}{t['motivo_nota']}</blockquote>" if motivo else "") + "</section>")
 
     local = ""
     locs = [r for r in validos if r["familia"] == "Local"]
     nuvs = [r for r in validos if r["familia"] != "Local"]
-    if locs and nuvs:
+    if locs and nuvs and rod == 1:
         local = (f"<section><h2>{t['local']}</h2><p>"
                  + t["local_txt"].format(m=html.escape(locs[0]["rotulo"]), p=locs[0]["posicao"], n=len(validos), pn=nuvs[-1]["posicao"])
                  + "</p></section>")
+
+    cab = (f"<span class='chip'>{RODADAS[lg]['chip'].format(n=rod, data=data)}</span>"
+           + (f"<h2>{RODADAS[lg]['titulo'].format(**extra)}</h2><p>{RODADAS[lg]['intro']}</p>" if rod > 1 else nota))
+    cols = "".join(f"<th class='{'hide-m' if i > 5 else ''}'>{c}</th>" for i, c in enumerate(t["cols"]))
+    return f"""<div class="rodada" id="rodada{rod}">{cab}
+<section><h2>{t['podio']}</h2><div class="podio">{podio}</div></section>
+{duelo if rod > 1 else ''}<section><h2>{t['ranking']}</h2><div class="tblw"><table class="tbl"><thead><tr>{cols}</tr></thead>
+<tbody>{''.join(linhas)}</tbody></table></div></section>
+<section><h2>{t['como']}</h2><ul class="como">{''.join(f'<li>{i}</li>' for i in itens)}</ul></section>
+{local}{duelo if rod == 1 else ''}</div>"""
+
+
+def r_duelo(lg, dados):
+    rot = {x["id"]: x["rotulo"] for x in dados["ranking"]}
+    return RODADAS[lg]["duelo"].format(antes=html.escape(rot[dados["duelo_par"][0]]), novo=html.escape(rot[dados["duelo_par"][1]]))
+
+
+def pagina(lg, rodadas, prompt, outubro):
+    """rodadas: [(dados, data)], da mais nova para a mais antiga."""
+    t = TXT[lg]
+    pre = "" if lg == "pt" else "../"
+    rk = rodadas[0][0]["ranking"]
+    validos = [r for r in rk if r["valido"]]
+    n = len([r for r in rk if r["rodou"]])
+    blocos = "".join(bloco(lg, d, dt, outubro) for d, dt in rodadas)
+
+    def img(r):
+        return f"{pre}png/{r['id']}.png"
 
     gal = "".join(
         f"<div class='card'><img src='{img(r)}' alt='{html.escape(r['rotulo'])}' loading='lazy'><div class='info'>"
@@ -216,11 +261,7 @@ def pagina(lg, dados, prompt, data):
 <header class="wrap"><h1>{t['h1']}</h1><p class="lead">{t['lead'].format(n=n)}</p>
 <h3>{t['prompt']}</h3><div class="prompt">{html.escape(prompt)}</div></header>
 <main class="wrap">
-<section><h2>{t['podio']}</h2><div class="podio">{podio}</div></section>
-<section><h2>{t['como']}</h2><ul class="como">{''.join(f'<li>{i}</li>' for i in itens)}</ul></section>
-<section><h2>{t['ranking']}</h2><div class="tblw"><table class="tbl"><thead><tr>{''.join(f"<th class='{'hide-m' if i > 5 else ''}'>{c}</th>" for i, c in enumerate(t['cols']))}</tr></thead>
-<tbody>{''.join(linhas)}</tbody></table></div></section>
-{local}{duelo}
+{blocos}
 <section><h2>{t['galeria']}</h2><div class="gal">{gal}</div></section>
 </main>
 <footer class="wrap">{t['rodape']} <a href="https://github.com/inematds/arena-capivara">github.com/inematds/arena-capivara</a> · <a href="{guia}">{t['guia']}</a> · <a href="https://inema.club" target="_blank" style="color:var(--sky)">INEMA.CLUB</a></footer>
@@ -232,28 +273,50 @@ tgBtn.onclick=()=>{{const l=!document.body.classList.contains('light');aplicaTem
 </script></body></html>"""
 
 
+def data_de(ids):
+    return max(json.loads((RES / "respostas" / f"{i}.json").read_text())["data"][:10] for i in ids)
+
+
+def veredito(arq, a, b):
+    for linha in arq.read_text().splitlines():
+        j = json.loads(linha)
+        if j["a"] == a and j["b"] == b:
+            return j.get("motivo")
+
+
+def repetidos():
+    """Quantos vereditos publicados na rodada 1 (nome dos modelos no arquivo) se repetiram na rodada 2, às cegas."""
+    def ler(n):
+        return {(j["a"], j["b"]): j["vencedor"] for j in map(json.loads, arquivo_rodada("julgamentos", n, "jsonl").read_text().splitlines())}
+    r1, r2 = ler(1), ler(2)
+    comuns = [k for k in r1 if k in r2]
+    return {"ig": sum(r1[k] == r2[k] for k in comuns), "tot": len(comuns)}
+
+
 def main():
-    dados = json.loads((RES / "ranking.json").read_text())
-    validos = [r for r in dados["ranking"] if r["valido"]]
-    if len(validos) >= 2:
-        a, b = validos[0]["id"], validos[-1]["id"]
-        shutil.copy(RES / "pares" / f"{a}__{b}.png", RES / "duelo.png")  # pares/ não vai pro git
-        for linha in (RES / "julgamentos.jsonl").read_text().splitlines():
-            j = json.loads(linha)
-            if j["a"] == a and j["b"] == b and j.get("motivo"):
-                dados["duelo_motivo"] = j["motivo"]
+    info = {c["id"]: c for c in competidores()}
+    rodadas = []
+    for n in range(ultima_rodada(), 0, -1):
+        dados = json.loads(arquivo_rodada("ranking", n, "json").read_text())
+        validos = [r["id"] for r in dados["ranking"] if r["valido"]]
+        if n == 1:
+            par, destino = (validos[0], validos[-1]), "duelo.png"
+            data = data_de([r["id"] for r in dados["ranking"] if r["rodou"]])
+        else:  # a versão anterior contra a nova
+            novo = dados["novos"][0]
+            par, destino = (info[novo].get("anterior", validos[-1]), novo), f"duelo-rodada{n}.png"
+            data = data_de(dados["novos"])
+        shutil.copy(RES / "pares" / f"{par[0]}__{par[1]}.png", RES / destino)  # pares/ não vai pro git
+        dados["duelo_par"] = par
+        dados["duelo_motivo"] = veredito(arquivo_rodada("julgamentos", n, "jsonl"), *par)
+        rodadas.append((dados, data))
     prompt = (ARENA / "prompt.txt").read_text().strip()
-    datas = []
-    for r in dados["ranking"]:
-        arq = RES / "respostas" / f"{r['id']}.json"
-        if arq.exists():
-            datas.append(json.loads(arq.read_text())["data"][:10])
-    data = max(datas) if datas else ""
-    data_fmt = "/".join(reversed(data.split("-"))) if data else ""
-    (RES / "index.html").write_text(pagina("pt", dados, prompt, data_fmt))
-    for lg in ("en", "es"):
-        (RES / lg).mkdir(exist_ok=True)
-        (RES / lg / "index.html").write_text(pagina(lg, dados, prompt, data))
+    outubro = repetidos() if ultima_rodada() > 1 else None
+    for lg in ("pt", "en", "es"):
+        pasta = RES if lg == "pt" else RES / lg
+        pasta.mkdir(exist_ok=True)
+        rs = [(d, dt if lg == "en" else "/".join(reversed(dt.split("-")))) for d, dt in rodadas]
+        (pasta / "index.html").write_text(pagina(lg, rs, prompt, outubro))
     print("resultados/index.html + en/ + es/ gerados")
 
 

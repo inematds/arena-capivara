@@ -1,0 +1,14 @@
+{
+  "id": "claude-opus-5-6",
+  "motor": "claude",
+  "modelo": "claude-opus-5-6",
+  "rotulo": "Claude Opus 5.6",
+  "familia": "Anthropic",
+  "rodada": 2,
+  "segundos": 22.1,
+  "tem_svg": true,
+  "erro": null,
+  "bytes_svg": 5042,
+  "data": "2026-12-27T22:32:17",
+  "renderizou": true
+}

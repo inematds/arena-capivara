@@ -1,8 +1,9 @@
 {
-  "_comentario": "Competidores da Arena. motor: ollama (local), claude (CLI claude -p, assinatura) ou codex (CLI codex exec, assinatura). Edite à vontade: tire os que você não tem, ponha os seus.",
+  "_comentario": "Competidores da Arena. motor: ollama (local), claude (CLI claude -p, assinatura) ou codex (CLI codex exec, assinatura). rodada: quando o modelo entrou (sem o campo = 1); o ranking de cada rodada só conta quem já tinha entrado. anterior: versão com que o modelo novo é comparado lado a lado. Edite à vontade: tire os que você não tem, ponha os seus.",
   "competidores": [
     {"id": "claude-fable-5-1",   "motor": "claude", "modelo": "claude-fable-5-1",            "rotulo": "Claude Fable 5.1",  "familia": "Anthropic"},
     {"id": "claude-opus-5-5",    "motor": "claude", "modelo": "claude-opus-5-5",             "rotulo": "Claude Opus 5.5",   "familia": "Anthropic"},
+    {"id": "claude-opus-5-6",    "motor": "claude", "modelo": "claude-opus-5-6",             "rotulo": "Claude Opus 5.6",   "familia": "Anthropic", "rodada": 2, "anterior": "claude-opus-5-5"},
     {"id": "claude-sonnet-5-5",  "motor": "claude", "modelo": "claude-sonnet-5-5",           "rotulo": "Claude Sonnet 5.5", "familia": "Anthropic"},
     {"id": "claude-haiku-4-5",   "motor": "claude", "modelo": "claude-haiku-4-5-20251001",   "rotulo": "Claude Haiku 4.5",  "familia": "Anthropic"},
 

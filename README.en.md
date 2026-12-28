@@ -4,14 +4,29 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-Which AI draws the best capybara riding a bicycle? We asked 19 models for the same SVG: 10 running on the computer itself (Ollama) and 9 through the Claude and ChatGPT subscriptions (the `claude` and `codex` CLIs). No paid API. A blind judge compared the drawings in pairs, in both orders.
+Which AI draws the best capybara riding a bicycle? We asked 20 models for the same SVG: 10 running on our own computer (Ollama) and 10 through Claude and ChatGPT subscriptions (the `claude` and `codex` CLIs). No paid API. A blind judge compared the drawings in pairs, in both orders.
 
 Inspired by Simon Willison's pelican-riding-a-bicycle benchmark.
 
 ## 📖 Guide and results
 
 - Guide (what it is, how to run it, how to build your own benchmark): **https://inematds.github.io/arena-capivara/guia/en/**
-- Round 1 results (ranking, gallery, code of every SVG): **https://inematds.github.io/arena-capivara/resultados/en/**
+- Results of rounds 1 and 2 (ranking, gallery, code for each SVG): **https://inematds.github.io/arena-capivara/resultados/en/**
+
+## Round 2 (2026-12-27): Claude Opus 5.6 joins
+
+| # | Model | Won, out of 36 | Rate |
+|---|---|---|---|
+| 1 | Claude Fable 5.1 | 35 | 97% |
+| **2** | **Claude Opus 5.6** | **34** | **94%** |
+| 3 | GPT-6.1 Sol | 31 | 86% |
+| 4 | GPT-6 Astra | 31 | 86% |
+| 5 | Claude Opus 5.5 | 28 | 78% |
+| 6 | Qwen 3.8 27B (Ollama) | 25 | 69% |
+
+One attempt by Opus 5.6 against the 18 drawings from October; the latest versions of the other AIs were not tested. Fable 5.1 and Opus 5.6 split 1 to 1. Same judge as in round 1 (Claude Sonnet 5.5, from the same company as the top two), 342 matchups. The second judge (GPT-6 Luna) agreed on 91 of the 100 it redid and gave Opus 5.6 33 of 36.
+
+**Method correction:** in round 1, the name of the file handed to the judges included both models. It is now neutral. When redone blind, 294 of the 306 October verdicts came out the same. The round 1 table, below, remains as published.
 
 ## Round 1 (2026-10-05)
 
@@ -42,6 +57,8 @@ python3 arena/galeria.py         # resultados/index.html (+ en/ es/)
 ```
 
 The matchup images (`resultados/pares/`) are not in the repository; `renderizar.py` recreates them.
+
+New model: add it to `arena/modelos.json` with `"rodada": 3` and run the same steps. Each round has its own files; previous ones don't change.
 
 Sister project from the same talk: [Lethal Trifecta](https://inematds.github.io/triade-letal/guia/en/), when an AI agent can leak your data.
 
