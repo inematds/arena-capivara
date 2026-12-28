@@ -155,14 +155,16 @@ def bloco(lg, dados, data, outubro=None):
     rod = dados.get("rodada", 1)
     itens = [s.format(n=n, loc=loc, nuv=n - loc, data=data, juiz=(dados["juiz"] or "").split(":", 1)[-1],
                       j=dados["julgamentos"], viesA=pct(dados["vies_lado_A"]), conc=conc_txt) for s in t["como_itens"]]
-    r = RODADAS[lg]
-    nota = f"<p class='nota'>{r['nota1'].format(**outubro)}</p>" if rod == 1 and outubro else ""
+    tx = RODADAS[lg][str(rod)]
+    dois = rod > 1 and "vitorias_2o_juiz" in rk[0]
+    nota = f"<p class='nota'>{tx['nota'].format(**outubro)}</p>" if rod == 1 and outubro else ""
     novos = set(dados.get("novos", []))
     if rod > 1:
         extra = {"n": len(validos), "velhos": len(validos) - len(novos), "novo": " / ".join(x["rotulo"] for x in rk if x["id"] in novos),
                  "data": data, "j": dados["julgamentos"], "juiz": dados["juiz"].split(":", 1)[-1], "viesA": pct(dados["vies_lado_A"]), **dados["troca"],
-                 "j2": (dados["segundo_juiz"] or ":").split(":", 1)[1], "p": (conc or {}).get("pares"), "ig2": (conc or {}).get("iguais"), **outubro}
-        itens = [s.format(**extra) for s in r["como"]]
+                 "j2": (dados["segundo_juiz"] or ":").split(":", 1)[1], "p": (conc or {}).get("pares"), "ig2": (conc or {}).get("iguais"),
+                 "pn": (dados.get("concordancia_novos") or {}).get("pares"), "ign": (dados.get("concordancia_novos") or {}).get("iguais"), **outubro}
+        itens = [s.format(**extra) for s in tx["como"]]
 
     def img(r):
         return f"{pre}png/{r['id']}.png"
@@ -184,21 +186,25 @@ def bloco(lg, dados, data, outubro=None):
                 f"<tr{' class=novo' if r['id'] in novos else ''}><td><b>{r['posicao']}</b></td><td><img src='{img(r)}' alt='' loading='lazy'></td>"
                 f"<td><b>{html.escape(r['rotulo'])}</b><br><code class='mut'>{html.escape(r['modelo'])}</code></td>"
                 f"<td>{fam(r)}</td><td>{r['vitorias']}/{r['confrontos']}</td>"
+                + (f"<td>{r['vitorias_2o_juiz']}/{r['confrontos']}</td>" if dois else "") +
                 f"<td><div class='bar'><i style='width:{pct(r['taxa'])}'></i></div>{pct(r['taxa'])}</td>"
                 f"<td class='hide-m'>{r['elo']}</td><td class='hide-m'>{r['segundos']}{t['seg']}</td></tr>")
         else:
             linhas.append(
                 f"<tr><td>–</td><td></td><td><b>{html.escape(r['rotulo'])}</b><br><code class='mut'>{html.escape(r['modelo'])}</code></td>"
-                f"<td>{fam(r)}</td><td colspan='4' class='mut'>{t['sem']}</td></tr>")
+                f"<td>{fam(r)}</td><td colspan='{5 if dois else 4}' class='mut'>{t['sem']}</td></tr>")
 
     duelo = ""
     motivo = dados.get("duelo_motivo")
     if len(validos) >= 2:
         img_duelo = "duelo.png" if rod == 1 else f"duelo-rodada{rod}.png"
-        tit, sub = (t["duelo"], t["duelo_txt"]) if rod == 1 else (r_duelo(lg, dados), RODADAS[lg]["duelo_txt"])
+        tit, sub = (t["duelo"], t["duelo_txt"]) if rod == 1 else (r_duelo(lg, dados), RODADAS[lg][str(rod)]["duelo_txt"])
+        nome1 = f"<b>{dados['juiz'].split(':', 1)[1]}:</b> " if dados.get("duelo_motivo2") else ""
         duelo = (f"<section><h2>{tit}</h2><p class='mut'>{sub}</p>"
                  f"<div class='duelo'><img src='{pre}{img_duelo}' alt='' loading='lazy'></div>"
-                 + (f"<blockquote>{html.escape(motivo)}{t['motivo_nota']}</blockquote>" if motivo else "") + "</section>")
+                 + (f"<blockquote>{nome1}{html.escape(motivo)}{t['motivo_nota']}</blockquote>" if motivo else "")
+                 + (f"<blockquote><b>{dados['segundo_juiz'].split(':', 1)[1]}:</b> {html.escape(dados['duelo_motivo2'])}{t['motivo_nota']}</blockquote>" if dados.get("duelo_motivo2") else "")
+                 + "</section>")
 
     local = ""
     locs = [r for r in validos if r["familia"] == "Local"]
@@ -209,8 +215,11 @@ def bloco(lg, dados, data, outubro=None):
                  + "</p></section>")
 
     cab = (f"<span class='chip'>{RODADAS[lg]['chip'].format(n=rod, data=data)}</span>"
-           + (f"<h2>{RODADAS[lg]['titulo'].format(**extra)}</h2><p>{RODADAS[lg]['intro']}</p>" if rod > 1 else nota))
+           + (f"<h2>{tx['titulo'].format(**extra)}</h2><p>{tx['intro']}</p>" if rod > 1 else nota))
     cols = "".join(f"<th class='{'hide-m' if i > 5 else ''}'>{c}</th>" for i, c in enumerate(t["cols"]))
+    if dois:  # os dois placares lado a lado
+        cab_v = f"<th class=''>{t['cols'][4]}</th>"
+        cols = cols.replace(cab_v, f"<th>{t['cols'][4]} · {dados['juiz'].split(':', 1)[1]}</th><th>{t['cols'][4]} · {dados['segundo_juiz'].split(':', 1)[1]}</th>")
     return f"""<div class="rodada" id="rodada{rod}">{cab}
 <section><h2>{t['podio']}</h2><div class="podio">{podio}</div></section>
 {duelo if rod > 1 else ''}<section><h2>{t['ranking']}</h2><div class="tblw"><table class="tbl"><thead><tr>{cols}</tr></thead>
@@ -221,7 +230,7 @@ def bloco(lg, dados, data, outubro=None):
 
 def r_duelo(lg, dados):
     rot = {x["id"]: x["rotulo"] for x in dados["ranking"]}
-    return RODADAS[lg]["duelo"].format(antes=html.escape(rot[dados["duelo_par"][0]]), novo=html.escape(rot[dados["duelo_par"][1]]))
+    return RODADAS[lg][str(dados["rodada"])]["duelo"].format(antes=html.escape(rot[dados["duelo_par"][0]]), novo=html.escape(rot[dados["duelo_par"][1]]))
 
 
 def pagina(lg, rodadas, prompt, outubro):
@@ -311,11 +320,14 @@ def main():
             data = data_de([r["id"] for r in dados["ranking"] if r["rodou"]])
         else:  # a versão anterior contra a nova
             novo = dados["novos"][0]
-            par, destino = (info[novo].get("anterior", validos[-1]), novo), f"duelo-rodada{n}.png"
+            par = tuple(RODADAS["pt"][str(n)].get("par") or (info[novo].get("anterior", validos[-1]), novo))
+            destino = f"duelo-rodada{n}.png"
             data = data_de(dados["novos"])
         shutil.copy(RES / "pares" / f"{par[0]}__{par[1]}.png", RES / destino)  # pares/ não vai pro git
         dados["duelo_par"] = par
         dados["duelo_motivo"] = veredito(arquivo_rodada("julgamentos", n, "jsonl"), *par)
+        if n > 1 and "par" in RODADAS["pt"][str(n)]:  # confronto em que os juízes discordaram: os dois motivos
+            dados["duelo_motivo2"] = veredito(arquivo_rodada("julgamentos-codex", n, "jsonl"), *par)
         dados["troca"] = troca_de_lado(arquivo_rodada("julgamentos", n, "jsonl"))
         rodadas.append((dados, data))
     prompt = (ARENA / "prompt.txt").read_text().strip()

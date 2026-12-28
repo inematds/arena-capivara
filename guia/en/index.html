@@ -125,7 +125,7 @@
     <div>
       <span class="chip">Open benchmark · local models + subscription · no paid API</span>
       <h1>Which AI draws the best <span class="amb">capybara on a bicycle</span>?</h1>
-      <p class="lead">We asked 20 models for the same drawing, in SVG code: 10 running on our own computer and 10 through Claude and ChatGPT subscriptions. A judge compared them head to head without knowing who made what. The kit is open: run it with your own models.</p>
+      <p class="lead">We asked 23 models for the same drawing, in SVG code: 10 running on our own computer and 13 through Claude and ChatGPT subscriptions. A judge compared them head to head without knowing who made what. The kit is open: run it with your own models.</p>
       <div class="cta">
         <a class="btn" href="../../resultados/en/">See the results</a>
         <a class="btn ghost" href="#guia">Run it on my PC</a>
@@ -148,6 +148,13 @@
 </div></section>
 
 <section id="rodada"><div class="wrap">
+  <span class="chip">Round 3 · 2026-12-27</span>
+  <h2>GPT-6.2 Sol in 1st, and a drawing that split the judges</h2>
+  <p class="sub">GPT-6.2 Sol, GPT-6.3 Astra and Claude Fable 5.2 joined. Sol won 40 of 42 matchups; Claude Opus 5.6 and Fable 5.1 come right behind, with 39 each. Fable 5.2 won 33 and finished below 5.1. GPT-6.3 Astra won 26 of 42 for one judge (Claude Sonnet 5.5) and 42 of 42 for the other (GPT-6 Luna).</p>
+  <div class="ex" style="grid-template-columns:1fr">
+    <figure><img src="../assets/duelo-rodada3.jpg" alt="GPT-6.3 Astra on the left and Claude Opus 5.6 on the right" loading="lazy"><figcaption>On the left, GPT-6.3 Astra; on the right, Opus 5.6. Each judge picked one. <a href="../../resultados/en/">See all three rounds →</a></figcaption></figure>
+  </div>
+  <p class="sub" style="margin:18px 0 44px">Both judged without seeing the model names. One is from Anthropic, the other from OpenAI, and both companies also have drawings in the competition. A lesson for your own testing: use more than one judge and look at the cases where they disagree.</p>
   <span class="chip">Round 2 · 2026-12-27</span>
   <h2>Opus 5.6 enters in 2nd place</h2>
   <p class="sub">Claude Opus 5.6 won 34 of its 36 matchups. Claude Fable 5.1 remains in 1st, with 35 of 36, and the two split 1 to 1 against each other. Opus 5.5, the previous version, won 28 of 36 and lost to 5.6 both times. One attempt per model; the other 18 drawings are the ones from October.</p>
@@ -244,7 +251,7 @@
 <pre><span class="k">python3 arena/ranking.py --tabela</span>  <span class="c"># table in terminal + resultados/ranking.json</span>
 <span class="k">python3 arena/galeria.py</span>          <span class="c"># resultados/index.html (+ en/ es/)</span>
 <span class="k">python3 -m http.server 8000</span>      <span class="c"># open http://localhost:8000/resultados/</span></pre>
-    <p>Is there a new model out? Add it to <code>modelos.json</code> with <code>"rodada": 3</code> and run the five steps again: the new round gets its own files and the old one doesn't change.</p>
+    <p>Is there a new model out? Add it to <code>modelos.json</code> with <code>"rodada": 4</code> and run the five steps again: the new round gets its own files and the old one doesn't change.</p>
   </div></div>
 </div></section>
 
@@ -268,6 +275,7 @@
   <p class="sub">The arena is open. Submit your round as a pull request.</p>
   <div class="phase"><div class="tag">Done</div><div class="d"><strong>Round 1 · 05/10/2026</strong><span>19 models, one attempt each, Claude Sonnet 5.5 judge + sample reviewed with GPT-6 Luna.</span></div></div>
   <div class="phase"><div class="tag">Done</div><div class="d"><strong>Round 2 · 2026-12-27</strong><span>Claude Opus 5.6 joined, and all 342 matchups were judged blind.</span></div></div>
+  <div class="phase"><div class="tag">Done</div><div class="d"><strong>Round 3 · 2026-12-27</strong><span>GPT-6.2 Sol, GPT-6.3 Astra and Claude Fable 5.2 joined, with two judges on all 462 matchups.</span></div></div>
   <div class="phase"><div class="tag">Next</div><div class="d"><strong>Three attempts per model</strong><span>To separate good models from lucky drawings.</span></div></div>
   <div class="phase"><div class="tag">Idea</div><div class="d"><strong>Community rounds</strong><span>Each person runs the benchmark on their own machine with the models they have; the ranking combines the results.</span></div></div>
   <div class="phase"><div class="tag">Sibling</div><div class="d"><strong>Lethal Trifecta</strong><span>From the same talk: when an AI agent can leak your data. <a href="https://inematds.github.io/triade-letal/guia/en/" target="_blank" rel="noopener">View the checklist</a></span></div></div>

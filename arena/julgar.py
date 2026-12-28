@@ -8,8 +8,8 @@ Uso:
   python3 arena/julgar.py --juiz codex --modelo gpt-6-luna --amostra 60   # 2º juiz, para medir concordância
   python3 arena/julgar.py --paralelo 4
 
-Entrou modelo novo? Ponha "rodada": N nele em modelos.json: a rodada N é julgada inteira num arquivo próprio
-(julgamentos-rodada<N>.jsonl) e as anteriores ficam como foram publicadas.
+Entrou modelo novo? Ponha "rodada": N nele em modelos.json: a rodada N ganha arquivo próprio
+(julgamentos-rodada<N>.jsonl), aproveita os vereditos cegos da anterior e julga só os pares novos.
 """
 import argparse
 import datetime as dt
@@ -83,6 +83,14 @@ def main():
     modelo = a.modelo or ("claude-sonnet-5-5" if a.juiz == "claude" else "gpt-6-luna")
     saida = arquivo_rodada("julgamentos" if a.juiz == "claude" else f"julgamentos-{a.juiz}", a.rodada, "jsonl")
     dentro = {c["id"] for c in competidores() if c.get("rodada", 1) <= a.rodada}
+    nome = "julgamentos" if a.juiz == "claude" else f"julgamentos-{a.juiz}"
+    antiga = arquivo_rodada(nome, a.rodada - 1, "jsonl")
+    if a.rodada > 1 and not saida.exists() and antiga.exists():
+        # mesmo juiz, já às cegas: o veredito continua valendo; só os pares novos são julgados
+        herdados = [l for l in antiga.read_text().splitlines()
+                    if (r := json.loads(l)).get("cego") and r["vencedor"] and r["juiz"] == f"{a.juiz}:{modelo}"]
+        saida.write_text("".join(l + "\n" for l in herdados))
+        print(f"{len(herdados)} vereditos cegos aproveitados da rodada {a.rodada - 1}")
     feitos = set()
     if saida.exists():
         for linha in saida.read_text().splitlines():

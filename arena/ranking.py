@@ -107,6 +107,11 @@ def calcular(rodada, tabela):
     }
     if rodada > 1:
         resumo = {"rodada": rodada, "novos": [c["id"] for c in comps if c.get("rodada", 1) == rodada], **resumo}
+    if segundo and len(segundo) == len(jogos):  # o 2º juiz refez todos: dá para mostrar os dois placares
+        for l in linhas:
+            l["vitorias_2o_juiz"] = sum(j["vencedor"] == l["id"] for j in segundo)
+        novos = set(resumo.get("novos", []))
+        resumo["concordancia_novos"] = concordancia(jogos, [j for j in segundo if {j["a"], j["b"]} & novos])
     arquivo_rodada("ranking", rodada, "json").write_text(json.dumps(resumo, ensure_ascii=False, indent=2))
     if tabela:
         print(f"\n== rodada {rodada} ==")

@@ -125,7 +125,7 @@
     <div>
       <span class="chip">Benchmark abierto · modelos locales + suscripción · sin API de pago</span>
       <h1>¿Qué IA dibuja el mejor <span class="amb">capibara en bicicleta</span>?</h1>
-      <p class="lead">Pedimos el mismo dibujo, en código SVG, a 20 modelos: 10 ejecutados en la propia computadora y 10 mediante la suscripción de Claude y de ChatGPT. Un juez comparó todo de a dos, sin saber quién hizo cada dibujo. El kit es abierto: ejecútalo con tus modelos.</p>
+      <p class="lead">Pedimos el mismo dibujo, en código SVG, a 23 modelos: 10 ejecutándose en nuestra propia computadora y 13 mediante la suscripción de Claude y de ChatGPT. Un juez comparó todo de a dos, sin saber quién hizo cada dibujo. El kit es abierto: ejecútalo con tus modelos.</p>
       <div class="cta">
         <a class="btn" href="../../resultados/es/">Ver los resultados</a>
         <a class="btn ghost" href="#guia">Ejecutar en mi PC</a>
@@ -148,6 +148,13 @@
 </div></section>
 
 <section id="rodada"><div class="wrap">
+  <span class="chip">Ronda 3 · 27/12/2026</span>
+  <h2>GPT-6.2 Sol en 1.er lugar, y un dibujo que dividió a los jueces</h2>
+  <p class="sub">Entraron GPT-6.2 Sol, GPT-6.3 Astra y Claude Fable 5.2. Sol ganó 40 de 42 enfrentamientos; Claude Opus 5.6 y Fable 5.1 le siguen de cerca, con 39 cada uno. Fable 5.2 ganó 33 y quedó por debajo de 5.1. GPT-6.3 Astra ganó 26 de 42 para un juez (Claude Sonnet 5.5) y 42 de 42 para el otro (GPT-6 Luna).</p>
+  <div class="ex" style="grid-template-columns:1fr">
+    <figure><img src="../assets/duelo-rodada3.jpg" alt="GPT-6.3 Astra a la izquierda y Claude Opus 5.6 a la derecha" loading="lazy"><figcaption>A la izquierda, GPT-6.3 Astra; a la derecha, Opus 5.6. Cada juez eligió uno. <a href="../../resultados/es/">Ver las tres rondas →</a></figcaption></figure>
+  </div>
+  <p class="sub" style="margin:18px 0 44px">Los dos juzgaron sin ver el nombre de los modelos. Uno es de Anthropic, el otro de OpenAI, y ambas empresas también tienen dibujos en la competencia. Lección para tu prueba: usa más de un juez y revisa los casos en los que no coinciden.</p>
   <span class="chip">Ronda 2 · 27/12/2026</span>
   <h2>Opus 5.6 entra en 2.º lugar</h2>
   <p class="sub">Claude Opus 5.6 ganó 34 de los 36 enfrentamientos. Claude Fable 5.1 sigue en 1.º lugar, con 35 de 36, y entre ellos quedaron 1 a 1. Opus 5.5, la versión anterior, ganó 28 de 36 y perdió las dos veces contra 5.6. Un intento por modelo; los otros 18 dibujos son los de octubre.</p>
@@ -244,7 +251,7 @@
 <pre><span class="k">python3 arena/ranking.py --tabela</span>  <span class="c"># tabla en la terminal + resultados/ranking.json</span>
 <span class="k">python3 arena/galeria.py</span>          <span class="c"># resultados/index.html (+ en/ es/)</span>
 <span class="k">python3 -m http.server 8000</span>      <span class="c"># abre http://localhost:8000/resultados/</span></pre>
-    <p>¿Salió un modelo nuevo? Agrégalo en <code>modelos.json</code> con <code>"rodada": 3</code> y vuelve a ejecutar los cinco pasos: la ronda nueva tiene sus propios archivos y la anterior no cambia.</p>
+    <p>¿Salió un modelo nuevo? Agrégalo en <code>modelos.json</code> con <code>"rodada": 4</code> y vuelve a ejecutar los cinco pasos: la ronda nueva tiene sus propios archivos y la anterior no cambia.</p>
   </div></div>
 </div></section>
 
@@ -268,6 +275,7 @@
   <p class="sub">La arena está abierta. Envía tu ronda mediante un pull request.</p>
   <div class="phase"><div class="tag">Hecho</div><div class="d"><strong>Ronda 1 · 05/10/2026</strong><span>19 modelos, un intento por modelo, juez Claude Sonnet 5.5 + muestra con GPT-6 Luna.</span></div></div>
   <div class="phase"><div class="tag">Hecho</div><div class="d"><strong>Ronda 2 · 27/12/2026</strong><span>Entró Claude Opus 5.6, y los 342 enfrentamientos se juzgaron a ciegas.</span></div></div>
+  <div class="phase"><div class="tag">Hecho</div><div class="d"><strong>Ronda 3 · 27/12/2026</strong><span>Entraron GPT-6.2 Sol, GPT-6.3 Astra y Claude Fable 5.2, con dos jueces en los 462 enfrentamientos.</span></div></div>
   <div class="phase"><div class="tag">Siguiente</div><div class="d"><strong>Tres intentos por modelo</strong><span>Para distinguir un buen modelo de un dibujo afortunado.</span></div></div>
   <div class="phase"><div class="tag">Idea</div><div class="d"><strong>Rondas de la comunidad</strong><span>Cada persona ejecuta la prueba con su computadora y los modelos que tiene; el ranking reúne las rondas.</span></div></div>
   <div class="phase"><div class="tag">Hermano</div><div class="d"><strong>Tríada Letal</strong><span>De la misma presentación: cuándo un agente de IA puede filtrar tus datos. <a href="https://inematds.github.io/triade-letal/guia/es/" target="_blank" rel="noopener">Ver la lista de verificación</a></span></div></div>

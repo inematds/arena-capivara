@@ -4,14 +4,31 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-Qual IA desenha a melhor capivara de bicicleta? Pedimos o mesmo SVG a 20 modelos: 10 rodando no próprio computador (Ollama) e 10 pela assinatura do Claude e do ChatGPT (CLIs `claude` e `codex`). Nenhuma API paga. Um juiz cego comparou os desenhos dois a dois, nas duas ordens.
+Qual IA desenha a melhor capivara de bicicleta? Pedimos o mesmo SVG a 23 modelos: 10 rodando no próprio computador (Ollama) e 13 pela assinatura do Claude e do ChatGPT (CLIs `claude` e `codex`). Nenhuma API paga. Um juiz cego comparou os desenhos dois a dois, nas duas ordens.
 
 Inspirado no benchmark do pelicano de bicicleta de Simon Willison.
 
 ## 📖 Guia e resultado
 
 - Guia (o que é, como rodar, como montar o seu benchmark): **https://inematds.github.io/arena-capivara/guia/**
-- Resultado das rodadas 1 e 2 (ranking, galeria, código de cada SVG): **https://inematds.github.io/arena-capivara/resultados/**
+- Resultado das três rodadas (ranking, galeria, código de cada SVG): **https://inematds.github.io/arena-capivara/resultados/**
+
+## Rodada 3 (27/12/2026): GPT-6.2 Sol, GPT-6.3 Astra e Claude Fable 5.2
+
+| # | Modelo | Juiz Claude Sonnet 5.5, de 42 | Juiz GPT-6 Luna, de 42 |
+|---|---|---|---|
+| **1** | **GPT-6.2 Sol** | **40** | **38** |
+| 2 | Claude Opus 5.6 | 39 | 35 |
+| 3 | Claude Fable 5.1 | 39 | 33 |
+| **4** | **Claude Fable 5.2** | **33** | **25** |
+| 5 | GPT-6.1 Sol | 32 | 37 |
+| 6 | GPT-6 Astra | 32 | 34 |
+| 7 | Claude Opus 5.5 | 30 | 29 |
+| 8 | Qwen 3.8 27B (Ollama) | 27 | 25 |
+| 9 | Claude Sonnet 5.5 | 26 | 25 |
+| **10** | **GPT-6.3 Astra** | **26** | **42** |
+
+Uma tentativa por modelo; os dois juízes julgaram às cegas. A posição segue o Claude Sonnet 5.5, como nas outras rodadas. Opus 5.6 e Fable 5.1 empataram. Os juízes concordaram em 400 dos 462 confrontos, mas discordaram do GPT-6.3 Astra: 10º lugar para um, 1º para o outro. Ainda não testados: Claude Sonnet 5.6, Claude Haiku 5.5, GPT-6.2 Astra, GPT-6.1 Terra, GPT-5.6 Luna e os modelos Gemini.
 
 ## Rodada 2 (27/12/2026): entra o Claude Opus 5.6
 
@@ -58,7 +75,7 @@ python3 arena/galeria.py         # resultados/index.html (+ en/ es/)
 
 Os confrontos (`resultados/pares/`) não vão para o repositório; o `renderizar.py` recria.
 
-Modelo novo: acrescente em `arena/modelos.json` com `"rodada": 3` e rode os mesmos passos. Cada rodada tem os seus arquivos; as anteriores não mudam.
+Modelo novo: acrescente em `arena/modelos.json` com `"rodada": 4` e rode os mesmos passos. Cada rodada tem os seus arquivos; as anteriores não mudam.
 
 Projeto irmão, da mesma palestra: [Tríade Letal](https://inematds.github.io/triade-letal/guia/), quando um agente de IA pode vazar seus dados.
 

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <!-- Fundo -->
+  <rect width="600" height="450" fill="#cfeaf7"/>
+  <circle cx="510" cy="80" r="40" fill="#ffd95a"/>
+  <rect y="370" width="600" height="80" fill="#8ccf7e"/>
+  <rect y="370" width="600" height="8" fill="#6fb563"/>
+
+  <!-- Rodas -->
+  <g fill="none" stroke="#2b2b2b" stroke-width="8">
+    <circle cx="170" cy="310" r="65"/>
+    <circle cx="430" cy="310" r="65"/>
+  </g>
+  <g stroke="#9a9a9a" stroke-width="2">
+    <line x1="170" y1="245" x2="170" y2="375"/>
+    <line x1="105" y1="310" x2="235" y2="310"/>
+    <line x1="124" y1="264" x2="216" y2="356"/>
+    <line x1="124" y1="356" x2="216" y2="264"/>
+    <line x1="430" y1="245" x2="430" y2="375"/>
+    <line x1="365" y1="310" x2="495" y2="310"/>
+    <line x1="384" y1="264" x2="476" y2="356"/>
+    <line x1="384" y1="356" x2="476" y2="264"/>
+  </g>
+  <circle cx="170" cy="310" r="7" fill="#2b2b2b"/>
+  <circle cx="430" cy="310" r="7" fill="#2b2b2b"/>
+
+  <!-- Quadro da bicicleta -->
+  <g fill="none" stroke="#e63946" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M170 310 L290 310 L235 220 Z"/>
+    <path d="M235 220 L390 220 L290 310"/>
+    <path d="M430 310 L385 195"/>
+    <path d="M235 220 L228 200"/>
+  </g>
+  <!-- Guidão -->
+  <path d="M385 195 L410 185" stroke="#2b2b2b" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <!-- Selim -->
+  <rect x="200" y="190" width="60" height="13" rx="6" fill="#2b2b2b"/>
+
+  <!-- Perna traseira (atrás) -->
+  <path d="M250 205 L300 250 L310 330" stroke="#7a5230" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Pedivela e pedais -->
+  <circle cx="290" cy="310" r="14" fill="#555"/>
+  <line x1="270" y1="290" x2="310" y2="330" stroke="#2b2b2b" stroke-width="6" stroke-linecap="round"/>
+  <rect x="296" y="326" width="28" height="8" rx="3" fill="#2b2b2b"/>
+  <rect x="256" y="286" width="28" height="8" rx="3" fill="#2b2b2b"/>
+
+  <!-- Corpo da capivara -->
+  <ellipse cx="275" cy="165" rx="95" ry="58" fill="#9b6b3f" transform="rotate(-12 275 165)"/>
+
+  <!-- Perna dianteira (frente) -->
+  <path d="M245 205 L285 240 L270 290" stroke="#9b6b3f" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <ellipse cx="272" cy="289" rx="16" ry="8" fill="#5c3d22"/>
+
+  <!-- Braço -->
+  <path d="M335 160 L375 185 L405 186" stroke="#9b6b3f" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="406" cy="186" r="11" fill="#5c3d22"/>
+
+  <!-- Cabeça -->
+  <rect x="330" y="65" width="120" height="78" rx="34" fill="#a87545"/>
+  <!-- Focinho -->
+  <rect x="405" y="80" width="52" height="58" rx="22" fill="#8a5d36"/>
+  <ellipse cx="447" cy="97" rx="4" ry="6" fill="#3b2614"/>
+  <path d="M430 124 Q442 130 454 122" stroke="#3b2614" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- Orelha -->
+  <ellipse cx="352" cy="66" rx="13" ry="11" fill="#7a5230"/>
+  <ellipse cx="352" cy="67" rx="6" ry="5" fill="#5c3d22"/>
+  <!-- Olho -->
+  <circle cx="392" cy="90" r="7" fill="#1e1e1e"/>
+  <circle cx="394" cy="88" r="2.2" fill="#fff"/>
+</svg>

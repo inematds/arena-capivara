@@ -1,0 +1,15 @@
+{
+  "id": "gpt-6-3-astra",
+  "motor": "codex",
+  "modelo": "gpt-6.3-astra",
+  "rotulo": "GPT-6.3 Astra",
+  "familia": "OpenAI",
+  "rodada": 3,
+  "anterior": "gpt-6-astra",
+  "segundos": 101.6,
+  "tem_svg": true,
+  "erro": null,
+  "bytes_svg": 11642,
+  "data": "2026-12-27T23:40:36",
+  "renderizou": true
+}

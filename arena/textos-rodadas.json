@@ -1,53 +1,119 @@
 {
  "pt": {
   "chip": "Rodada {n} · {data}",
-  "titulo": "{novo} entra na arena",
-  "intro": "Ele venceu 34 dos 36 confrontos e ficou em 2º lugar entre 19 desenhos. O Claude Fable 5.1 continua em 1º, com 35 de 36: a diferença é de um confronto, e entre os dois deu 1 a 1. O Opus 5.5, a versão anterior, venceu 28 de 36 e perdeu as duas vezes para o 5.6.",
-  "duelo": "{antes} contra {novo}",
-  "duelo_txt": "À esquerda, a versão anterior; à direita, a nova. O que o juiz escreveu:",
-  "como": [
-   "{n} desenhos: {velhos} são os de 05/10/2026, sem refazer, e 1 é o do {novo}, feito em {data}. Uma tentativa por modelo: valeu a primeira. É uma foto, não uma sentença.",
-   "Só o {novo} é novo. As versões mais recentes das outras IAs não foram testadas aqui.",
-   "Todos os {j} confrontos foram julgados em {data} pelo mesmo juiz da rodada 1 (<b>{juiz}</b>), cada par nas duas ordens. Vencer é a preferência do juiz, não um acerto.",
-   "Correção no método: na rodada 1 a imagem não mostrava nomes, mas o arquivo entregue aos juízes trazia no nome os dois modelos. Agora o arquivo tem nome neutro. Dos {tot} vereditos de outubro, {ig} se repetiram às cegas.",
-   "Segundo juiz (<b>{j2}</b>), de outra empresa: refez {p} confrontos (64 sorteados em outubro e os 36 do {novo}) e concordou em {ig2}. Só com ele, o {novo} venceu 33 de 36.",
-   "O juiz principal é um Claude, da mesma empresa do 1º e do 2º colocados. Os dois juízes também têm desenho na disputa. Leve isso em conta.",
-   "No total, os lados ficaram equilibrados: o esquerdo venceu {viesA} das vezes. Mesmo assim, em {virou} dos {pares} pares o vencedor mudou quando os desenhos trocaram de lado."
-  ],
-  "nota1": "<b>Nota de 27/12/2026.</b> Os números abaixo são os publicados em 05/10/2026, sem mudança. Descobrimos depois que o nome do arquivo entregue aos juízes trazia os dois modelos, então esta rodada não foi totalmente às cegas. Refizemos os {tot} confrontos com nome neutro: {ig} vereditos se repetiram."
+  "1": {
+   "nota": "<b>Nota de 27/12/2026.</b> Os números abaixo são os publicados em 05/10/2026, sem mudança. Descobrimos depois que o nome do arquivo entregue aos juízes trazia os dois modelos, então esta rodada não foi totalmente às cegas. Refizemos os {tot} confrontos com nome neutro: {ig} vereditos se repetiram."
+  },
+  "2": {
+   "titulo": "{novo} entra na arena",
+   "intro": "Ele venceu 34 dos 36 confrontos e ficou em 2º lugar entre 19 desenhos. O Claude Fable 5.1 continua em 1º, com 35 de 36: a diferença é de um confronto, e entre os dois deu 1 a 1. O Opus 5.5, a versão anterior, venceu 28 de 36 e perdeu as duas vezes para o 5.6.",
+   "duelo": "{antes} contra {novo}",
+   "duelo_txt": "À esquerda, a versão anterior; à direita, a nova. O que o juiz escreveu:",
+   "como": [
+    "{n} desenhos: {velhos} são os de 05/10/2026, sem refazer, e 1 é o do {novo}, feito em {data}. Uma tentativa por modelo: valeu a primeira. É uma foto, não uma sentença.",
+    "Só o {novo} é novo. As versões mais recentes das outras IAs não foram testadas aqui.",
+    "Todos os {j} confrontos foram julgados em {data} pelo mesmo juiz da rodada 1 (<b>{juiz}</b>), cada par nas duas ordens. Vencer é a preferência do juiz, não um acerto.",
+    "Correção no método: na rodada 1 a imagem não mostrava nomes, mas o arquivo entregue aos juízes trazia no nome os dois modelos. Agora o arquivo tem nome neutro. Dos {tot} vereditos de outubro, {ig} se repetiram às cegas.",
+    "Segundo juiz (<b>{j2}</b>), de outra empresa: refez {p} confrontos (64 sorteados em outubro e os 36 do {novo}) e concordou em {ig2}. Só com ele, o {novo} venceu 33 de 36.",
+    "O juiz principal é um Claude, da mesma empresa do 1º e do 2º colocados. Os dois juízes também têm desenho na disputa. Leve isso em conta.",
+    "No total, os lados ficaram equilibrados: o esquerdo venceu {viesA} das vezes. Mesmo assim, em {virou} dos {pares} pares o vencedor mudou quando os desenhos trocaram de lado."
+   ]
+  },
+  "3": {
+   "titulo": "GPT-6.2 Sol, GPT-6.3 Astra e Claude Fable 5.2 entram na arena",
+   "intro": "O GPT-6.2 Sol ficou em 1º, com 40 dos 42 confrontos. O Claude Opus 5.6 e o Claude Fable 5.1 vêm logo atrás, empatados com 39. O Claude Fable 5.2 venceu 33 e perdeu as duas vezes para o 5.1. O GPT-6.3 Astra dividiu os juízes: venceu 26 de 42 para o Claude Sonnet 5.5 (10º lugar) e 42 de 42 para o GPT-6 Luna (1º lugar). A tabela mostra os dois placares; a posição segue o Sonnet, como nas outras rodadas.",
+   "duelo": "Onde os juízes discordam: {antes} contra {novo}",
+   "duelo_txt": "O Claude Sonnet 5.5 preferiu o Opus 5.6; o GPT-6 Luna preferiu o GPT-6.3 Astra. O que cada um escreveu:",
+   "como": [
+    "{n} desenhos: 18 de 05/10/2026 e 4 de 27/12/2026, dos quais 3 são novos nesta rodada. Uma tentativa por modelo: valeu a primeira. É uma foto, não uma sentença.",
+    "Juiz principal: <b>{juiz}</b>, às cegas, cada par nas duas ordens. Ele julgou os {pn} confrontos dos modelos novos; os outros 342 vereditos, também às cegas, vêm da rodada 2. Vencer é a preferência do juiz, não um acerto.",
+    "Segundo juiz: <b>{j2}</b>. Desta vez ele julgou os {p} confrontos. Os dois concordaram em {ig2} de {p} no total, mas só em {ign} de {pn} nos confrontos dos modelos novos.",
+    "Um juiz é da Anthropic e o outro é da OpenAI, e os dois também têm desenho na disputa. Com um juiz só, a conclusão sobre o GPT-6.3 Astra seria outra.",
+    "No total, os lados ficaram equilibrados: o esquerdo venceu {viesA} das vezes. Mesmo assim, em {virou} dos {pares} pares o vencedor mudou quando os desenhos trocaram de lado.",
+    "Ainda não testados: Claude Sonnet 5.6, Claude Haiku 5.5, GPT-6.2 Astra, GPT-6.1 Terra, GPT-5.6 Luna e os modelos Gemini."
+   ],
+   "par": [
+    "gpt-6-3-astra",
+    "claude-opus-5-6"
+   ]
+  }
  },
  "en": {
   "chip": "Round {n} · {data}",
-  "titulo": "{novo} enters the arena",
-  "intro": "It won 34 of 36 matchups and placed 2nd among 19 drawings. Claude Fable 5.1 remains in 1st, with 35 of 36: the gap is a single matchup, and the two of them split theirs 1–1. Opus 5.5, the previous version, won 28 of 36 and lost both times to 5.6.",
-  "duelo": "{antes} vs. {novo}",
-  "duelo_txt": "On the left, the previous version; on the right, the new one. What the judge wrote:",
-  "como": [
-   "{n} drawings: {velhos} are the ones from 2026-10-05, not redone, and 1 is from {novo}, made on {data}. One attempt per model: the first one counted. It's a snapshot, not a final verdict.",
-   "Only {novo} is new. The latest versions of the other AIs were not tested here.",
-   "All {j} matchups were judged on {data} by the same judge as in round 1 (<b>{juiz}</b>), with each pair shown in both orders. Winning reflects the judge's preference, not correctness.",
-   "Method correction: in round 1 the image showed no names, but the name of the file handed to the judges included both models. Now the file has a neutral name. Of the {tot} October verdicts, {ig} were repeated in the blind rerun.",
-   "Second judge (<b>{j2}</b>), from another company: it redid {p} matchups (64 randomly drawn in October and the 36 involving {novo}) and agreed on {ig2}. With this judge alone, {novo} won 33 of 36.",
-   "The head judge is a Claude, from the same company as the 1st and 2nd place finishers. Both judges also have a drawing in the competition. Keep that in mind.",
-   "Overall, the two sides came out even: the left one won {viesA} of the time. Even so, in {virou} of the {pares} pairs the winner changed when the drawings swapped sides."
-  ],
-  "nota1": "<b>Note dated 2026-12-27.</b> The numbers below are the ones published on 2026-10-05, unchanged. We later found that the name of the file handed to the judges included both models, so this round was not fully blind. We redid the {tot} matchups with a neutral file name: {ig} verdicts were repeated."
+  "1": {
+   "nota": "<b>Note dated 2026-12-27.</b> The numbers below are the ones published on 2026-10-05, unchanged. We later found that the name of the file handed to the judges included both models, so this round was not fully blind. We redid the {tot} matchups with a neutral file name: {ig} verdicts were repeated."
+  },
+  "2": {
+   "titulo": "{novo} enters the arena",
+   "intro": "It won 34 of 36 matchups and placed 2nd among 19 drawings. Claude Fable 5.1 remains in 1st, with 35 of 36: the gap is a single matchup, and the two of them split theirs 1–1. Opus 5.5, the previous version, won 28 of 36 and lost both times to 5.6.",
+   "duelo": "{antes} vs. {novo}",
+   "duelo_txt": "On the left, the previous version; on the right, the new one. What the judge wrote:",
+   "como": [
+    "{n} drawings: {velhos} are the ones from 2026-10-05, not redone, and 1 is from {novo}, made on {data}. One attempt per model: the first one counted. It's a snapshot, not a final verdict.",
+    "Only {novo} is new. The latest versions of the other AIs were not tested here.",
+    "All {j} matchups were judged on {data} by the same judge as in round 1 (<b>{juiz}</b>), with each pair shown in both orders. Winning reflects the judge's preference, not correctness.",
+    "Method correction: in round 1 the image showed no names, but the name of the file handed to the judges included both models. Now the file has a neutral name. Of the {tot} October verdicts, {ig} were repeated in the blind rerun.",
+    "Second judge (<b>{j2}</b>), from another company: it redid {p} matchups (64 randomly drawn in October and the 36 involving {novo}) and agreed on {ig2}. With this judge alone, {novo} won 33 of 36.",
+    "The head judge is a Claude, from the same company as the 1st and 2nd place finishers. Both judges also have a drawing in the competition. Keep that in mind.",
+    "Overall, the two sides came out even: the left one won {viesA} of the time. Even so, in {virou} of the {pares} pairs the winner changed when the drawings swapped sides."
+   ]
+  },
+  "3": {
+   "titulo": "GPT-6.2 Sol, GPT-6.3 Astra, and Claude Fable 5.2 enter the arena",
+   "intro": "GPT-6.2 Sol placed 1st, winning 40 of 42 matchups. Claude Opus 5.6 and Claude Fable 5.1 follow close behind, tied at 39. Claude Fable 5.2 won 33 and lost both times to 5.1. GPT-6.3 Astra split the judges: it won 26 of 42 according to Claude Sonnet 5.5 (10th place) and 42 of 42 according to GPT-6 Luna (1st place). The table shows both scores; the ranking follows Sonnet, as in the other rounds.",
+   "duelo": "Where the judges disagree: {antes} vs. {novo}",
+   "duelo_txt": "Claude Sonnet 5.5 preferred Opus 5.6; GPT-6 Luna preferred GPT-6.3 Astra. Here's what each one wrote:",
+   "como": [
+    "{n} drawings: 18 from 2026-10-05 and 4 from 2026-12-27, 3 of which are new in this round. One attempt per model: the first one counted. It's a snapshot, not a verdict.",
+    "Main judge: <b>{juiz}</b>, blind, with each pair shown in both orders. It judged the {pn} matchups involving the new models; the other 342 verdicts, also blind, come from round 2. A win reflects the judge's preference, not a correct answer.",
+    "Second judge: <b>{j2}</b>. This time it judged all {p} matchups. The two agreed on {ig2} of {p} overall, but on only {ign} of {pn} in the matchups involving the new models.",
+    "One judge is from Anthropic and the other is from OpenAI, and both companies also have drawings in the contest. With only one judge, the conclusion about GPT-6.3 Astra would be different.",
+    "Overall, the sides were balanced: the left one won {viesA} of the time. Even so, in {virou} of the {pares} pairs, the winner changed when the drawings switched sides.",
+    "Not yet tested: Claude Sonnet 5.6, Claude Haiku 5.5, GPT-6.2 Astra, GPT-6.1 Terra, GPT-5.6 Luna, and the Gemini models."
+   ],
+   "par": [
+    "gpt-6-3-astra",
+    "claude-opus-5-6"
+   ]
+  }
  },
  "es": {
   "chip": "Ronda {n} · {data}",
-  "titulo": "{novo} entra a la arena",
-  "intro": "Ganó 34 de los 36 enfrentamientos y quedó en 2.º lugar entre 19 dibujos. Claude Fable 5.1 sigue en 1.º, con 35 de 36: la diferencia es de un enfrentamiento, y entre ambos quedaron 1 a 1. Opus 5.5, la versión anterior, ganó 28 de 36 y perdió las dos veces contra 5.6.",
-  "duelo": "{antes} contra {novo}",
-  "duelo_txt": "A la izquierda, la versión anterior; a la derecha, la nueva. Lo que escribió el juez:",
-  "como": [
-   "{n} dibujos: {velhos} son los del 05/10/2026, sin rehacer, y 1 es el de {novo}, hecho el {data}. Un intento por modelo: valió el primero. Es una foto del momento, no una sentencia.",
-   "Solo {novo} es nuevo. Las versiones más recientes de las otras IA no se probaron aquí.",
-   "Los {j} enfrentamientos fueron juzgados el {data} por el mismo juez de la ronda 1 (<b>{juiz}</b>), cada par en los dos órdenes. Ganar significa que el juez lo prefirió, no que haya acertado.",
-   "Corrección en el método: en la ronda 1 la imagen no mostraba nombres, pero el nombre del archivo entregado a los jueces incluía los dos modelos. Ahora el archivo tiene un nombre neutro. De los {tot} veredictos de octubre, {ig} se repitieron a ciegas.",
-   "Segundo juez (<b>{j2}</b>), de otra empresa: rehízo {p} enfrentamientos (64 elegidos al azar en octubre y los 36 de {novo}) y coincidió en {ig2}. Solo con este juez, {novo} ganó 33 de 36.",
-   "El juez principal es un Claude, de la misma empresa que el 1.º y el 2.º lugar. Los dos jueces también tienen un dibujo en la competencia. Tenlo en cuenta.",
-   "En total, los lados quedaron equilibrados: el izquierdo ganó {viesA} de las veces. Aun así, en {virou} de los {pares} pares el ganador cambió cuando los dibujos intercambiaron de lado."
-  ],
-  "nota1": "<b>Nota del 27/12/2026.</b> Las cifras de abajo son las publicadas el 05/10/2026, sin cambios. Después descubrimos que el nombre del archivo entregado a los jueces incluía los dos modelos, así que esta ronda no fue totalmente a ciegas. Rehicimos los {tot} enfrentamientos con un nombre neutro: {ig} veredictos se repitieron."
+  "1": {
+   "nota": "<b>Nota del 27/12/2026.</b> Las cifras de abajo son las publicadas el 05/10/2026, sin cambios. Después descubrimos que el nombre del archivo entregado a los jueces incluía los dos modelos, así que esta ronda no fue totalmente a ciegas. Rehicimos los {tot} enfrentamientos con un nombre neutro: {ig} veredictos se repitieron."
+  },
+  "2": {
+   "titulo": "{novo} entra a la arena",
+   "intro": "Ganó 34 de los 36 enfrentamientos y quedó en 2.º lugar entre 19 dibujos. Claude Fable 5.1 sigue en 1.º, con 35 de 36: la diferencia es de un enfrentamiento, y entre ambos quedaron 1 a 1. Opus 5.5, la versión anterior, ganó 28 de 36 y perdió las dos veces contra 5.6.",
+   "duelo": "{antes} contra {novo}",
+   "duelo_txt": "A la izquierda, la versión anterior; a la derecha, la nueva. Lo que escribió el juez:",
+   "como": [
+    "{n} dibujos: {velhos} son los del 05/10/2026, sin rehacer, y 1 es el de {novo}, hecho el {data}. Un intento por modelo: valió el primero. Es una foto del momento, no una sentencia.",
+    "Solo {novo} es nuevo. Las versiones más recientes de las otras IA no se probaron aquí.",
+    "Los {j} enfrentamientos fueron juzgados el {data} por el mismo juez de la ronda 1 (<b>{juiz}</b>), cada par en los dos órdenes. Ganar significa que el juez lo prefirió, no que haya acertado.",
+    "Corrección en el método: en la ronda 1 la imagen no mostraba nombres, pero el nombre del archivo entregado a los jueces incluía los dos modelos. Ahora el archivo tiene un nombre neutro. De los {tot} veredictos de octubre, {ig} se repitieron a ciegas.",
+    "Segundo juez (<b>{j2}</b>), de otra empresa: rehízo {p} enfrentamientos (64 elegidos al azar en octubre y los 36 de {novo}) y coincidió en {ig2}. Solo con este juez, {novo} ganó 33 de 36.",
+    "El juez principal es un Claude, de la misma empresa que el 1.º y el 2.º lugar. Los dos jueces también tienen un dibujo en la competencia. Tenlo en cuenta.",
+    "En total, los lados quedaron equilibrados: el izquierdo ganó {viesA} de las veces. Aun así, en {virou} de los {pares} pares el ganador cambió cuando los dibujos intercambiaron de lado."
+   ]
+  },
+  "3": {
+   "titulo": "GPT-6.2 Sol, GPT-6.3 Astra y Claude Fable 5.2 entran a la arena",
+   "intro": "GPT-6.2 Sol quedó en 1.º lugar, con 40 de los 42 enfrentamientos. Claude Opus 5.6 y Claude Fable 5.1 le siguen de cerca, empatados con 39. Claude Fable 5.2 ganó 33 y perdió las dos veces contra 5.1. GPT-6.3 Astra dividió a los jueces: ganó 26 de 42 según Claude Sonnet 5.5 (10.º lugar) y 42 de 42 según GPT-6 Luna (1.º lugar). La tabla muestra los dos marcadores; la posición sigue a Sonnet, como en las otras rondas.",
+   "duelo": "Donde los jueces no coinciden: {antes} contra {novo}",
+   "duelo_txt": "Claude Sonnet 5.5 prefirió Opus 5.6; GPT-6 Luna prefirió GPT-6.3 Astra. Lo que escribió cada uno:",
+   "como": [
+    "{n} dibujos: 18 del 05/10/2026 y 4 del 27/12/2026, de los cuales 3 son nuevos en esta ronda. Un intento por modelo: valió el primero. Es una foto del momento, no una sentencia.",
+    "Juez principal: <b>{juiz}</b>, a ciegas, cada par en los dos órdenes. Juzgó los {pn} enfrentamientos de los modelos nuevos; los otros 342 veredictos, también a ciegas, vienen de la ronda 2. Ganar es la preferencia del juez, no un acierto.",
+    "Segundo juez: <b>{j2}</b>. Esta vez juzgó los {p} enfrentamientos. Los dos coincidieron en {ig2} de {p} en total, pero solo en {ign} de {pn} en los enfrentamientos de los modelos nuevos.",
+    "Un juez es de Anthropic y el otro es de OpenAI, y ambas empresas también tienen dibujos en la competencia. Con un solo juez, la conclusión sobre GPT-6.3 Astra sería otra.",
+    "En total, los lados quedaron equilibrados: el izquierdo ganó el {viesA} de las veces. Aun así, en {virou} de los {pares} pares el ganador cambió cuando los dibujos cambiaron de lado.",
+    "Aún no probados: Claude Sonnet 5.6, Claude Haiku 5.5, GPT-6.2 Astra, GPT-6.1 Terra, GPT-5.6 Luna y los modelos Gemini."
+   ],
+   "par": [
+    "gpt-6-3-astra",
+    "claude-opus-5-6"
+   ]
+  }
  }
 }
