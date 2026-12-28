@@ -35,3 +35,4 @@ Formato: `- AAAA-MM-DD HH:MM · fato|aprendizado|glossário|armadilha · texto`
 - Sonnet /42: Sol 6.2 40 · Opus 5.6 39 · Fable 5.1 39 · Fable 5.2 33 · Astra 6.3 26 (10º). Luna /42: Astra 6.3 42 · Sol 6.2 38 · Sol 6.1 37 · Opus 5.6 35 · Fable 5.1 33 · Fable 5.2 25. Sonnet diz que o animal do Astra "parece um urso". Publicar sempre os dois.
 - Não testados pela assinatura: Sonnet 5.6, Haiku 5.5, GPT-6.2 Astra, GPT-6.1 Terra, GPT-5.6 Luna; Gemini 4 (via `agy`, arena não tem motor). gpt-6.2-luna e gpt-6.3-sol não existem na conta.
 - Vídeo da rodada 2 (x3 item 5882) diz "Fable 5.1 segue em 1º": vale só para a rodada 2.
+- **23h59: rodada 3 publicada e aprovada** (arena 9, capacidades-ia 10). Pergunta aberta ao Nei: refazer o vídeo da rodada 2 com a 3? rodar Sonnet 5.6, Haiku 5.5 e Astra 6.2? (padrão: não)
