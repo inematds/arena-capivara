@@ -341,7 +341,7 @@ def main():
             destino = f"duelo-rodada{n}.png"
             data = data_de(dados["novos"])
         origem = RES / "pares" / f"{par[0]}__{par[1]}.png"
-        dados["sem_duelo"] = not origem.exists()  # modelo novo sem SVG válido não tem confronto
+        dados["sem_duelo"] = not origem.exists() or (n > 1 and not set(dados["novos"]) & set(validos))  # modelo novo sem SVG válido não tem confronto
         if not dados["sem_duelo"]:
             shutil.copy(origem, RES / destino)  # pares/ não vai pro git
         dados["duelo_par"] = par
