@@ -24,7 +24,7 @@ Inspired by Simon Willison's pelican-riding-a-bicycle benchmark.
 | 5 | Claude Opus 5.5 | 28 | 78% |
 | 6 | Qwen 3.8 27B (Ollama) | 25 | 69% |
 
-One attempt by Opus 5.6 against the 18 drawings from October; the latest versions of the other AIs were not tested. Fable 5.1 and Opus 5.6 split 1 to 1. Same judge as in round 1 (Claude Sonnet 5.5, from the same company as the top two), 342 matchups. The second judge (GPT-6 Luna) agreed on 91 of the 100 it redid and gave Opus 5.6 33 of 36.
+One attempt by Opus 5.6 against the 18 drawings from October; the latest versions of the other AIs were not tested. Fable 5.1 and Opus 5.6 split 1 to 1. Same judge as in round 1 (Claude Sonnet 5.5, from the same company as the top two), 342 matchups. The second judge (GPT-6 Luna) agreed on 91 of the 100 it redid and gave Opus 5.6 33 of 36. The table shows the top 6 of 19; both judges also have a drawing in the competition.
 
 **Method correction:** in round 1, the name of the file handed to the judges included both models. It is now neutral. When redone blind, 294 of the 306 October verdicts came out the same. The round 1 table, below, remains as published.
 

@@ -11,8 +11,8 @@
    "Todos os {j} confrontos foram julgados em {data} pelo mesmo juiz da rodada 1 (<b>{juiz}</b>), cada par nas duas ordens. Vencer é a preferência do juiz, não um acerto.",
    "Correção no método: na rodada 1 a imagem não mostrava nomes, mas o arquivo entregue aos juízes trazia no nome os dois modelos. Agora o arquivo tem nome neutro. Dos {tot} vereditos de outubro, {ig} se repetiram às cegas.",
    "Segundo juiz (<b>{j2}</b>), de outra empresa: refez {p} confrontos (64 sorteados em outubro e os 36 do {novo}) e concordou em {ig2}. Só com ele, o {novo} venceu 33 de 36.",
-   "O juiz principal é um Claude, da mesma empresa do 1º e do 2º colocados. Leve isso em conta.",
-   "O lado esquerdo venceu {viesA} das vezes (50% = sem viés de posição)."
+   "O juiz principal é um Claude, da mesma empresa do 1º e do 2º colocados. Os dois juízes também têm desenho na disputa. Leve isso em conta.",
+   "No total, os lados ficaram equilibrados: o esquerdo venceu {viesA} das vezes. Mesmo assim, em {virou} dos {pares} pares o vencedor mudou quando os desenhos trocaram de lado."
   ],
   "nota1": "<b>Nota de 27/12/2026.</b> Os números abaixo são os publicados em 05/10/2026, sem mudança. Descobrimos depois que o nome do arquivo entregue aos juízes trazia os dois modelos, então esta rodada não foi totalmente às cegas. Refizemos os {tot} confrontos com nome neutro: {ig} vereditos se repetiram."
  },
@@ -28,8 +28,8 @@
    "All {j} matchups were judged on {data} by the same judge as in round 1 (<b>{juiz}</b>), with each pair shown in both orders. Winning reflects the judge's preference, not correctness.",
    "Method correction: in round 1 the image showed no names, but the name of the file handed to the judges included both models. Now the file has a neutral name. Of the {tot} October verdicts, {ig} were repeated in the blind rerun.",
    "Second judge (<b>{j2}</b>), from another company: it redid {p} matchups (64 randomly drawn in October and the 36 involving {novo}) and agreed on {ig2}. With this judge alone, {novo} won 33 of 36.",
-   "The main judge is a Claude model, from the same company as the 1st and 2nd place finishers. Keep that in mind.",
-   "The left side won {viesA} of the time (50% = no position bias)."
+   "The head judge is a Claude, from the same company as the 1st and 2nd place finishers. Both judges also have a drawing in the competition. Keep that in mind.",
+   "Overall, the two sides came out even: the left one won {viesA} of the time. Even so, in {virou} of the {pares} pairs the winner changed when the drawings swapped sides."
   ],
   "nota1": "<b>Note dated 2026-12-27.</b> The numbers below are the ones published on 2026-10-05, unchanged. We later found that the name of the file handed to the judges included both models, so this round was not fully blind. We redid the {tot} matchups with a neutral file name: {ig} verdicts were repeated."
  },
@@ -45,8 +45,8 @@
    "Los {j} enfrentamientos fueron juzgados el {data} por el mismo juez de la ronda 1 (<b>{juiz}</b>), cada par en los dos órdenes. Ganar significa que el juez lo prefirió, no que haya acertado.",
    "Corrección en el método: en la ronda 1 la imagen no mostraba nombres, pero el nombre del archivo entregado a los jueces incluía los dos modelos. Ahora el archivo tiene un nombre neutro. De los {tot} veredictos de octubre, {ig} se repitieron a ciegas.",
    "Segundo juez (<b>{j2}</b>), de otra empresa: rehízo {p} enfrentamientos (64 elegidos al azar en octubre y los 36 de {novo}) y coincidió en {ig2}. Solo con este juez, {novo} ganó 33 de 36.",
-   "El juez principal es un Claude, de la misma empresa que el 1.º y el 2.º lugar. Tenlo en cuenta.",
-   "El lado izquierdo ganó el {viesA} de las veces (50% = sin sesgo de posición)."
+   "El juez principal es un Claude, de la misma empresa que el 1.º y el 2.º lugar. Los dos jueces también tienen un dibujo en la competencia. Tenlo en cuenta.",
+   "En total, los lados quedaron equilibrados: el izquierdo ganó {viesA} de las veces. Aun así, en {virou} de los {pares} pares el ganador cambió cuando los dibujos intercambiaron de lado."
   ],
   "nota1": "<b>Nota del 27/12/2026.</b> Las cifras de abajo son las publicadas el 05/10/2026, sin cambios. Después descubrimos que el nombre del archivo entregado a los jueces incluía los dos modelos, así que esta ronda no fue totalmente a ciegas. Rehicimos los {tot} enfrentamientos con un nombre neutro: {ig} veredictos se repitieron."
  }

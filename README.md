@@ -24,7 +24,7 @@ Inspirado no benchmark do pelicano de bicicleta de Simon Willison.
 | 5 | Claude Opus 5.5 | 28 | 78% |
 | 6 | Qwen 3.8 27B (Ollama) | 25 | 69% |
 
-Uma tentativa do Opus 5.6 contra os 18 desenhos de outubro; as versões mais recentes das outras IAs não foram testadas. Entre o Fable 5.1 e o Opus 5.6 deu 1 a 1. Mesmo juiz da rodada 1 (Claude Sonnet 5.5, da mesma empresa dos dois primeiros), 342 confrontos. O segundo juiz (GPT-6 Luna) concordou em 91 dos 100 que refez e deu 33 de 36 ao Opus 5.6.
+Uma tentativa do Opus 5.6 contra os 18 desenhos de outubro; as versões mais recentes das outras IAs não foram testadas. Entre o Fable 5.1 e o Opus 5.6 deu 1 a 1. Mesmo juiz da rodada 1 (Claude Sonnet 5.5, da mesma empresa dos dois primeiros), 342 confrontos. O segundo juiz (GPT-6 Luna) concordou em 91 dos 100 que refez e deu 33 de 36 ao Opus 5.6. A tabela mostra os 6 primeiros de 19; os dois juízes também têm desenho na disputa.
 
 **Correção no método:** na rodada 1, o nome do arquivo entregue aos juízes trazia os dois modelos. Agora é neutro. Refeitos às cegas, 294 dos 306 vereditos de outubro se repetiram. A tabela da rodada 1, abaixo, fica como foi publicada.
 

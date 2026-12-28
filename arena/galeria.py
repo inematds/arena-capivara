@@ -160,7 +160,7 @@ def bloco(lg, dados, data, outubro=None):
     novos = set(dados.get("novos", []))
     if rod > 1:
         extra = {"n": len(validos), "velhos": len(validos) - len(novos), "novo": " / ".join(x["rotulo"] for x in rk if x["id"] in novos),
-                 "data": data, "j": dados["julgamentos"], "juiz": dados["juiz"].split(":", 1)[-1], "viesA": pct(dados["vies_lado_A"]),
+                 "data": data, "j": dados["julgamentos"], "juiz": dados["juiz"].split(":", 1)[-1], "viesA": pct(dados["vies_lado_A"]), **dados["troca"],
                  "j2": (dados["segundo_juiz"] or ":").split(":", 1)[1], "p": (conc or {}).get("pares"), "ig2": (conc or {}).get("iguais"), **outubro}
         itens = [s.format(**extra) for s in r["como"]]
 
@@ -284,6 +284,13 @@ def veredito(arq, a, b):
             return j.get("motivo")
 
 
+def troca_de_lado(arq):
+    """Em quantos pares o vencedor mudou quando os desenhos trocaram de lado."""
+    v = {(j["a"], j["b"]): j["vencedor"] for j in map(json.loads, arq.read_text().splitlines())}
+    pares = [k for k in v if k[0] < k[1] and k[::-1] in v]
+    return {"virou": sum(v[k] != v[k[::-1]] for k in pares), "pares": len(pares)}
+
+
 def repetidos():
     """Quantos vereditos publicados na rodada 1 (nome dos modelos no arquivo) se repetiram na rodada 2, às cegas."""
     def ler(n):
@@ -309,6 +316,7 @@ def main():
         shutil.copy(RES / "pares" / f"{par[0]}__{par[1]}.png", RES / destino)  # pares/ não vai pro git
         dados["duelo_par"] = par
         dados["duelo_motivo"] = veredito(arquivo_rodada("julgamentos", n, "jsonl"), *par)
+        dados["troca"] = troca_de_lado(arquivo_rodada("julgamentos", n, "jsonl"))
         rodadas.append((dados, data))
     prompt = (ARENA / "prompt.txt").read_text().strip()
     outubro = repetidos() if ultima_rodada() > 1 else None
