@@ -13,7 +13,7 @@ Inspired by Simon Willison's pelican-riding-a-bicycle benchmark.
 - Guide (what it is, how to run it, how to build your own benchmark): **https://inematds.github.io/arena-capivara/guia/en/**
 - Results of all four rounds (ranking, gallery, code for each SVG): **https://inematds.github.io/arena-capivara/resultados/en/**
 
-## Round 4 (December 28, 2026): four stronger judges
+## Round 4 (December 28, 2026): four judges
 
 | # | Model | Total | Judge Fable 5.2 | Judge Astra 6.3 | Judge Opus 5.6 | Judge Sol 6.2 |
 |---|---|---|---|---|---|---|
@@ -93,7 +93,7 @@ The matchup images (`resultados/pares/`) are not in the repository; `renderizar.
 
 New model: add it to `arena/modelos.json` with `"rodada": 5` and run the same steps. Each round has its own files; previous ones don't change.
 
-The judges are listed in `modelos.json`, in the `juizes` field: today there are four, two from Claude and two from GPT. Remove the ones you don't have. No judge votes on its own drawing.
+The judges are listed in `modelos.json`, in the `juizes` field: today there are four, two from Claude and two from GPT. To use other judges, register a panel with your round number (for example, `"5"`) and leave the round 4 one as it is. No judge votes on its own drawing.
 
 Sister project from the same talk: [Lethal Trifecta](https://inematds.github.io/triade-letal/guia/en/), when an AI agent can leak your data.
 

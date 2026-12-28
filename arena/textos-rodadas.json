@@ -39,8 +39,8 @@
    "taxa": "Taxa · claude-sonnet-5-5"
   },
   "4": {
-   "titulo": "Quatro juízes mais fortes, e dois empatados no topo",
-   "intro": "O Claude Fable 5.1 ficou em 1º (179 de 184 votos) e o Claude Opus 5.6 em 2º (133 de 138). Nenhum dos quatro juízes, dois da Anthropic e dois da OpenAI, pôs outro modelo na frente desses dois. É empate técnico: contando só os três juízes que votaram nos dois e os mesmos adversários, cada um venceu 130 de 132. A ordem vem da porcentagem total. Entre eles deu empate: 3 a 3. O GPT-6.2 Sol, 1º da rodada 3 para o juiz principal, caiu para 12º, e o GPT-6.3 Astra ficou em 16º: agora os juízes foram orientados a olhar primeiro se o animal é mesmo uma capivara.",
+   "titulo": "Quatro juízes, e dois empatados no topo",
+   "intro": "O Claude Fable 5.1 ficou em 1º (179 de 184 votos) e o Claude Opus 5.6 em 2º (133 de 138). Os três juízes que votaram nos dois os puseram na frente de todos os outros; o Opus 5.6, que não votou no próprio desenho, pôs o Fable 5.1 em 1º. É empate técnico: contando só os três juízes que votaram nos dois e os mesmos adversários, cada um venceu 130 de 132. A ordem vem da porcentagem total. Entre eles deu empate: 3 a 3. O GPT-6.2 Sol, 1º da rodada 3 para o juiz principal, caiu para 12º, e o GPT-6.3 Astra ficou em 16º: agora os juízes foram orientados a olhar primeiro se o animal é mesmo uma capivara.",
    "total": "Vitórias, soma dos juízes",
    "duelo": "O confronto mais disputado: {antes} contra {novo}",
    "duelo_txt": "Os dois primeiros colocados. O que escreveu cada juiz que podia votar, com A à esquerda e B à direita:",
@@ -113,8 +113,8 @@
    "taxa": "Win rate · claude-sonnet-5-5"
   },
   "4": {
-   "titulo": "Four stronger judges, and two tied at the top",
-   "intro": "Claude Fable 5.1 came in 1st (179 of 184 votes) and Claude Opus 5.6 came in 2nd (133 of 138). None of the four judges, two from Anthropic and two from OpenAI, placed any other model ahead of these two. They are effectively tied: counting only the three judges that voted on both and the same opponents, each one won 130 of 132. The order comes from the overall percentage. Between the two of them it was a tie: 3 to 3. GPT-6.2 Sol, 1st in round 3 for the main judge, dropped to 12th, and GPT-6.3 Astra landed in 16th: this time the judges were instructed to look first at whether the animal really is a capybara.",
+   "titulo": "Four judges, and two tied at the top",
+   "intro": "Claude Fable 5.1 came in 1st (179 of 184 votes) and Claude Opus 5.6 came in 2nd (133 of 138). The three judges who voted on both put them ahead of all the others; Opus 5.6, which did not vote on its own drawing, put Fable 5.1 in 1st place. They are effectively tied: counting only the three judges that voted on both and the same opponents, each one won 130 of 132. The order comes from the overall percentage. Between the two of them it was a tie: 3 to 3. GPT-6.2 Sol, 1st in round 3 for the main judge, dropped to 12th, and GPT-6.3 Astra landed in 16th: this time the judges were instructed to look first at whether the animal really is a capybara.",
    "total": "Wins, all judges combined",
    "duelo": "The most closely contested matchup: {antes} vs. {novo}",
    "duelo_txt": "The top two finishers. Here is what each judge eligible to vote wrote, with A on the left and B on the right:",
@@ -187,8 +187,8 @@
    "taxa": "Tasa · claude-sonnet-5-5"
   },
   "4": {
-   "titulo": "Cuatro jueces más fuertes, y dos empatados en la cima",
-   "intro": "Claude Fable 5.1 quedó en 1.º lugar (179 de 184 votos) y Claude Opus 5.6 en 2.º (133 de 138). Ninguno de los cuatro jueces, dos de Anthropic y dos de OpenAI, puso otro modelo por delante de esos dos. Es un empate técnico: contando solo los tres jueces que votaron por ambos y los mismos adversarios, cada uno ganó 130 de 132. El orden surge del porcentaje total. Entre ellos hubo empate: 3 a 3. GPT-6.2 Sol, 1.º de la ronda 3 para el juez principal, cayó al 12.º lugar, y GPT-6.3 Astra quedó en el 16.º: ahora se les indicó a los jueces que miraran primero si el animal es realmente un capibara.",
+   "titulo": "Cuatro jueces, y dos empatados en la cima",
+   "intro": "Claude Fable 5.1 quedó en 1.º lugar (179 de 184 votos) y Claude Opus 5.6 en 2.º (133 de 138). Los tres jueces que votaron sobre ambos los pusieron por delante de todos los demás; Opus 5.6, que no votó por su propio dibujo, puso a Fable 5.1 en 1.º lugar. Es un empate técnico: contando solo los tres jueces que votaron sobre ambos y los mismos adversarios, cada uno ganó 130 de 132. El orden surge del porcentaje total. Entre ellos hubo empate: 3 a 3. GPT-6.2 Sol, 1.º de la ronda 3 para el juez principal, cayó al 12.º lugar, y GPT-6.3 Astra quedó en el 16.º: ahora se les indicó a los jueces que miraran primero si el animal es realmente un capibara.",
    "total": "Victorias, suma de los jueces",
    "duelo": "El enfrentamiento más disputado: {antes} contra {novo}",
    "duelo_txt": "Los dos primeros lugares. Esto escribió cada juez que podía votar, con A a la izquierda y B a la derecha:",

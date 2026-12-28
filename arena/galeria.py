@@ -204,7 +204,7 @@ def bloco(lg, dados, data, outubro=None):
 
     duelo = ""
     motivo = dados.get("duelo_motivo")
-    if len(validos) >= 2:
+    if len(validos) >= 2 and not dados.get("sem_duelo"):
         img_duelo = "duelo.png" if rod == 1 else f"duelo-rodada{rod}.png"
         tit, sub = (t["duelo"], t["duelo_txt"]) if rod == 1 else (r_duelo(lg, dados), RODADAS[lg][str(rod)]["duelo_txt"])
         nome1 = f"<b>{dados['juiz'].split(':', 1)[1]}:</b> " if dados.get("duelo_motivo2") else ""
@@ -336,11 +336,14 @@ def main():
             par, destino = (validos[0], validos[-1]), "duelo.png"
             data = data_de([r["id"] for r in dados["ranking"] if r["rodou"]])
         else:  # a versão anterior contra a nova
-            novo = dados["novos"][0]
+            novo = next((i for i in dados["novos"] if i in validos), validos[0])
             par = tuple(RODADAS["pt"][str(n)].get("par") or (info[novo].get("anterior", validos[-1]), novo))
             destino = f"duelo-rodada{n}.png"
             data = data_de(dados["novos"])
-        shutil.copy(RES / "pares" / f"{par[0]}__{par[1]}.png", RES / destino)  # pares/ não vai pro git
+        origem = RES / "pares" / f"{par[0]}__{par[1]}.png"
+        dados["sem_duelo"] = not origem.exists()  # modelo novo sem SVG válido não tem confronto
+        if not dados["sem_duelo"]:
+            shutil.copy(origem, RES / destino)  # pares/ não vai pro git
         dados["duelo_par"] = par
         if painel(n):
             arqs = {j["rotulo"]: arquivo_rodada(f"painel-{j['id']}", n, "jsonl") for j in painel(n)}

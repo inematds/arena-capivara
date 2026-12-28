@@ -13,7 +13,7 @@ Inspirado no benchmark do pelicano de bicicleta de Simon Willison.
 - Guia (o que é, como rodar, como montar o seu benchmark): **https://inematds.github.io/arena-capivara/guia/**
 - Resultado das quatro rodadas (ranking, galeria, código de cada SVG): **https://inematds.github.io/arena-capivara/resultados/**
 
-## Rodada 4 (28/12/2026): quatro juízes mais fortes
+## Rodada 4 (28/12/2026): quatro juízes
 
 | # | Modelo | Total | Juiz Fable 5.2 | Juiz Astra 6.3 | Juiz Opus 5.6 | Juiz Sol 6.2 |
 |---|---|---|---|---|---|---|
@@ -93,7 +93,7 @@ Os confrontos (`resultados/pares/`) não vão para o repositório; o `renderizar
 
 Modelo novo: acrescente em `arena/modelos.json` com `"rodada": 5` e rode os mesmos passos. Cada rodada tem os seus arquivos; as anteriores não mudam.
 
-Os juízes estão em `modelos.json`, no campo `juizes`: hoje são quatro, dois do Claude e dois do GPT. Tire os que você não tem. Nenhum juiz vota no próprio desenho.
+Os juízes estão em `modelos.json`, no campo `juizes`: hoje são quatro, dois do Claude e dois do GPT. Para usar outros juízes, cadastre um painel com o número da sua rodada (por exemplo, `"5"`) e deixe o da rodada 4 como está. Nenhum juiz vota no próprio desenho.
 
 Projeto irmão, da mesma palestra: [Tríade Letal](https://inematds.github.io/triade-letal/guia/), quando um agente de IA pode vazar seus dados.
 

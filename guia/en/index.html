@@ -149,8 +149,8 @@
 
 <section id="rodada"><div class="wrap">
   <span class="chip">Round 4 · December 28, 2026</span>
-  <h2>Four stronger judges: Fable 5.1 and Opus 5.6 tied at the top</h2>
-  <p class="sub">The judges are now Claude Fable 5.2, GPT-6.3 Astra, Claude Opus 5.6, and GPT-6.2 Sol. Claude Fable 5.1 won 179 of 184 votes and Claude Opus 5.6 won 133 of 138. None of the four judges, two from Anthropic and two from OpenAI, placed any other model ahead of these two. They are effectively tied: counting only the three judges that voted on both and the same opponents, each one won 130 of 132. The order comes from the overall percentage. GPT-6.2 Sol, 1st in round 3 for the main judge, dropped to 12th. The judges changed, and so did the question, which now looks first at whether the animal really is a capybara.</p>
+  <h2>Four judges: Fable 5.1 and Opus 5.6 tied at the top</h2>
+  <p class="sub">The judges are now Claude Fable 5.2, GPT-6.3 Astra, Claude Opus 5.6, and GPT-6.2 Sol. Claude Fable 5.1 won 179 of 184 votes and Claude Opus 5.6 won 133 of 138. The three judges who voted on both put them ahead of all the others; Opus 5.6, which did not vote on its own drawing, put Fable 5.1 in 1st place. They are effectively tied: counting only the three judges that voted on both and the same opponents, each one won 130 of 132. The order comes from the overall percentage. GPT-6.2 Sol, 1st in round 3 for the main judge, dropped to 12th. The judges changed, and so did the question, which now looks first at whether the animal really is a capybara.</p>
   <div class="ex" style="grid-template-columns:1fr">
     <figure><img src="../assets/duelo-rodada4.jpg" alt="Claude Fable 5.1 on the left and Claude Opus 5.6 on the right" loading="lazy"><figcaption>On the left, Fable 5.1 (1st); on the right, Opus 5.6 (2nd). Head to head, they tied 3–3. <a href="../../resultados/en/">See all four rounds and the votes →</a></figcaption></figure>
   </div>
@@ -248,7 +248,7 @@
 
   <div class="step"><div class="b">5</div><div>
     <h3>Call the judge (and a second judge)</h3>
-    <p>The judges are listed in <code>modelos.json</code>, in the <code>juizes</code> field: today there are four, two from Claude and two from GPT. Remove the ones you don't have. No judge votes on its own drawing.</p>
+    <p>The judges are listed in <code>modelos.json</code>, in the <code>juizes</code> field: today there are four, two from Claude and two from GPT. To use other judges, register a panel with your round number (for example, <code>"5"</code>) and leave the round 4 one as it is. No judge votes on its own drawing.</p>
 <pre><span class="k">python3 arena/julgar.py --paralelo 4</span></pre>
   </div></div>
 

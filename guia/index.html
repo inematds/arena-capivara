@@ -150,8 +150,8 @@
 
 <section id="rodada"><div class="wrap">
   <span class="chip">Rodada 4 · 28/12/2026</span>
-  <h2>Quatro juízes mais fortes: Fable 5.1 e Opus 5.6 empatados no topo</h2>
-  <p class="sub">Os juízes agora são o Claude Fable 5.2, o GPT-6.3 Astra, o Claude Opus 5.6 e o GPT-6.2 Sol. O Claude Fable 5.1 venceu 179 de 184 votos e o Claude Opus 5.6, 133 de 138. Nenhum dos quatro juízes, dois da Anthropic e dois da OpenAI, pôs outro modelo na frente desses dois. É empate técnico: contando só os três juízes que votaram nos dois e os mesmos adversários, cada um venceu 130 de 132. A ordem vem da porcentagem total. O GPT-6.2 Sol, 1º da rodada 3 para o juiz principal, caiu para 12º. Mudaram os juízes e também a pergunta, que agora olha primeiro se o animal é mesmo uma capivara.</p>
+  <h2>Quatro juízes: Fable 5.1 e Opus 5.6 empatados no topo</h2>
+  <p class="sub">Os juízes agora são o Claude Fable 5.2, o GPT-6.3 Astra, o Claude Opus 5.6 e o GPT-6.2 Sol. O Claude Fable 5.1 venceu 179 de 184 votos e o Claude Opus 5.6, 133 de 138. Os três juízes que votaram nos dois os puseram na frente de todos os outros; o Opus 5.6, que não votou no próprio desenho, pôs o Fable 5.1 em 1º. É empate técnico: contando só os três juízes que votaram nos dois e os mesmos adversários, cada um venceu 130 de 132. A ordem vem da porcentagem total. O GPT-6.2 Sol, 1º da rodada 3 para o juiz principal, caiu para 12º. Mudaram os juízes e também a pergunta, que agora olha primeiro se o animal é mesmo uma capivara.</p>
   <div class="ex" style="grid-template-columns:1fr">
     <figure><img src="assets/duelo-rodada4.jpg" alt="Claude Fable 5.1 à esquerda e Claude Opus 5.6 à direita" loading="lazy"><figcaption>À esquerda, o Fable 5.1 (1º); à direita, o Opus 5.6 (2º). Entre os dois, deu 3 a 3. <a href="../resultados/">Ver as quatro rodadas e os votos →</a></figcaption></figure>
   </div>
@@ -249,7 +249,7 @@
 
   <div class="step"><div class="b">5</div><div>
     <h3>Chame o juiz (e um segundo juiz)</h3>
-    <p>Os juízes estão em <code>modelos.json</code>, no campo <code>juizes</code>: hoje são quatro, dois do Claude e dois do GPT. Tire os que você não tem. Nenhum juiz vota no próprio desenho.</p>
+    <p>Os juízes estão em <code>modelos.json</code>, no campo <code>juizes</code>: hoje são quatro, dois do Claude e dois do GPT. Para usar outros juízes, cadastre um painel com o número da sua rodada (por exemplo, <code>"5"</code>) e deixe o da rodada 4 como está. Nenhum juiz vota no próprio desenho.</p>
 <pre><span class="k">python3 arena/julgar.py --paralelo 4</span></pre>
   </div></div>
 

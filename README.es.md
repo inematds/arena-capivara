@@ -13,7 +13,7 @@ Inspirado en el benchmark del pelícano en bicicleta de Simon Willison.
 - Guía (qué es, cómo correrlo, cómo armar tu propio benchmark): **https://inematds.github.io/arena-capivara/guia/es/**
 - Resultado de las cuatro rondas (clasificación, galería, código de cada SVG): **https://inematds.github.io/arena-capivara/resultados/es/**
 
-## Ronda 4 (28/12/2026): cuatro jueces más fuertes
+## Ronda 4 (28/12/2026): cuatro jueces
 
 | # | Modelo | Total | Juez Fable 5.2 | Juez Astra 6.3 | Juez Opus 5.6 | Juez Sol 6.2 |
 |---|---|---|---|---|---|---|
@@ -28,7 +28,7 @@ Inspirado en el benchmark del pelícano en bicicleta de Simon Willison.
 | 9 | GPT-6 Astra | 128/184 | 36/46 | 33/46 | 31/46 | 28/46 |
 | 10 | Claude Sonnet 5.5 | 126/184 | 32/46 | 27/46 | 34/46 | 33/46 |
 
-Fable 5.1 × Opus 5.6: Es un empate técnico: contando solo los tres jueces que votaron por ambos y los mismos adversarios, cada uno ganó 130 de 132. El orden surge del porcentaje total. Votos ganados por los 10 primeros de 25 dibujos; "–" es el dibujo del propio juez. Cada par se vio en los dos órdenes, sin el nombre de los modelos. Con respecto a la ronda 3 cambiaron los jueces y la pregunta, que ahora se fija primero en si es un capibara: GPT-6.2 Sol pasó del 1.º al 12.º lugar y GPT-6.3 Astra quedó en el 16.º. Un intento por modelo. Los 2.208 votos, con su motivo, están en `resultados/painel-*-rodada4.jsonl`. Aún sin probar: GPT-6.1 Terra, GPT-5.6 Luna y los modelos Gemini.
+Fable 5.1 × Opus 5.6: Es un empate técnico: contando solo los tres jueces que votaron sobre ambos y los mismos adversarios, cada uno ganó 130 de 132. El orden surge del porcentaje total. Votos ganados por los 10 primeros de 25 dibujos; "–" es el dibujo del propio juez. Cada par se vio en los dos órdenes, sin el nombre de los modelos. Con respecto a la ronda 3 cambiaron los jueces y la pregunta, que ahora se fija primero en si es un capibara: GPT-6.2 Sol pasó del 1.º al 12.º lugar y GPT-6.3 Astra quedó en el 16.º. Un intento por modelo. Los 2.208 votos, con su motivo, están en `resultados/painel-*-rodada4.jsonl`. Aún sin probar: GPT-6.1 Terra, GPT-5.6 Luna y los modelos Gemini.
 
 ## Ronda 3 (27/12/2026): GPT-6.2 Sol, GPT-6.3 Astra y Claude Fable 5.2
 
@@ -93,7 +93,7 @@ Las imágenes de los enfrentamientos (`resultados/pares/`) no están en el repos
 
 Modelo nuevo: agrégalo en `arena/modelos.json` con `"rodada": 5` y ejecuta los mismos pasos. Cada ronda tiene sus archivos; las anteriores no cambian.
 
-Los jueces están en `modelos.json`, en el campo `juizes`: hoy son cuatro, dos de Claude y dos de GPT. Quita los que no tengas. Ningún juez vota por su propio dibujo.
+Los jueces están en `modelos.json`, en el campo `juizes`: hoy son cuatro, dos de Claude y dos de GPT. Para usar otros jueces, registra un panel con el número de tu ronda (por ejemplo, `"5"`) y deja el de la ronda 4 como está. Ningún juez vota por su propio dibujo.
 
 Proyecto hermano, de la misma charla: [Tríada Letal](https://inematds.github.io/triade-letal/guia/es/), cuando un agente de IA puede filtrar tus datos.
 
