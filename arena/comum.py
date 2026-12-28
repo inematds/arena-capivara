@@ -20,6 +20,11 @@ def competidores(filtro=None):
     return dados
 
 
+def painel(rodada):
+    """Os juízes do painel desta rodada (vazio nas rodadas 1 a 3)."""
+    return json.loads((ARENA / "modelos.json").read_text()).get("juizes", {}).get(str(rodada), [])
+
+
 def ultima_rodada():
     return max(c.get("rodada", 1) for c in competidores())
 
@@ -50,12 +55,14 @@ def rodar_ollama(modelo, prompt, timeout=900):
         return json.loads(r.read())["response"]
 
 
-def rodar_claude(modelo, prompt, timeout=600, ferramentas="", imagem=None):
+def rodar_claude(modelo, prompt, timeout=600, ferramentas="", imagem=None, esforco=None):
     """claude -p limpo: sem hooks, plugins, MCP nem skills do usuário. Usa a assinatura logada."""
     cmd = ["claude", "-p", prompt, "--model", modelo,
            "--setting-sources", "", "--strict-mcp-config", "--disable-slash-commands",
            "--no-session-persistence", "--system-prompt", "Você é um assistente.",
            "--tools", ferramentas]
+    if esforco:
+        cmd += ["--effort", esforco]
     if ferramentas:
         cmd += ["--allowedTools", ferramentas]
     with tempfile.TemporaryDirectory() as tmp:

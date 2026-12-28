@@ -4,14 +4,31 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-¿Qué IA dibuja el mejor capibara en bicicleta? Pedimos el mismo SVG a 23 modelos: 10 ejecutándose en nuestra propia computadora (Ollama) y 13 mediante la suscripción de Claude y de ChatGPT (CLIs `claude` y `codex`). Ninguna API paga. Un juez ciego comparó los dibujos de dos en dos, en los dos órdenes.
+¿Qué IA dibuja el mejor capibara en bicicleta? Pedimos el mismo SVG a 26 modelos: 10 ejecutándose en la propia computadora (Ollama) y 16 mediante la suscripción de Claude y de ChatGPT (CLIs `claude` y `codex`). Ninguna API paga. Un juez ciego comparó los dibujos de dos en dos, en los dos órdenes.
 
 Inspirado en el benchmark del pelícano en bicicleta de Simon Willison.
 
 ## 📖 Guía y resultados
 
 - Guía (qué es, cómo correrlo, cómo armar tu propio benchmark): **https://inematds.github.io/arena-capivara/guia/es/**
-- Resultado de las tres rondas (ranking, galería, código de cada SVG): **https://inematds.github.io/arena-capivara/resultados/es/**
+- Resultado de las cuatro rondas (clasificación, galería, código de cada SVG): **https://inematds.github.io/arena-capivara/resultados/es/**
+
+## Ronda 4 (28/12/2026): cuatro jueces más fuertes
+
+| # | Modelo | Total | Juez Fable 5.2 | Juez Astra 6.3 | Juez Opus 5.6 | Juez Sol 6.2 |
+|---|---|---|---|---|---|---|
+| 1 | Claude Fable 5.1 | 179/184 | 44/46 | 45/46 | 46/46 | 44/46 |
+| 2 | Claude Opus 5.6 | 133/138 | 45/46 | 43/46 | – | 45/46 |
+| 3 | Claude Fable 5.2 | 118/138 | – | 37/46 | 43/46 | 38/46 |
+| 4 | GPT-6.1 Sol | 156/184 | 40/46 | 41/46 | 39/46 | 36/46 |
+| 5 | Claude Sonnet 5.6 | 152/184 | 37/46 | 32/46 | 43/46 | 40/46 |
+| 6 | Claude Opus 5.5 | 147/184 | 38/46 | 36/46 | 39/46 | 34/46 |
+| 7 | GPT-6.2 Astra | 147/184 | 36/46 | 40/46 | 33/46 | 38/46 |
+| 8 | Qwen 3.8 27B (Ollama) | 131/184 | 34/46 | 33/46 | 34/46 | 30/46 |
+| 9 | GPT-6 Astra | 128/184 | 36/46 | 33/46 | 31/46 | 28/46 |
+| 10 | Claude Sonnet 5.5 | 126/184 | 32/46 | 27/46 | 34/46 | 33/46 |
+
+Votos ganados por los 10 primeros de 25 dibujos; "–" es el dibujo del propio juez. Cada par se vio en los dos órdenes, sin el nombre de los modelos. Con respecto a la ronda 3 cambiaron los jueces y la pregunta, que ahora se fija primero en si es un capibara: GPT-6.2 Sol pasó del 1.º al 12.º lugar y GPT-6.3 Astra quedó en el 16.º. Un intento por modelo. Los 2.208 votos, con su motivo, están en `resultados/painel-*-rodada4.jsonl`. Aún sin probar: GPT-6.1 Terra, GPT-5.6 Luna y los modelos Gemini.
 
 ## Ronda 3 (27/12/2026): GPT-6.2 Sol, GPT-6.3 Astra y Claude Fable 5.2
 
@@ -75,7 +92,9 @@ python3 arena/galeria.py         # resultados/index.html (+ en/ es/)
 
 Las imágenes de los enfrentamientos (`resultados/pares/`) no están en el repositorio; `renderizar.py` las recrea.
 
-Modelo nuevo: agrégalo en `arena/modelos.json` con `"rodada": 4` y ejecuta los mismos pasos. Cada ronda tiene sus archivos; las anteriores no cambian.
+Modelo nuevo: agrégalo en `arena/modelos.json` con `"rodada": 5` y ejecuta los mismos pasos. Cada ronda tiene sus archivos; las anteriores no cambian.
+
+Panel de jueces: enuméralos en `arena/modelos.json` (campo `juizes`) y ejecuta `python3 arena/julgar.py --painel todos`. Ningún juez vota por su propio dibujo.
 
 Proyecto hermano, de la misma charla: [Tríada Letal](https://inematds.github.io/triade-letal/guia/es/), cuando un agente de IA puede filtrar tus datos.
 

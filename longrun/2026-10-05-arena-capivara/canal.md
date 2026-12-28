@@ -36,3 +36,11 @@ Formato: `- AAAA-MM-DD HH:MM · fato|aprendizado|glossário|armadilha · texto`
 - Não testados pela assinatura: Sonnet 5.6, Haiku 5.5, GPT-6.2 Astra, GPT-6.1 Terra, GPT-5.6 Luna; Gemini 4 (via `agy`, arena não tem motor). gpt-6.2-luna e gpt-6.3-sol não existem na conta.
 - Vídeo da rodada 2 (x3 item 5882) diz "Fable 5.1 segue em 1º": vale só para a rodada 2.
 - **23h59: rodada 3 publicada e aprovada** (arena 9, capacidades-ia 10). Pergunta aberta ao Nei: refazer o vídeo da rodada 2 com a 3? rodar Sonnet 5.6, Haiku 5.5 e Astra 6.2? (padrão: não)
+
+## 28/12/2026 — Rodada 4 (painel de quatro juízes)
+- Nei: "vamos usar o 5.2 low e o astra 6.3 low, sempre usaremos os melhores para avaliar, e também o segundo opus 5.6 e o sol 6.2". Juízes em `modelos.json` → `juizes.4`; `julgar.py --painel <id>` (um arquivo por juiz: `painel-<id>-rodada4.jsonl`), pergunta nova (capivara primeiro, acabamento por último), ninguém vota no próprio desenho (552 de 600 cada).
+- Entraram Sonnet 5.6, Haiku 5.5, GPT-6.2 Astra: 25 desenhos. Rodadas 1–3 congeladas (comparar com `ranking*.json` do git).
+- Posição: votos dos quatro somados; ELO desempata. Vídeo da rodada 2 ainda na fila (x3 8007) e desatualizado; Nei ainda não respondeu sobre ele.
+- 28/12 01:20: a sessão caiu; Fable e Opus completos (552), Astra 352 e Sol 290. Religados como systemd arena-r4-gpt-6-3-astra e arena-r4-gpt-6-2-sol. Falta depois: ranking, textos (PT/EN/ES), guia/README, capacidades-ia, revisor, push.
+- Nei, 28/12: o vídeo da rodada 2 "sai como está e depois podemos fazer outros". Não segurar nem refazer agora.
+- 28/12: outra sessão pôs a tabela #revisor-completo na capacidades-ia (3ac0726a). Nei: "tem ter a referencia de onde veio os dados" → link da fonte na rodada 4. Em inglês, data por extenso (October 5, 2026).

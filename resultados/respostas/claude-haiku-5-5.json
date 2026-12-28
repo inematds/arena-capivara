@@ -1,0 +1,15 @@
+{
+  "id": "claude-haiku-5-5",
+  "motor": "claude",
+  "modelo": "claude-haiku-5-5",
+  "rotulo": "Claude Haiku 5.5",
+  "familia": "Anthropic",
+  "rodada": 4,
+  "anterior": "claude-haiku-4-5",
+  "segundos": 6.1,
+  "tem_svg": true,
+  "erro": null,
+  "bytes_svg": 1884,
+  "data": "2026-12-28T00:40:23",
+  "renderizou": true
+}

@@ -13,11 +13,12 @@ A rodada N conta os modelos com "rodada" <= N em modelos.json: modelo novo não 
 Uso: python3 arena/ranking.py --tabela [--rodada N]     (sem --rodada: todas)
 """
 import argparse
+import itertools
 import json
 import random
 from collections import defaultdict
 
-from comum import RES, arquivo_rodada, competidores
+from comum import RES, arquivo_rodada, competidores, painel
 
 
 def carregar(arq):
@@ -70,10 +71,31 @@ def main():
         calcular(n, a.tabela)
 
 
+def resumo_painel(juizes, votos, linhas):
+    """Placar de cada juiz, quanto eles concordam e se puxam para a própria empresa. Ninguém vota no próprio desenho."""
+    fam = {l["id"]: l["familia"] for l in linhas}
+    idx = {j: {(v["a"], v["b"]): v["vencedor"] for v in vs} for j, vs in votos.items()}
+    for l in linhas:
+        l["por_juiz"] = {j: None if j == l["id"] else [sum(v["vencedor"] == l["id"] for v in vs), sum(l["id"] in (v["a"], v["b"]) for v in vs)]
+                         for j, vs in votos.items()}
+    acordo = {}
+    for a, b in itertools.combinations(idx, 2):
+        comuns = [k for k in idx[a] if k in idx[b]]
+        acordo[f"{a}|{b}"] = {"iguais": sum(idx[a][k] == idx[b][k] for k in comuns), "pares": len(comuns)}
+    todos = [k for k in next(iter(idx.values())) if all(k in i for i in idx.values())]
+    # Anthropic x OpenAI, só nos confrontos que os quatro julgaram: mesma base para todos
+    cruz = [k for k in todos if {fam[k[0]], fam[k[1]]} == {"Anthropic", "OpenAI"}]
+    return {"juiz": None, "juizes": juizes, "acordo": acordo,
+            "unanimes": {"iguais": sum(len({i[k] for i in idx.values()}) == 1 for k in todos), "pares": len(todos)},
+            "claude_x_gpt": {j: {"claude": sum(fam[i[k]] == "Anthropic" for k in cruz), "pares": len(cruz)} for j, i in idx.items()}}
+
+
 def calcular(rodada, tabela):
     comps = [c for c in competidores() if c.get("rodada", 1) <= rodada]
     dentro = {c["id"] for c in comps}
-    jogos = carregar(arquivo_rodada("julgamentos", rodada, "jsonl"))
+    juizes = painel(rodada)
+    votos = {j["id"]: carregar(arquivo_rodada(f"painel-{j['id']}", rodada, "jsonl")) for j in juizes}
+    jogos = [v for vs in votos.values() for v in vs] or carregar(arquivo_rodada("julgamentos", rodada, "jsonl"))
     segundo = carregar(arquivo_rodada("julgamentos-codex", rodada, "jsonl"))
     vit, tot = defaultdict(int), defaultdict(int)
     for j in jogos:
@@ -112,10 +134,14 @@ def calcular(rodada, tabela):
             l["vitorias_2o_juiz"] = sum(j["vencedor"] == l["id"] for j in segundo)
         novos = set(resumo.get("novos", []))
         resumo["concordancia_novos"] = concordancia(jogos, [j for j in segundo if {j["a"], j["b"]} & novos])
+    if juizes:
+        resumo.update(resumo_painel(juizes, votos, linhas))
     arquivo_rodada("ranking", rodada, "json").write_text(json.dumps(resumo, ensure_ascii=False, indent=2))
     if tabela:
         print(f"\n== rodada {rodada} ==")
         print(f"juiz: {resumo['juiz']} | julgamentos: {len(jogos)} | lado A venceu {resumo['vies_lado_A']}")
+        if juizes:
+            print("acordo:", resumo["acordo"], "| unânimes:", resumo["unanimes"], "| Claude x GPT:", resumo["claude_x_gpt"])
         if resumo["concordancia"]:
             print(f"concordância com {resumo['segundo_juiz']}: {resumo['concordancia']}")
         print(f"{'#':>2} {'modelo':<20} {'família':<10} {'vit/conf':>9} {'taxa':>6} {'ELO':>6}")
@@ -123,6 +149,7 @@ def calcular(rodada, tabela):
             pos = l["posicao"] or "-"
             vc = f"{l['vitorias']}/{l['confrontos']}"
             print(f"{pos:>2} {l['rotulo']:<20} {l['familia']:<10} {vc:>9} {l['taxa']:>6.0%} {str(l['elo'] or '-'):>6}"
+                  + "".join(f" {'próprio' if v is None else f'{v[0]}/{v[1]}':>8}" for v in l.get("por_juiz", {}).values())
                   + ("" if l["valido"] else ("  (sem SVG válido)" if l["rodou"] else "  (não rodou)")))
 
 

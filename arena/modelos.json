@@ -1,14 +1,26 @@
 {
   "_comentario": "Competidores da Arena. motor: ollama (local), claude (CLI claude -p, assinatura) ou codex (CLI codex exec, assinatura). rodada: quando o modelo entrou (sem o campo = 1); o ranking de cada rodada só conta quem já tinha entrado. anterior: versão com que o modelo novo é comparado lado a lado. Edite à vontade: tire os que você não tem, ponha os seus.",
+  "juizes": {
+    "_comentario": "Painel de juízes por rodada (python3 arena/julgar.py --painel). id = o desenho do próprio juiz na disputa: ele não vota nos confrontos em que o desenho dele aparece. Sem painel, vale o par juiz + 2º juiz das rodadas 1 a 3.",
+    "4": [
+      {"id": "claude-fable-5-2", "motor": "claude", "modelo": "claude-fable-5-2", "esforco": "low", "rotulo": "Claude Fable 5.2", "familia": "Anthropic"},
+      {"id": "gpt-6-3-astra",    "motor": "codex",  "modelo": "gpt-6.3-astra",    "esforco": "low", "rotulo": "GPT-6.3 Astra",    "familia": "OpenAI"},
+      {"id": "claude-opus-5-6",  "motor": "claude", "modelo": "claude-opus-5-6",  "esforco": "low", "rotulo": "Claude Opus 5.6",  "familia": "Anthropic"},
+      {"id": "gpt-6-2-sol",      "motor": "codex",  "modelo": "gpt-6.2-sol",      "esforco": "low", "rotulo": "GPT-6.2 Sol",      "familia": "OpenAI"}
+    ]
+  },
   "competidores": [
     {"id": "claude-fable-5-1",   "motor": "claude", "modelo": "claude-fable-5-1",            "rotulo": "Claude Fable 5.1",  "familia": "Anthropic"},
     {"id": "claude-fable-5-2",   "motor": "claude", "modelo": "claude-fable-5-2",            "rotulo": "Claude Fable 5.2",  "familia": "Anthropic", "rodada": 3, "anterior": "claude-fable-5-1"},
     {"id": "claude-opus-5-5",    "motor": "claude", "modelo": "claude-opus-5-5",             "rotulo": "Claude Opus 5.5",   "familia": "Anthropic"},
     {"id": "claude-opus-5-6",    "motor": "claude", "modelo": "claude-opus-5-6",             "rotulo": "Claude Opus 5.6",   "familia": "Anthropic", "rodada": 2, "anterior": "claude-opus-5-5"},
+    {"id": "claude-sonnet-5-6",  "motor": "claude", "modelo": "claude-sonnet-5-6",           "rotulo": "Claude Sonnet 5.6", "familia": "Anthropic", "rodada": 4, "anterior": "claude-sonnet-5-5"},
     {"id": "claude-sonnet-5-5",  "motor": "claude", "modelo": "claude-sonnet-5-5",           "rotulo": "Claude Sonnet 5.5", "familia": "Anthropic"},
+    {"id": "claude-haiku-5-5",   "motor": "claude", "modelo": "claude-haiku-5-5",            "rotulo": "Claude Haiku 5.5",  "familia": "Anthropic", "rodada": 4, "anterior": "claude-haiku-4-5"},
     {"id": "claude-haiku-4-5",   "motor": "claude", "modelo": "claude-haiku-4-5-20251001",   "rotulo": "Claude Haiku 4.5",  "familia": "Anthropic"},
 
     {"id": "gpt-6-3-astra",      "motor": "codex",  "modelo": "gpt-6.3-astra",               "rotulo": "GPT-6.3 Astra",     "familia": "OpenAI", "rodada": 3, "anterior": "gpt-6-astra"},
+    {"id": "gpt-6-2-astra",      "motor": "codex",  "modelo": "gpt-6.2-astra",               "rotulo": "GPT-6.2 Astra",     "familia": "OpenAI", "rodada": 4, "anterior": "gpt-6-astra"},
     {"id": "gpt-6-2-sol",        "motor": "codex",  "modelo": "gpt-6.2-sol",                 "rotulo": "GPT-6.2 Sol",       "familia": "OpenAI", "rodada": 3, "anterior": "gpt-6-1-sol"},
     {"id": "gpt-6-1-sol",        "motor": "codex",  "modelo": "gpt-6.1-sol",                 "rotulo": "GPT-6.1 Sol",       "familia": "OpenAI"},
     {"id": "gpt-6-astra",        "motor": "codex",  "modelo": "gpt-6-astra",                 "rotulo": "GPT-6 Astra",       "familia": "OpenAI"},

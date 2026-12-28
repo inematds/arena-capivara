@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <rect width="400" height="300" fill="#bfe6ff"/>
+  <rect y="230" width="400" height="70" fill="#7cc576"/>
+  <!-- Rodas -->
+  <circle cx="120" cy="210" r="45" fill="none" stroke="#333" stroke-width="6"/>
+  <circle cx="280" cy="210" r="45" fill="none" stroke="#333" stroke-width="6"/>
+  <circle cx="120" cy="210" r="5" fill="#333"/>
+  <circle cx="280" cy="210" r="5" fill="#333"/>
+  <!-- Quadro -->
+  <path d="M120 210 L190 160 L255 210 M190 160 L200 130 M180 130 L215 130 M190 160 L120 210 M255 210 L270 175 L285 175" fill="none" stroke="#e63946" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Guidão -->
+  <path d="M265 170 L275 150 M268 150 L282 150" fill="none" stroke="#333" stroke-width="5" stroke-linecap="round"/>
+  <!-- Selim -->
+  <path d="M180 125 L200 125" stroke="#333" stroke-width="6" stroke-linecap="round"/>
+  <!-- Capivara -->
+  <g>
+    <!-- Corpo -->
+    <ellipse cx="195" cy="95" rx="50" ry="32" fill="#a0692e"/>
+    <!-- Cabeça -->
+    <ellipse cx="245" cy="85" rx="28" ry="22" fill="#b5793a"/>
+    <!-- Focinho -->
+    <ellipse cx="268" cy="92" rx="14" ry="11" fill="#8a5a25"/>
+    <circle cx="272" cy="90" r="2.5" fill="#333"/>
+    <!-- Olho -->
+    <circle cx="251" cy="78" r="3.5" fill="#222"/>
+    <circle cx="252" cy="77" r="1" fill="#fff"/>
+    <!-- Orelha -->
+    <ellipse cx="236" cy="66" rx="6" ry="4" fill="#8a5a25"/>
+    <!-- Pernas -->
+    <path d="M175 120 L165 165 L180 165 L190 125" fill="#8a5a25"/>
+    <path d="M210 122 L225 160 L238 155 L222 118" fill="#8a5a25"/>
+    <!-- Braços -->
+    <path d="M225 100 L262 150" stroke="#8a5a25" stroke-width="9" stroke-linecap="round"/>
+    <!-- Pés -->
+    <ellipse cx="172" cy="168" rx="10" ry="5" fill="#5c3a18"/>
+    <ellipse cx="236" cy="158" rx="10" ry="5" fill="#5c3a18"/>
+  </g>
+</svg>

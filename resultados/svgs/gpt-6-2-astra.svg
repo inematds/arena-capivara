@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Capivara andando de bicicleta</title>
+  <desc id="descricao">Uma capivara marrom pedala uma bicicleta verde com o vento soprando seu lenço vermelho.</desc>
+  <defs>
+    <g id="roda" fill="none">
+      <circle r="72" fill="#fff8e7" stroke="#303c37" stroke-width="11"/>
+      <circle r="65" stroke="#a4b1a5" stroke-width="3"/>
+      <g stroke="#9ba99e" stroke-width="2">
+        <path d="M-64 0H64 M0-64V64 M-45-45 45 45 M-45 45 45-45"/>
+        <path d="M-59-25 59 25 M-59 25 59-25 M-25-59 25 59 M-25 59 25-59"/>
+      </g>
+      <circle r="7" fill="#35443d"/>
+    </g>
+  </defs>
+
+  <rect width="640" height="440" rx="28" fill="#fff4dc"/>
+  <circle cx="475" cy="110" r="62" fill="#ffdc91"/>
+  <ellipse cx="320" cy="395" rx="245" ry="9" fill="#ded9b9"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M82 162h62 M106 181h26 M62 203h59" stroke="#d7baa0" stroke-width="4"/>
+    <use href="#roda" x="169" y="316"/>
+    <use href="#roda" x="469" y="316"/>
+
+    <!-- Quadro, garfo e transmissão -->
+    <path d="m169 316 87-99 57 99z M256 217l155-8-98 107 M402 185l67 131"
+          stroke="#22554b" stroke-width="12"/>
+    <path d="m169 314 86-97 M259 214l150-8 M316 312l93-101"
+          stroke="#65b99d" stroke-width="4"/>
+    <path d="m256 217-11-23 M405 186l-11-25 26-8" stroke="#46554f" stroke-width="8"/>
+    <path d="m413 155 16-5 M222 193l42 2" stroke="#503c33" stroke-width="11"/>
+    <path d="m169 308 142-9a17 17 0 0 1 2 34l-144-10a8 8 0 0 1 0-15z"
+          fill="#8fcbb1" stroke="#346657" stroke-width="3"/>
+    <circle cx="313" cy="316" r="12" fill="#e5e9d7" stroke="#42564c" stroke-width="3"/>
+    <path d="m313 316 16 17 M313 316l-19-20" stroke="#40514a" stroke-width="5"/>
+    <path d="M318 334h25 M282 295h23" stroke="#493e35" stroke-width="7"/>
+
+    <!-- Pata do lado de lá -->
+    <path d="M274 172q39 6 49 36 5 13-5 33l-20 42q10 3 9 9-6 5-24 0-8-4-4-15l14-54-40-21z"
+          fill="#996846" stroke="#543d32" stroke-width="4"/>
+
+    <!-- Corpo e cabeça de focinho comprido -->
+    <path d="M210 183c-17-11-21-30-13-51 10-25 38-41 73-48 23-5 40-17 56-29
+             20-14 45-15 64-3 13 8 16 20 24 25l35 13q12 5 11 19l-2 14
+             q-2 13-20 15l-42 1q-19 0-33-7c-12 4-22 15-34 29-21 26-48 37-78 35
+             q-26 0-41-13z"
+          fill="#be895d" stroke="#543d32" stroke-width="5"/>
+    <path d="M394 103q14-10 30-8l29 5q8 5 5 19-1 14-15 16l-34 1q-16-3-15-15z"
+          fill="#d8ab7d"/>
+    <path d="M331 63q-12-14-6-23 7-9 17 0 6 7 3 17" fill="#b17c52" stroke="#543d32" stroke-width="4"/>
+    <path d="M331 51q-3-9 3-7l5 7" stroke="#82583f" stroke-width="3"/>
+    <circle cx="391" cy="82" r="5" fill="#352d29"/>
+    <circle cx="392" cy="80.5" r="1.4" fill="#fff4dc"/>
+    <path d="M446 99q7-5 13 0l-1 8q-8 5-12-2z" fill="#493932"/>
+    <path d="M457 119q-9 5-20 2" stroke="#62483a" stroke-width="3"/>
+    <g fill="#956b50">
+      <circle cx="424" cy="116" r="1.7"/><circle cx="417" cy="121" r="1.7"/><circle cx="429" cy="123" r="1.7"/>
+    </g>
+    <path d="m215 140 6-7m1 14 7-8m8-16 7-6" stroke="#a5744e" stroke-width="3"/>
+
+    <!-- Lenço ao vento -->
+    <path d="M310 88q-28-18-55-15-27 3-54-10 20 21 43 24-17 2-26 10 29 3 48-1 22-6 44 3z"
+          fill="#df6049" stroke="#814537" stroke-width="3"/>
+    <path d="M311 78q9 27 37 39l-9 10q-30-12-40-39z" fill="#ee7358" stroke="#814537" stroke-width="3"/>
+
+    <!-- Patas sobre a manopla e o pedal -->
+    <path d="M345 134q10 1 20 10l22 14 31-11q8-3 12 3 4 8-5 12l-36 13q-6 2-13-2l-37-18"
+          fill="#bf8b60" stroke="#543d32" stroke-width="4"/>
+    <path d="m421 151 4 6m-10-4 3 6" stroke="#866047" stroke-width="2"/>
+    <path d="M247 157q-12 25 7 43l57 42 7 76q0 10 8 12l18 1q8-4 2-11l-12-8 1-76q0-9-8-17l-43-43"
+          fill="#c59265" stroke="#543d32" stroke-width="5"/>
+    <path d="m334 321 5 6m-12-6 4 6" stroke="#866047" stroke-width="2"/>
+  </g>
+</svg>

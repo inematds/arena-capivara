@@ -1,0 +1,969 @@
+{
+  "rodada": 4,
+  "novos": [
+    "claude-sonnet-5-6",
+    "claude-haiku-5-5",
+    "gpt-6-2-astra"
+  ],
+  "juiz": null,
+  "julgamentos": 2208,
+  "vies_lado_A": 0.505,
+  "segundo_juiz": null,
+  "concordancia": null,
+  "ranking": [
+    {
+      "id": "claude-fable-5-1",
+      "rotulo": "Claude Fable 5.1",
+      "familia": "Anthropic",
+      "motor": "claude",
+      "modelo": "claude-fable-5-1",
+      "valido": true,
+      "rodou": true,
+      "segundos": 39.4,
+      "erro": null,
+      "vitorias": 179,
+      "confrontos": 184,
+      "taxa": 0.973,
+      "elo": 1592,
+      "posicao": 1,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          44,
+          46
+        ],
+        "gpt-6-3-astra": [
+          45,
+          46
+        ],
+        "claude-opus-5-6": [
+          46,
+          46
+        ],
+        "gpt-6-2-sol": [
+          44,
+          46
+        ]
+      }
+    },
+    {
+      "id": "claude-opus-5-6",
+      "rotulo": "Claude Opus 5.6",
+      "familia": "Anthropic",
+      "motor": "claude",
+      "modelo": "claude-opus-5-6",
+      "valido": true,
+      "rodou": true,
+      "segundos": 22.1,
+      "erro": null,
+      "vitorias": 133,
+      "confrontos": 138,
+      "taxa": 0.964,
+      "elo": 1539,
+      "posicao": 2,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          45,
+          46
+        ],
+        "gpt-6-3-astra": [
+          43,
+          46
+        ],
+        "claude-opus-5-6": null,
+        "gpt-6-2-sol": [
+          45,
+          46
+        ]
+      }
+    },
+    {
+      "id": "claude-fable-5-2",
+      "rotulo": "Claude Fable 5.2",
+      "familia": "Anthropic",
+      "motor": "claude",
+      "modelo": "claude-fable-5-2",
+      "valido": true,
+      "rodou": true,
+      "segundos": 17.0,
+      "erro": null,
+      "vitorias": 118,
+      "confrontos": 138,
+      "taxa": 0.855,
+      "elo": 1391,
+      "posicao": 3,
+      "por_juiz": {
+        "claude-fable-5-2": null,
+        "gpt-6-3-astra": [
+          37,
+          46
+        ],
+        "claude-opus-5-6": [
+          43,
+          46
+        ],
+        "gpt-6-2-sol": [
+          38,
+          46
+        ]
+      }
+    },
+    {
+      "id": "gpt-6-1-sol",
+      "rotulo": "GPT-6.1 Sol",
+      "familia": "OpenAI",
+      "motor": "codex",
+      "modelo": "gpt-6.1-sol",
+      "valido": true,
+      "rodou": true,
+      "segundos": 50.5,
+      "erro": null,
+      "vitorias": 156,
+      "confrontos": 184,
+      "taxa": 0.848,
+      "elo": 1402,
+      "posicao": 4,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          40,
+          46
+        ],
+        "gpt-6-3-astra": [
+          41,
+          46
+        ],
+        "claude-opus-5-6": [
+          39,
+          46
+        ],
+        "gpt-6-2-sol": [
+          36,
+          46
+        ]
+      }
+    },
+    {
+      "id": "claude-sonnet-5-6",
+      "rotulo": "Claude Sonnet 5.6",
+      "familia": "Anthropic",
+      "motor": "claude",
+      "modelo": "claude-sonnet-5-6",
+      "valido": true,
+      "rodou": true,
+      "segundos": 8.4,
+      "erro": null,
+      "vitorias": 152,
+      "confrontos": 184,
+      "taxa": 0.826,
+      "elo": 1375,
+      "posicao": 5,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          37,
+          46
+        ],
+        "gpt-6-3-astra": [
+          32,
+          46
+        ],
+        "claude-opus-5-6": [
+          43,
+          46
+        ],
+        "gpt-6-2-sol": [
+          40,
+          46
+        ]
+      }
+    },
+    {
+      "id": "claude-opus-5-5",
+      "rotulo": "Claude Opus 5.5",
+      "familia": "Anthropic",
+      "motor": "claude",
+      "modelo": "claude-opus-5-5",
+      "valido": true,
+      "rodou": true,
+      "segundos": 16.9,
+      "erro": null,
+      "vitorias": 147,
+      "confrontos": 184,
+      "taxa": 0.799,
+      "elo": 1340,
+      "posicao": 6,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          38,
+          46
+        ],
+        "gpt-6-3-astra": [
+          36,
+          46
+        ],
+        "claude-opus-5-6": [
+          39,
+          46
+        ],
+        "gpt-6-2-sol": [
+          34,
+          46
+        ]
+      }
+    },
+    {
+      "id": "gpt-6-2-astra",
+      "rotulo": "GPT-6.2 Astra",
+      "familia": "OpenAI",
+      "motor": "codex",
+      "modelo": "gpt-6.2-astra",
+      "valido": true,
+      "rodou": true,
+      "segundos": 40.1,
+      "erro": null,
+      "vitorias": 147,
+      "confrontos": 184,
+      "taxa": 0.799,
+      "elo": 1338,
+      "posicao": 7,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          36,
+          46
+        ],
+        "gpt-6-3-astra": [
+          40,
+          46
+        ],
+        "claude-opus-5-6": [
+          33,
+          46
+        ],
+        "gpt-6-2-sol": [
+          38,
+          46
+        ]
+      }
+    },
+    {
+      "id": "qwen3-8-27b",
+      "rotulo": "Qwen 3.8 27B",
+      "familia": "Local",
+      "motor": "ollama",
+      "modelo": "qwen3.8:27b",
+      "valido": true,
+      "rodou": true,
+      "segundos": 121.2,
+      "erro": null,
+      "vitorias": 131,
+      "confrontos": 184,
+      "taxa": 0.712,
+      "elo": 1235,
+      "posicao": 8,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          34,
+          46
+        ],
+        "gpt-6-3-astra": [
+          33,
+          46
+        ],
+        "claude-opus-5-6": [
+          34,
+          46
+        ],
+        "gpt-6-2-sol": [
+          30,
+          46
+        ]
+      }
+    },
+    {
+      "id": "gpt-6-astra",
+      "rotulo": "GPT-6 Astra",
+      "familia": "OpenAI",
+      "motor": "codex",
+      "modelo": "gpt-6-astra",
+      "valido": true,
+      "rodou": true,
+      "segundos": 67.0,
+      "erro": null,
+      "vitorias": 128,
+      "confrontos": 184,
+      "taxa": 0.696,
+      "elo": 1216,
+      "posicao": 9,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          36,
+          46
+        ],
+        "gpt-6-3-astra": [
+          33,
+          46
+        ],
+        "claude-opus-5-6": [
+          31,
+          46
+        ],
+        "gpt-6-2-sol": [
+          28,
+          46
+        ]
+      }
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "rotulo": "Claude Sonnet 5.5",
+      "familia": "Anthropic",
+      "motor": "claude",
+      "modelo": "claude-sonnet-5-5",
+      "valido": true,
+      "rodou": true,
+      "segundos": 10.9,
+      "erro": null,
+      "vitorias": 126,
+      "confrontos": 184,
+      "taxa": 0.685,
+      "elo": 1205,
+      "posicao": 10,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          32,
+          46
+        ],
+        "gpt-6-3-astra": [
+          27,
+          46
+        ],
+        "claude-opus-5-6": [
+          34,
+          46
+        ],
+        "gpt-6-2-sol": [
+          33,
+          46
+        ]
+      }
+    },
+    {
+      "id": "gpt-5-5",
+      "rotulo": "GPT-5.5",
+      "familia": "OpenAI",
+      "motor": "codex",
+      "modelo": "gpt-5.5",
+      "valido": true,
+      "rodou": true,
+      "segundos": 35.9,
+      "erro": null,
+      "vitorias": 108,
+      "confrontos": 184,
+      "taxa": 0.587,
+      "elo": 1095,
+      "posicao": 11,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          28,
+          46
+        ],
+        "gpt-6-3-astra": [
+          29,
+          46
+        ],
+        "claude-opus-5-6": [
+          22,
+          46
+        ],
+        "gpt-6-2-sol": [
+          29,
+          46
+        ]
+      }
+    },
+    {
+      "id": "gpt-6-2-sol",
+      "rotulo": "GPT-6.2 Sol",
+      "familia": "OpenAI",
+      "motor": "codex",
+      "modelo": "gpt-6.2-sol",
+      "valido": true,
+      "rodou": true,
+      "segundos": 41.0,
+      "erro": null,
+      "vitorias": 75,
+      "confrontos": 138,
+      "taxa": 0.543,
+      "elo": 1042,
+      "posicao": 12,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          23,
+          46
+        ],
+        "gpt-6-3-astra": [
+          24,
+          46
+        ],
+        "claude-opus-5-6": [
+          28,
+          46
+        ],
+        "gpt-6-2-sol": null
+      }
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "rotulo": "Claude Haiku 5.5",
+      "familia": "Anthropic",
+      "motor": "claude",
+      "modelo": "claude-haiku-5-5",
+      "valido": true,
+      "rodou": true,
+      "segundos": 6.1,
+      "erro": null,
+      "vitorias": 94,
+      "confrontos": 184,
+      "taxa": 0.511,
+      "elo": 1013,
+      "posicao": 13,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          25,
+          46
+        ],
+        "gpt-6-3-astra": [
+          22,
+          46
+        ],
+        "claude-opus-5-6": [
+          25,
+          46
+        ],
+        "gpt-6-2-sol": [
+          22,
+          46
+        ]
+      }
+    },
+    {
+      "id": "qwen3-6-35b-a3b",
+      "rotulo": "Qwen 3.6 35B-A3B",
+      "familia": "Local",
+      "motor": "ollama",
+      "modelo": "qwen3.6:35b-a3b",
+      "valido": true,
+      "rodou": true,
+      "segundos": 70.4,
+      "erro": null,
+      "vitorias": 81,
+      "confrontos": 184,
+      "taxa": 0.44,
+      "elo": 934,
+      "posicao": 14,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          21,
+          46
+        ],
+        "gpt-6-3-astra": [
+          19,
+          46
+        ],
+        "claude-opus-5-6": [
+          18,
+          46
+        ],
+        "gpt-6-2-sol": [
+          23,
+          46
+        ]
+      }
+    },
+    {
+      "id": "gpt-6-sol",
+      "rotulo": "GPT-6 Sol",
+      "familia": "OpenAI",
+      "motor": "codex",
+      "modelo": "gpt-6-sol",
+      "valido": true,
+      "rodou": true,
+      "segundos": 27.2,
+      "erro": null,
+      "vitorias": 80,
+      "confrontos": 184,
+      "taxa": 0.435,
+      "elo": 925,
+      "posicao": 15,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          22,
+          46
+        ],
+        "gpt-6-3-astra": [
+          19,
+          46
+        ],
+        "claude-opus-5-6": [
+          21,
+          46
+        ],
+        "gpt-6-2-sol": [
+          18,
+          46
+        ]
+      }
+    },
+    {
+      "id": "gpt-6-3-astra",
+      "rotulo": "GPT-6.3 Astra",
+      "familia": "OpenAI",
+      "motor": "codex",
+      "modelo": "gpt-6.3-astra",
+      "valido": true,
+      "rodou": true,
+      "segundos": 101.6,
+      "erro": null,
+      "vitorias": 55,
+      "confrontos": 138,
+      "taxa": 0.399,
+      "elo": 886,
+      "posicao": 16,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          17,
+          46
+        ],
+        "gpt-6-3-astra": null,
+        "claude-opus-5-6": [
+          24,
+          46
+        ],
+        "gpt-6-2-sol": [
+          14,
+          46
+        ]
+      }
+    },
+    {
+      "id": "claude-haiku-4-5",
+      "rotulo": "Claude Haiku 4.5",
+      "familia": "Anthropic",
+      "motor": "claude",
+      "modelo": "claude-haiku-4-5-20251001",
+      "valido": true,
+      "rodou": true,
+      "segundos": 14.6,
+      "erro": null,
+      "vitorias": 67,
+      "confrontos": 184,
+      "taxa": 0.364,
+      "elo": 845,
+      "posicao": 17,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          18,
+          46
+        ],
+        "gpt-6-3-astra": [
+          14,
+          46
+        ],
+        "claude-opus-5-6": [
+          16,
+          46
+        ],
+        "gpt-6-2-sol": [
+          19,
+          46
+        ]
+      }
+    },
+    {
+      "id": "gpt-6-luna",
+      "rotulo": "GPT-6 Luna",
+      "familia": "OpenAI",
+      "motor": "codex",
+      "modelo": "gpt-6-luna",
+      "valido": true,
+      "rodou": true,
+      "segundos": 23.0,
+      "erro": null,
+      "vitorias": 63,
+      "confrontos": 184,
+      "taxa": 0.342,
+      "elo": 820,
+      "posicao": 18,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          14,
+          46
+        ],
+        "gpt-6-3-astra": [
+          16,
+          46
+        ],
+        "claude-opus-5-6": [
+          14,
+          46
+        ],
+        "gpt-6-2-sol": [
+          19,
+          46
+        ]
+      }
+    },
+    {
+      "id": "deepseek-r1-14b",
+      "rotulo": "DeepSeek R1 14B",
+      "familia": "Local",
+      "motor": "ollama",
+      "modelo": "deepseek-r1:14b",
+      "valido": true,
+      "rodou": true,
+      "segundos": 45.7,
+      "erro": null,
+      "vitorias": 44,
+      "confrontos": 184,
+      "taxa": 0.239,
+      "elo": 698,
+      "posicao": 19,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          11,
+          46
+        ],
+        "gpt-6-3-astra": [
+          10,
+          46
+        ],
+        "claude-opus-5-6": [
+          12,
+          46
+        ],
+        "gpt-6-2-sol": [
+          11,
+          46
+        ]
+      }
+    },
+    {
+      "id": "qwen3-30b",
+      "rotulo": "Qwen 3 30B",
+      "familia": "Local",
+      "motor": "ollama",
+      "modelo": "qwen3:30b",
+      "valido": true,
+      "rodou": true,
+      "segundos": 69.4,
+      "erro": null,
+      "vitorias": 43,
+      "confrontos": 184,
+      "taxa": 0.234,
+      "elo": 688,
+      "posicao": 20,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          11,
+          46
+        ],
+        "gpt-6-3-astra": [
+          12,
+          46
+        ],
+        "claude-opus-5-6": [
+          10,
+          46
+        ],
+        "gpt-6-2-sol": [
+          10,
+          46
+        ]
+      }
+    },
+    {
+      "id": "llama3-1-70b",
+      "rotulo": "Llama 3.1 70B",
+      "familia": "Local",
+      "motor": "ollama",
+      "modelo": "llama3.1:70b",
+      "valido": true,
+      "rodou": true,
+      "segundos": 143.0,
+      "erro": null,
+      "vitorias": 32,
+      "confrontos": 184,
+      "taxa": 0.174,
+      "elo": 613,
+      "posicao": 21,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          8,
+          46
+        ],
+        "gpt-6-3-astra": [
+          8,
+          46
+        ],
+        "claude-opus-5-6": [
+          8,
+          46
+        ],
+        "gpt-6-2-sol": [
+          8,
+          46
+        ]
+      }
+    },
+    {
+      "id": "llama3-2-3b",
+      "rotulo": "Llama 3.2 3B",
+      "familia": "Local",
+      "motor": "ollama",
+      "modelo": "llama3.2:latest",
+      "valido": true,
+      "rodou": true,
+      "segundos": 7.7,
+      "erro": null,
+      "vitorias": 23,
+      "confrontos": 184,
+      "taxa": 0.125,
+      "elo": 542,
+      "posicao": 22,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          6,
+          46
+        ],
+        "gpt-6-3-astra": [
+          5,
+          46
+        ],
+        "claude-opus-5-6": [
+          6,
+          46
+        ],
+        "gpt-6-2-sol": [
+          6,
+          46
+        ]
+      }
+    },
+    {
+      "id": "qwen2-5-14b",
+      "rotulo": "Qwen 2.5 14B",
+      "familia": "Local",
+      "motor": "ollama",
+      "modelo": "qwen2.5:14b",
+      "valido": true,
+      "rodou": true,
+      "segundos": 20.4,
+      "erro": null,
+      "vitorias": 11,
+      "confrontos": 184,
+      "taxa": 0.06,
+      "elo": 442,
+      "posicao": 23,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          4,
+          46
+        ],
+        "gpt-6-3-astra": [
+          3,
+          46
+        ],
+        "claude-opus-5-6": [
+          4,
+          46
+        ],
+        "gpt-6-2-sol": [
+          0,
+          46
+        ]
+      }
+    },
+    {
+      "id": "llama3-1-8b",
+      "rotulo": "Llama 3.1 8B",
+      "familia": "Local",
+      "motor": "ollama",
+      "modelo": "llama3.1:8b",
+      "valido": true,
+      "rodou": true,
+      "segundos": 28.3,
+      "erro": null,
+      "vitorias": 10,
+      "confrontos": 184,
+      "taxa": 0.054,
+      "elo": 436,
+      "posicao": 24,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          2,
+          46
+        ],
+        "gpt-6-3-astra": [
+          1,
+          46
+        ],
+        "claude-opus-5-6": [
+          2,
+          46
+        ],
+        "gpt-6-2-sol": [
+          5,
+          46
+        ]
+      }
+    },
+    {
+      "id": "llama3-8b",
+      "rotulo": "Llama 3 8B",
+      "familia": "Local",
+      "motor": "ollama",
+      "modelo": "llama3:latest",
+      "valido": true,
+      "rodou": true,
+      "segundos": 23.2,
+      "erro": null,
+      "vitorias": 5,
+      "confrontos": 184,
+      "taxa": 0.027,
+      "elo": 389,
+      "posicao": 25,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          0,
+          46
+        ],
+        "gpt-6-3-astra": [
+          3,
+          46
+        ],
+        "claude-opus-5-6": [
+          0,
+          46
+        ],
+        "gpt-6-2-sol": [
+          2,
+          46
+        ]
+      }
+    },
+    {
+      "id": "command-r-35b",
+      "rotulo": "Command R 35B",
+      "familia": "Local",
+      "motor": "ollama",
+      "modelo": "command-r:35b",
+      "valido": false,
+      "rodou": true,
+      "segundos": 752.4,
+      "erro": null,
+      "vitorias": 0,
+      "confrontos": 0,
+      "taxa": 0.0,
+      "elo": null,
+      "posicao": null,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          0,
+          0
+        ],
+        "gpt-6-3-astra": [
+          0,
+          0
+        ],
+        "claude-opus-5-6": [
+          0,
+          0
+        ],
+        "gpt-6-2-sol": [
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "juizes": [
+    {
+      "id": "claude-fable-5-2",
+      "motor": "claude",
+      "modelo": "claude-fable-5-2",
+      "esforco": "low",
+      "rotulo": "Claude Fable 5.2",
+      "familia": "Anthropic"
+    },
+    {
+      "id": "gpt-6-3-astra",
+      "motor": "codex",
+      "modelo": "gpt-6.3-astra",
+      "esforco": "low",
+      "rotulo": "GPT-6.3 Astra",
+      "familia": "OpenAI"
+    },
+    {
+      "id": "claude-opus-5-6",
+      "motor": "claude",
+      "modelo": "claude-opus-5-6",
+      "esforco": "low",
+      "rotulo": "Claude Opus 5.6",
+      "familia": "Anthropic"
+    },
+    {
+      "id": "gpt-6-2-sol",
+      "motor": "codex",
+      "modelo": "gpt-6.2-sol",
+      "esforco": "low",
+      "rotulo": "GPT-6.2 Sol",
+      "familia": "OpenAI"
+    }
+  ],
+  "acordo": {
+    "claude-fable-5-2|gpt-6-3-astra": {
+      "iguais": 475,
+      "pares": 506
+    },
+    "claude-fable-5-2|claude-opus-5-6": {
+      "iguais": 473,
+      "pares": 506
+    },
+    "claude-fable-5-2|gpt-6-2-sol": {
+      "iguais": 458,
+      "pares": 506
+    },
+    "gpt-6-3-astra|claude-opus-5-6": {
+      "iguais": 461,
+      "pares": 506
+    },
+    "gpt-6-3-astra|gpt-6-2-sol": {
+      "iguais": 454,
+      "pares": 506
+    },
+    "claude-opus-5-6|gpt-6-2-sol": {
+      "iguais": 455,
+      "pares": 506
+    }
+  },
+  "unanimes": {
+    "iguais": 356,
+    "pares": 420
+  },
+  "claude_x_gpt": {
+    "claude-fable-5-2": {
+      "claude": 43,
+      "pares": 72
+    },
+    "gpt-6-3-astra": {
+      "claude": 35,
+      "pares": 72
+    },
+    "claude-opus-5-6": {
+      "claude": 53,
+      "pares": 72
+    },
+    "gpt-6-2-sol": {
+      "claude": 44,
+      "pares": 72
+    }
+  }
+}

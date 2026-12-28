@@ -126,7 +126,7 @@
     <div>
       <span class="chip">Benchmark aberto · modelos locais + assinatura · sem API paga</span>
       <h1>Qual IA desenha a melhor <span class="amb">capivara de bicicleta</span>?</h1>
-      <p class="lead">Pedimos o mesmo desenho, em código SVG, a 23 modelos: 10 rodando no próprio computador e 13 pela assinatura do Claude e do ChatGPT. Um juiz comparou tudo dois a dois, sem saber quem fez o quê. O kit é aberto: rode com os seus modelos.</p>
+      <p class="lead">Pedimos o mesmo desenho, em código SVG, a 26 modelos: 10 rodando no próprio computador e 16 pela assinatura do Claude e do ChatGPT. Um juiz comparou tudo dois a dois, sem saber quem fez o quê. O kit é aberto: rode com os seus modelos.</p>
       <div class="cta">
         <a class="btn" href="../resultados/">Ver o resultado</a>
         <a class="btn ghost" href="#guia">Rodar no meu PC</a>
@@ -149,6 +149,13 @@
 </div></section>
 
 <section id="rodada"><div class="wrap">
+  <span class="chip">Rodada 4 · 28/12/2026</span>
+  <h2>Quatro juízes mais fortes: Fable 5.1 e Opus 5.6 na frente</h2>
+  <p class="sub">Os juízes agora são o Claude Fable 5.2, o GPT-6.3 Astra, o Claude Opus 5.6 e o GPT-6.2 Sol. O Claude Fable 5.1 venceu 179 de 184 votos e o Claude Opus 5.6, 133 de 138. Nenhum dos quatro juízes, dois da Anthropic e dois da OpenAI, pôs outro modelo na frente desses dois. O GPT-6.2 Sol, 1º da rodada 3, caiu para 12º. Mudaram os juízes e também a pergunta, que agora olha primeiro se o animal é mesmo uma capivara.</p>
+  <div class="ex" style="grid-template-columns:1fr">
+    <figure><img src="assets/duelo-rodada4.jpg" alt="Claude Fable 5.1 à esquerda e Claude Opus 5.6 à direita" loading="lazy"><figcaption>À esquerda, o Fable 5.1 (1º); à direita, o Opus 5.6 (2º). Entre os dois, deu 3 a 3. <a href="../resultados/">Ver as quatro rodadas e os votos →</a></figcaption></figure>
+  </div>
+  <p class="sub" style="margin:18px 0 44px">Ninguém julgou o próprio desenho e nenhum juiz viu o nome dos modelos. Lição para o seu teste: use bons juízes, mais de um, e escreva na pergunta o que importa primeiro.</p>
   <span class="chip">Rodada 3 · 27/12/2026</span>
   <h2>Dois juízes, dois primeiros lugares</h2>
   <p class="sub">Entraram o GPT-6.2 Sol, o GPT-6.3 Astra e o Claude Fable 5.2. Para o Claude Sonnet 5.5, o Sol ficou em 1º, com 40 de 42 confrontos, e o Claude Opus 5.6 e o Fable 5.1 vieram logo atrás, com 39 cada. Para o GPT-6 Luna, o 1º foi o Astra 6.3, com 42 de 42; para o Sonnet, ele venceu só 26. O Fable 5.2 ficou abaixo do 5.1 com os dois juízes.</p>
@@ -245,6 +252,7 @@
     <p>O padrão é o Claude Sonnet 5.5. O segundo juiz refaz uma amostra para você saber o quanto confiar no primeiro.</p>
 <pre><span class="k">python3 arena/julgar.py --paralelo 4</span>
 <span class="k">python3 arena/julgar.py --juiz codex --modelo gpt-6-luna --amostra 60</span></pre>
+    <p>Para avaliar com um painel, liste os juízes em <code>modelos.json</code> (campo <code>juizes</code>) e rode <code>python3 arena/julgar.py --painel todos</code>. Nenhum juiz vota no próprio desenho.</p>
   </div></div>
 
   <div class="step"><div class="b">6</div><div>
@@ -252,7 +260,7 @@
 <pre><span class="k">python3 arena/ranking.py --tabela</span>  <span class="c"># tabela no terminal + resultados/ranking.json</span>
 <span class="k">python3 arena/galeria.py</span>          <span class="c"># resultados/index.html (+ en/ es/)</span>
 <span class="k">python3 -m http.server 8000</span>      <span class="c"># abra http://localhost:8000/resultados/</span></pre>
-    <p>Saiu modelo novo? Acrescente em <code>modelos.json</code> com <code>"rodada": 4</code> e rode os cinco passos de novo: a rodada nova ganha arquivos próprios e a antiga não muda.</p>
+    <p>Saiu modelo novo? Acrescente em <code>modelos.json</code> com <code>"rodada": 5</code> e rode os cinco passos de novo: a rodada nova ganha arquivos próprios e a antiga não muda.</p>
   </div></div>
 </div></section>
 
@@ -277,6 +285,7 @@
   <div class="phase"><div class="tag">Feito</div><div class="d"><strong>Rodada 1 · 05/10/2026</strong><span>19 modelos, uma tentativa cada, juiz Claude Sonnet 5.5 + amostra com GPT-6 Luna.</span></div></div>
   <div class="phase"><div class="tag">Feito</div><div class="d"><strong>Rodada 2 · 27/12/2026</strong><span>Entrou o Claude Opus 5.6, e os 342 confrontos foram julgados às cegas.</span></div></div>
   <div class="phase"><div class="tag">Feito</div><div class="d"><strong>Rodada 3 · 27/12/2026</strong><span>Entraram GPT-6.2 Sol, GPT-6.3 Astra e Claude Fable 5.2, com dois juízes nos 462 confrontos.</span></div></div>
+  <div class="phase"><div class="tag">Feito</div><div class="d"><strong>Rodada 4 · 28/12/2026</strong><span>Quatro juízes, 25 desenhos e 2.208 votos. Entraram Claude Sonnet 5.6, Claude Haiku 5.5 e GPT-6.2 Astra.</span></div></div>
   <div class="phase"><div class="tag">Próxima</div><div class="d"><strong>Três tentativas por modelo</strong><span>Para separar o modelo bom do desenho de sorte.</span></div></div>
   <div class="phase"><div class="tag">Ideia</div><div class="d"><strong>Rodadas da comunidade</strong><span>Cada pessoa roda com a máquina e os modelos que tem; o ranking junta as rodadas.</span></div></div>
   <div class="phase"><div class="tag">Irmão</div><div class="d"><strong>Tríade Letal</strong><span>Da mesma palestra: quando um agente de IA pode vazar seus dados. <a href="https://inematds.github.io/triade-letal/guia/" target="_blank" rel="noopener">Ver o checklist</a></span></div></div>

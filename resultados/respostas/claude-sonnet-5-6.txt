@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#bfe6ff"/>
+  <circle cx="690" cy="90" r="45" fill="#ffd84d"/>
+  <rect y="500" width="800" height="100" fill="#7cbf5a"/>
+  <rect y="500" width="800" height="14" fill="#8a8f96"/>
+
+  <!-- rodas -->
+  <g fill="none" stroke="#222" stroke-width="12">
+    <circle cx="220" cy="410" r="90"/>
+    <circle cx="580" cy="410" r="90"/>
+  </g>
+  <g stroke="#999" stroke-width="3">
+    <path d="M220 320V500M130 410H310M156 346L284 474M284 346L156 474"/>
+    <path d="M580 320V500M490 410H670M516 346L644 474M644 346L516 474"/>
+  </g>
+
+  <!-- perna de trás e pedal -->
+  <path d="M330 340 Q420 350 400 390" fill="none" stroke="#7a4f2a" stroke-width="34" stroke-linecap="round"/>
+
+  <!-- quadro -->
+  <g fill="none" stroke="#d9362b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M220 410L370 420L320 300L220 410M320 300L520 290L370 420M520 290L580 410"/>
+    <path d="M520 290L510 245L550 235"/>
+  </g>
+  <path d="M290 298H350" stroke="#222" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- corpo -->
+  <ellipse cx="345" cy="240" rx="110" ry="75" transform="rotate(-20 345 240)" fill="#a8703f"/>
+
+  <!-- cabeça -->
+  <path d="M390 160 Q400 90 470 95 L545 105 Q585 115 583 165 Q580 205 530 205 L450 215 Q390 220 390 160Z" fill="#a8703f"/>
+  <ellipse cx="558" cy="158" rx="30" ry="42" fill="#8a5a32"/>
+  <ellipse cx="425" cy="100" rx="17" ry="22" fill="#8a5a32"/>
+  <ellipse cx="425" cy="103" rx="8" ry="12" fill="#5c3a20"/>
+  <circle cx="490" cy="135" r="9" fill="#222"/>
+  <circle cx="493" cy="132" r="3" fill="#fff"/>
+  <ellipse cx="570" cy="140" rx="5" ry="8" fill="#3a2414"/>
+  <path d="M525 183 Q550 195 575 180" fill="none" stroke="#3a2414" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- braço -->
+  <path d="M410 235 Q450 285 525 242" fill="none" stroke="#8a5a32" stroke-width="30" stroke-linecap="round"/>
+
+  <!-- pedivela e perna da frente -->
+  <circle cx="370" cy="420" r="22" fill="#555"/>
+  <path d="M370 420L340 455" stroke="#444" stroke-width="10" stroke-linecap="round"/>
+  <path d="M300 275 Q400 330 340 440" fill="none" stroke="#8a5a32" stroke-width="40" stroke-linecap="round"/>
+  <ellipse cx="345" cy="450" rx="30" ry="14" fill="#5c3a20"/>
+  <path d="M320 464H362" stroke="#222" stroke-width="10" stroke-linecap="round"/>
+</svg>

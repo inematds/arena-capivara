@@ -4,14 +4,31 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-Which AI draws the best capybara riding a bicycle? We asked 23 models for the same SVG: 10 running on our own computer (Ollama) and 13 through Claude and ChatGPT subscriptions (`claude` and `codex` CLIs). No paid API. A blind judge compared the drawings in pairs, in both orders.
+Which AI draws the best capybara riding a bicycle? We asked 26 models for the same SVG: 10 running on our own computer (Ollama) and 16 through Claude and ChatGPT subscriptions (`claude` and `codex` CLIs). No paid API. A blind judge compared the drawings in pairs, in both orders.
 
 Inspired by Simon Willison's pelican-riding-a-bicycle benchmark.
 
 ## 📖 Guide and results
 
 - Guide (what it is, how to run it, how to build your own benchmark): **https://inematds.github.io/arena-capivara/guia/en/**
-- Results of all three rounds (ranking, gallery, code for each SVG): **https://inematds.github.io/arena-capivara/resultados/en/**
+- Results of all four rounds (ranking, gallery, code for each SVG): **https://inematds.github.io/arena-capivara/resultados/en/**
+
+## Round 4 (December 28, 2026): four stronger judges
+
+| # | Model | Total | Judge Fable 5.2 | Judge Astra 6.3 | Judge Opus 5.6 | Judge Sol 6.2 |
+|---|---|---|---|---|---|---|
+| 1 | Claude Fable 5.1 | 179/184 | 44/46 | 45/46 | 46/46 | 44/46 |
+| 2 | Claude Opus 5.6 | 133/138 | 45/46 | 43/46 | – | 45/46 |
+| 3 | Claude Fable 5.2 | 118/138 | – | 37/46 | 43/46 | 38/46 |
+| 4 | GPT-6.1 Sol | 156/184 | 40/46 | 41/46 | 39/46 | 36/46 |
+| 5 | Claude Sonnet 5.6 | 152/184 | 37/46 | 32/46 | 43/46 | 40/46 |
+| 6 | Claude Opus 5.5 | 147/184 | 38/46 | 36/46 | 39/46 | 34/46 |
+| 7 | GPT-6.2 Astra | 147/184 | 36/46 | 40/46 | 33/46 | 38/46 |
+| 8 | Qwen 3.8 27B (Ollama) | 131/184 | 34/46 | 33/46 | 34/46 | 30/46 |
+| 9 | GPT-6 Astra | 128/184 | 36/46 | 33/46 | 31/46 | 28/46 |
+| 10 | Claude Sonnet 5.5 | 126/184 | 32/46 | 27/46 | 34/46 | 33/46 |
+
+Votes won by the top 10 of 25 drawings; "–" marks the judge's own drawing. Each pair was shown in both orders, without the model names. Compared with round 3, both the judges and the question changed, and the question now looks first at whether it is a capybara: GPT-6.2 Sol went from 1st to 12th, and GPT-6.3 Astra finished 16th. One attempt per model. The 2,208 votes, each with its reason, are in `resultados/painel-*-rodada4.jsonl`. Not yet tested: GPT-6.1 Terra, GPT-5.6 Luna, and the Gemini models.
 
 ## Round 3 (2026-12-27): GPT-6.2 Sol, GPT-6.3 Astra and Claude Fable 5.2
 
@@ -75,7 +92,9 @@ python3 arena/galeria.py         # resultados/index.html (+ en/ es/)
 
 The matchup images (`resultados/pares/`) are not in the repository; `renderizar.py` recreates them.
 
-New model: add it to `arena/modelos.json` with `"rodada": 4` and run the same steps. Each round has its own files; previous ones don't change.
+New model: add it to `arena/modelos.json` with `"rodada": 5` and run the same steps. Each round has its own files; previous ones don't change.
+
+Judge panel: list the judges in `arena/modelos.json` (field `juizes`) and run `python3 arena/julgar.py --painel todos`. No judge votes on its own drawing.
 
 Sister project from the same talk: [Lethal Trifecta](https://inematds.github.io/triade-letal/guia/en/), when an AI agent can leak your data.
 
