@@ -28,7 +28,7 @@ Inspirado en el benchmark del pelícano en bicicleta de Simon Willison.
 | 9 | Claude Sonnet 5.5 | 26 | 25 |
 | **10** | **GPT-6.3 Astra** | **26** | **42** |
 
-Un intento por modelo; los dos jueces juzgaron a ciegas. La posición sigue a Claude Sonnet 5.5, como en las otras rondas. Opus 5.6 y Fable 5.1 empataron. Los jueces coincidieron en 400 de los 462 enfrentamientos, pero discreparon sobre GPT-6.3 Astra: 10.º lugar para uno, 1.º para el otro. Aún sin probar: Claude Sonnet 5.6, Claude Haiku 5.5, GPT-6.2 Astra, GPT-6.1 Terra, GPT-5.6 Luna y los modelos Gemini.
+La tabla muestra los 10 primeros de 22 según el orden de Sonnet; el número corresponde a victorias en 42 enfrentamientos. Un intento por modelo; los dos jueces juzgaron a ciegas. La posición sigue a Claude Sonnet 5.5, como en las otras rondas. Opus 5.6 y Fable 5.1 empataron. Los jueces coincidieron en 400 de los 462 enfrentamientos, pero discreparon sobre GPT-6.3 Astra: 10.º lugar para uno, 1.º para el otro. Aún sin probar: Claude Sonnet 5.6, Claude Haiku 5.5, GPT-6.2 Astra, GPT-6.1 Terra, GPT-5.6 Luna y los modelos Gemini.
 
 ## Ronda 2 (27/12/2026): entra Claude Opus 5.6
 

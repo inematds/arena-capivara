@@ -28,7 +28,7 @@ Inspired by Simon Willison's pelican-riding-a-bicycle benchmark.
 | 9 | Claude Sonnet 5.5 | 26 | 25 |
 | **10** | **GPT-6.3 Astra** | **26** | **42** |
 
-One attempt per model; both judges judged blind. The ranking follows Claude Sonnet 5.5, as in the other rounds. Opus 5.6 and Fable 5.1 tied. The judges agreed on 400 of the 462 matchups, but disagreed on GPT-6.3 Astra: 10th place for one, 1st for the other. Not yet tested: Claude Sonnet 5.6, Claude Haiku 5.5, GPT-6.2 Astra, GPT-6.1 Terra, GPT-5.6 Luna and the Gemini models.
+The table shows the top 10 of 22 in Sonnet's order; the number is wins out of 42 matchups. One attempt per model; both judges judged blind. The ranking follows Claude Sonnet 5.5, as in the other rounds. Opus 5.6 and Fable 5.1 tied. The judges agreed on 400 of the 462 matchups, but disagreed on GPT-6.3 Astra: 10th place for one, 1st for the other. Not yet tested: Claude Sonnet 5.6, Claude Haiku 5.5, GPT-6.2 Astra, GPT-6.1 Terra, GPT-5.6 Luna and the Gemini models.
 
 ## Round 2 (2026-12-27): Claude Opus 5.6 joins
 

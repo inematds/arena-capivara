@@ -28,7 +28,7 @@ Inspirado no benchmark do pelicano de bicicleta de Simon Willison.
 | 9 | Claude Sonnet 5.5 | 26 | 25 |
 | **10** | **GPT-6.3 Astra** | **26** | **42** |
 
-Uma tentativa por modelo; os dois juízes julgaram às cegas. A posição segue o Claude Sonnet 5.5, como nas outras rodadas. Opus 5.6 e Fable 5.1 empataram. Os juízes concordaram em 400 dos 462 confrontos, mas discordaram do GPT-6.3 Astra: 10º lugar para um, 1º para o outro. Ainda não testados: Claude Sonnet 5.6, Claude Haiku 5.5, GPT-6.2 Astra, GPT-6.1 Terra, GPT-5.6 Luna e os modelos Gemini.
+A tabela mostra os 10 primeiros de 22 pela ordem do Sonnet; o número é de vitórias em 42 confrontos. Uma tentativa por modelo; os dois juízes julgaram às cegas. A posição segue o Claude Sonnet 5.5, como nas outras rodadas. Opus 5.6 e Fable 5.1 empataram. Os juízes concordaram em 400 dos 462 confrontos, mas discordaram do GPT-6.3 Astra: 10º lugar para um, 1º para o outro. Ainda não testados: Claude Sonnet 5.6, Claude Haiku 5.5, GPT-6.2 Astra, GPT-6.1 Terra, GPT-5.6 Luna e os modelos Gemini.
 
 ## Rodada 2 (27/12/2026): entra o Claude Opus 5.6
 

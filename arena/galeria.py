@@ -218,6 +218,7 @@ def bloco(lg, dados, data, outubro=None):
            + (f"<h2>{tx['titulo'].format(**extra)}</h2><p>{tx['intro']}</p>" if rod > 1 else nota))
     cols = "".join(f"<th class='{'hide-m' if i > 5 else ''}'>{c}</th>" for i, c in enumerate(t["cols"]))
     if dois:  # os dois placares lado a lado
+        cols = cols.replace(f">{t['cols'][5]}</th>", f">{tx.get('taxa', t['cols'][5])}</th>")
         cab_v = f"<th class=''>{t['cols'][4]}</th>"
         cols = cols.replace(cab_v, f"<th>{t['cols'][4]} · {dados['juiz'].split(':', 1)[1]}</th><th>{t['cols'][4]} · {dados['segundo_juiz'].split(':', 1)[1]}</th>")
     return f"""<div class="rodada" id="rodada{rod}">{cab}

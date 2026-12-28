@@ -21,13 +21,13 @@
   },
   "3": {
    "titulo": "GPT-6.2 Sol, GPT-6.3 Astra e Claude Fable 5.2 entram na arena",
-   "intro": "O GPT-6.2 Sol ficou em 1º, com 40 dos 42 confrontos. O Claude Opus 5.6 e o Claude Fable 5.1 vêm logo atrás, empatados com 39. O Claude Fable 5.2 venceu 33 e perdeu as duas vezes para o 5.1. O GPT-6.3 Astra dividiu os juízes: venceu 26 de 42 para o Claude Sonnet 5.5 (10º lugar) e 42 de 42 para o GPT-6 Luna (1º lugar). A tabela mostra os dois placares; a posição segue o Sonnet, como nas outras rodadas.",
+   "intro": "Para o juiz principal, o Claude Sonnet 5.5, o GPT-6.2 Sol ficou em 1º, com 40 dos 42 confrontos; o Claude Opus 5.6 e o Claude Fable 5.1 vêm logo atrás, empatados com 39. Para o segundo juiz, o GPT-6 Luna, o 1º foi o GPT-6.3 Astra, com 42 de 42, e o Sol ficou em 2º, com 38. Para o Sonnet, esse mesmo Astra venceu só 26 e ficou em 10º. O Claude Fable 5.2 perdeu as duas vezes para o 5.1 com os dois juízes. A tabela mostra os dois placares; a posição, a taxa e o ELO seguem o Sonnet, e o ELO desempata.",
    "duelo": "Onde os juízes discordam: {antes} contra {novo}",
    "duelo_txt": "O Claude Sonnet 5.5 preferiu o Opus 5.6; o GPT-6 Luna preferiu o GPT-6.3 Astra. O que cada um escreveu:",
    "como": [
     "{n} desenhos: 18 de 05/10/2026 e 4 de 27/12/2026, dos quais 3 são novos nesta rodada. Uma tentativa por modelo: valeu a primeira. É uma foto, não uma sentença.",
     "Juiz principal: <b>{juiz}</b>, às cegas, cada par nas duas ordens. Ele julgou os {pn} confrontos dos modelos novos; os outros 342 vereditos, também às cegas, vêm da rodada 2. Vencer é a preferência do juiz, não um acerto.",
-    "Segundo juiz: <b>{j2}</b>. Desta vez ele julgou os {p} confrontos. Os dois concordaram em {ig2} de {p} no total, mas só em {ign} de {pn} nos confrontos dos modelos novos.",
+    "Segundo juiz: <b>{j2}</b>, nos mesmos {p} confrontos, também às cegas: 100 vereditos vêm da rodada 2 e 362 foram julgados agora. Os dois juízes concordaram em {ig2} de {p} no total, mas só em {ign} de {pn} nos confrontos dos modelos novos.",
     "Um juiz é da Anthropic e o outro é da OpenAI, e os dois também têm desenho na disputa. Com um juiz só, a conclusão sobre o GPT-6.3 Astra seria outra.",
     "No total, os lados ficaram equilibrados: o esquerdo venceu {viesA} das vezes. Mesmo assim, em {virou} dos {pares} pares o vencedor mudou quando os desenhos trocaram de lado.",
     "Ainda não testados: Claude Sonnet 5.6, Claude Haiku 5.5, GPT-6.2 Astra, GPT-6.1 Terra, GPT-5.6 Luna e os modelos Gemini."
@@ -35,7 +35,8 @@
    "par": [
     "gpt-6-3-astra",
     "claude-opus-5-6"
-   ]
+   ],
+   "taxa": "Taxa · claude-sonnet-5-5"
   }
  },
  "en": {
@@ -60,13 +61,13 @@
   },
   "3": {
    "titulo": "GPT-6.2 Sol, GPT-6.3 Astra, and Claude Fable 5.2 enter the arena",
-   "intro": "GPT-6.2 Sol placed 1st, winning 40 of 42 matchups. Claude Opus 5.6 and Claude Fable 5.1 follow close behind, tied at 39. Claude Fable 5.2 won 33 and lost both times to 5.1. GPT-6.3 Astra split the judges: it won 26 of 42 according to Claude Sonnet 5.5 (10th place) and 42 of 42 according to GPT-6 Luna (1st place). The table shows both scores; the ranking follows Sonnet, as in the other rounds.",
+   "intro": "For the primary judge, Claude Sonnet 5.5, GPT-6.2 Sol ranked 1st, with 40 of 42 matchups; Claude Opus 5.6 and Claude Fable 5.1 come right behind, tied at 39. For the second judge, GPT-6 Luna, 1st place went to GPT-6.3 Astra, with 42 of 42, and Sol ranked 2nd, with 38. For Sonnet, that same Astra won only 26 and ranked 10th. Claude Fable 5.2 lost both times to 5.1 with both judges. The table shows both scores; rank, win rate and ELO follow Sonnet, and ELO breaks ties.",
    "duelo": "Where the judges disagree: {antes} vs. {novo}",
    "duelo_txt": "Claude Sonnet 5.5 preferred Opus 5.6; GPT-6 Luna preferred GPT-6.3 Astra. Here's what each one wrote:",
    "como": [
     "{n} drawings: 18 from 2026-10-05 and 4 from 2026-12-27, 3 of which are new in this round. One attempt per model: the first one counted. It's a snapshot, not a verdict.",
     "Main judge: <b>{juiz}</b>, blind, with each pair shown in both orders. It judged the {pn} matchups involving the new models; the other 342 verdicts, also blind, come from round 2. A win reflects the judge's preference, not a correct answer.",
-    "Second judge: <b>{j2}</b>. This time it judged all {p} matchups. The two agreed on {ig2} of {p} overall, but on only {ign} of {pn} in the matchups involving the new models.",
+    "Second judge: <b>{j2}</b>, on the same {p} matchups, also blind: 100 verdicts come from round 2 and 362 were judged now. The two judges agreed on {ig2} of {p} in total, but on only {ign} of {pn} in the new models' matchups.",
     "One judge is from Anthropic and the other is from OpenAI, and both companies also have drawings in the contest. With only one judge, the conclusion about GPT-6.3 Astra would be different.",
     "Overall, the sides were balanced: the left one won {viesA} of the time. Even so, in {virou} of the {pares} pairs, the winner changed when the drawings switched sides.",
     "Not yet tested: Claude Sonnet 5.6, Claude Haiku 5.5, GPT-6.2 Astra, GPT-6.1 Terra, GPT-5.6 Luna, and the Gemini models."
@@ -74,7 +75,8 @@
    "par": [
     "gpt-6-3-astra",
     "claude-opus-5-6"
-   ]
+   ],
+   "taxa": "Win rate · claude-sonnet-5-5"
   }
  },
  "es": {
@@ -99,13 +101,13 @@
   },
   "3": {
    "titulo": "GPT-6.2 Sol, GPT-6.3 Astra y Claude Fable 5.2 entran a la arena",
-   "intro": "GPT-6.2 Sol quedó en 1.º lugar, con 40 de los 42 enfrentamientos. Claude Opus 5.6 y Claude Fable 5.1 le siguen de cerca, empatados con 39. Claude Fable 5.2 ganó 33 y perdió las dos veces contra 5.1. GPT-6.3 Astra dividió a los jueces: ganó 26 de 42 según Claude Sonnet 5.5 (10.º lugar) y 42 de 42 según GPT-6 Luna (1.º lugar). La tabla muestra los dos marcadores; la posición sigue a Sonnet, como en las otras rondas.",
+   "intro": "Para el juez principal, Claude Sonnet 5.5, GPT-6.2 Sol quedó en 1.º lugar, con 40 de los 42 enfrentamientos; Claude Opus 5.6 y Claude Fable 5.1 vienen justo detrás, empatados con 39. Para el segundo juez, GPT-6 Luna, el 1.º fue GPT-6.3 Astra, con 42 de 42, y Sol quedó en 2.º, con 38. Para Sonnet, ese mismo Astra ganó solo 26 y quedó en 10.º. Claude Fable 5.2 perdió las dos veces contra el 5.1 con ambos jueces. La tabla muestra los dos marcadores; la posición, la tasa y el ELO siguen a Sonnet, y el ELO desempata.",
    "duelo": "Donde los jueces no coinciden: {antes} contra {novo}",
    "duelo_txt": "Claude Sonnet 5.5 prefirió Opus 5.6; GPT-6 Luna prefirió GPT-6.3 Astra. Lo que escribió cada uno:",
    "como": [
     "{n} dibujos: 18 del 05/10/2026 y 4 del 27/12/2026, de los cuales 3 son nuevos en esta ronda. Un intento por modelo: valió el primero. Es una foto del momento, no una sentencia.",
     "Juez principal: <b>{juiz}</b>, a ciegas, cada par en los dos órdenes. Juzgó los {pn} enfrentamientos de los modelos nuevos; los otros 342 veredictos, también a ciegas, vienen de la ronda 2. Ganar es la preferencia del juez, no un acierto.",
-    "Segundo juez: <b>{j2}</b>. Esta vez juzgó los {p} enfrentamientos. Los dos coincidieron en {ig2} de {p} en total, pero solo en {ign} de {pn} en los enfrentamientos de los modelos nuevos.",
+    "Segundo juez: <b>{j2}</b>, en los mismos {p} enfrentamientos, también a ciegas: 100 veredictos vienen de la ronda 2 y 362 se juzgaron ahora. Los dos jueces coincidieron en {ig2} de {p} en total, pero solo en {ign} de {pn} en los enfrentamientos de los modelos nuevos.",
     "Un juez es de Anthropic y el otro es de OpenAI, y ambas empresas también tienen dibujos en la competencia. Con un solo juez, la conclusión sobre GPT-6.3 Astra sería otra.",
     "En total, los lados quedaron equilibrados: el izquierdo ganó el {viesA} de las veces. Aun así, en {virou} de los {pares} pares el ganador cambió cuando los dibujos cambiaron de lado.",
     "Aún no probados: Claude Sonnet 5.6, Claude Haiku 5.5, GPT-6.2 Astra, GPT-6.1 Terra, GPT-5.6 Luna y los modelos Gemini."
@@ -113,7 +115,8 @@
    "par": [
     "gpt-6-3-astra",
     "claude-opus-5-6"
-   ]
+   ],
+   "taxa": "Tasa · claude-sonnet-5-5"
   }
  }
 }
