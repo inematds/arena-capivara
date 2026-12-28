@@ -19,7 +19,7 @@ TXT = {
         "como_itens": [
             "{n} modelos: {loc} rodando no próprio computador (Ollama) e {nuv} pela assinatura (Claude Code e Codex). Nenhuma API paga.",
             "Uma tentativa por modelo, no dia {data}. Rode de novo e o desenho muda: é uma foto, não uma sentença.",
-            "Juiz principal: <b>{juiz}</b>. Viu {j} confrontos, cada par nas duas ordens (esquerda/direita), sem os nomes.",
+            "Juiz principal: <b>{juiz}</b>. Viu {j} confrontos, cada par nas duas ordens (esquerda/direita), sem os nomes na imagem.",
             "Lado esquerdo venceu {viesA} das vezes (50% = sem viés de posição).",
             "{conc}",
             "Ranking pela taxa de vitória. O ELO (média de 200 ordens sorteadas) vem ao lado só para comparar.",
@@ -47,7 +47,7 @@ TXT = {
         "como_itens": [
             "{n} models: {loc} running on the computer itself (Ollama) and {nuv} through the subscription (Claude Code and Codex). No paid API.",
             "One attempt per model, on {data}. Run it again and the drawing changes: it is a snapshot, not a verdict.",
-            "Main judge: <b>{juiz}</b>. It saw {j} matchups, each pair in both orders (left/right), without names.",
+            "Main judge: <b>{juiz}</b>. It saw {j} matchups, each pair in both orders (left/right), without names in the image.",
             "The left side won {viesA} of the time (50% = no position bias).",
             "{conc}",
             "Ranked by win rate. ELO (average over 200 shuffled orders) is shown alongside for comparison.",
@@ -75,7 +75,7 @@ TXT = {
         "como_itens": [
             "{n} modelos: {loc} corriendo en la propia computadora (Ollama) y {nuv} por la suscripción (Claude Code y Codex). Ninguna API paga.",
             "Un intento por modelo, el {data}. Si lo corres de nuevo el dibujo cambia: es una foto, no una sentencia.",
-            "Juez principal: <b>{juiz}</b>. Vio {j} enfrentamientos, cada par en los dos órdenes (izquierda/derecha), sin nombres.",
+            "Juez principal: <b>{juiz}</b>. Vio {j} enfrentamientos, cada par en los dos órdenes (izquierda/derecha), sin nombres en la imagen.",
             "El lado izquierdo ganó {viesA} de las veces (50% = sin sesgo de posición).",
             "{conc}",
             "Ranking por tasa de victorias. El ELO (promedio de 200 órdenes sorteados) aparece al lado solo para comparar.",
