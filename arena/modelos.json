@@ -9,7 +9,7 @@
       {"id": "gpt-6-2-sol",      "motor": "codex",  "modelo": "gpt-6.2-sol",      "esforco": "low", "rotulo": "GPT-6.2 Sol",      "familia": "OpenAI"}
     ]
   },
-  "fechadas": [5, 6, 7],
+  "fechadas": [5, 6, 7, 8],
   "mesmo_modelo": [7],
   "competidores": [
     {"id": "claude-fable-5-1",   "motor": "claude", "modelo": "claude-fable-5-1",            "rotulo": "Claude Fable 5.1",  "familia": "Anthropic"},
@@ -84,6 +84,24 @@
     {"id": "gpt-6-2-sol-high-maquina-3", "motor": "codex", "modelo": "gpt-6.2-sol", "rotulo": "GPT-6.2 Sol · com regras · 3", "familia": "OpenAI", "rodada": 7, "esforco": "high", "braco": "maquina", "amostra": 3},
     {"id": "gpt-6-2-sol-high-limpo-3", "motor": "codex", "modelo": "gpt-6.2-sol", "rotulo": "GPT-6.2 Sol · limpo · 3", "familia": "OpenAI", "rodada": 7, "esforco": "high", "braco": "limpo", "amostra": 3},
     {"id": "gpt-6-luna-high-maquina-3", "motor": "codex", "modelo": "gpt-6-luna", "rotulo": "GPT-6 Luna · com regras · 3", "familia": "OpenAI", "rodada": 7, "esforco": "high", "braco": "maquina", "amostra": 3},
-    {"id": "gpt-6-luna-high-limpo-3", "motor": "codex", "modelo": "gpt-6-luna", "rotulo": "GPT-6 Luna · limpo · 3", "familia": "OpenAI", "rodada": 7, "esforco": "high", "braco": "limpo", "amostra": 3}
+    {"id": "gpt-6-luna-high-limpo-3", "motor": "codex", "modelo": "gpt-6-luna", "rotulo": "GPT-6 Luna · limpo · 3", "familia": "OpenAI", "rodada": 7, "esforco": "high", "braco": "limpo", "amostra": 3},
+    {"id": "claude-fable-5-2-r8-1", "motor": "claude", "modelo": "claude-fable-5-2", "rotulo": "Claude Fable 5.2 · 1", "familia": "Anthropic", "rodada": 8, "esforco": "high", "amostra": 1},
+    {"id": "gpt-6-3-astra-r8-1", "motor": "codex", "modelo": "gpt-6.3-astra", "rotulo": "GPT-6.3 Astra · 1", "familia": "OpenAI", "rodada": 8, "esforco": "high", "braco": "limpo", "amostra": 1},
+    {"id": "claude-opus-5-6-r8-1", "motor": "claude", "modelo": "claude-opus-5-6", "rotulo": "Claude Opus 5.6 · 1", "familia": "Anthropic", "rodada": 8, "esforco": "high", "amostra": 1},
+    {"id": "gpt-6-2-sol-r8-1", "motor": "codex", "modelo": "gpt-6.2-sol", "rotulo": "GPT-6.2 Sol · 1", "familia": "OpenAI", "rodada": 8, "esforco": "high", "braco": "limpo", "amostra": 1},
+    {"id": "claude-sonnet-5-6-r8-1", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Claude Sonnet 5.6 · 1", "familia": "Anthropic", "rodada": 8, "esforco": "high", "amostra": 1},
+    {"id": "gpt-6-luna-r8-1", "motor": "codex", "modelo": "gpt-6-luna", "rotulo": "GPT-6 Luna · 1", "familia": "OpenAI", "rodada": 8, "esforco": "high", "braco": "limpo", "amostra": 1},
+    {"id": "gpt-6-luna-r8-2", "motor": "codex", "modelo": "gpt-6-luna", "rotulo": "GPT-6 Luna · 2", "familia": "OpenAI", "rodada": 8, "esforco": "high", "braco": "limpo", "amostra": 2},
+    {"id": "claude-sonnet-5-6-r8-2", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Claude Sonnet 5.6 · 2", "familia": "Anthropic", "rodada": 8, "esforco": "high", "amostra": 2},
+    {"id": "gpt-6-2-sol-r8-2", "motor": "codex", "modelo": "gpt-6.2-sol", "rotulo": "GPT-6.2 Sol · 2", "familia": "OpenAI", "rodada": 8, "esforco": "high", "braco": "limpo", "amostra": 2},
+    {"id": "claude-opus-5-6-r8-2", "motor": "claude", "modelo": "claude-opus-5-6", "rotulo": "Claude Opus 5.6 · 2", "familia": "Anthropic", "rodada": 8, "esforco": "high", "amostra": 2},
+    {"id": "gpt-6-3-astra-r8-2", "motor": "codex", "modelo": "gpt-6.3-astra", "rotulo": "GPT-6.3 Astra · 2", "familia": "OpenAI", "rodada": 8, "esforco": "high", "braco": "limpo", "amostra": 2},
+    {"id": "claude-fable-5-2-r8-2", "motor": "claude", "modelo": "claude-fable-5-2", "rotulo": "Claude Fable 5.2 · 2", "familia": "Anthropic", "rodada": 8, "esforco": "high", "amostra": 2},
+    {"id": "claude-opus-5-6-r8-3", "motor": "claude", "modelo": "claude-opus-5-6", "rotulo": "Claude Opus 5.6 · 3", "familia": "Anthropic", "rodada": 8, "esforco": "high", "amostra": 3},
+    {"id": "gpt-6-2-sol-r8-3", "motor": "codex", "modelo": "gpt-6.2-sol", "rotulo": "GPT-6.2 Sol · 3", "familia": "OpenAI", "rodada": 8, "esforco": "high", "braco": "limpo", "amostra": 3},
+    {"id": "claude-sonnet-5-6-r8-3", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Claude Sonnet 5.6 · 3", "familia": "Anthropic", "rodada": 8, "esforco": "high", "amostra": 3},
+    {"id": "gpt-6-luna-r8-3", "motor": "codex", "modelo": "gpt-6-luna", "rotulo": "GPT-6 Luna · 3", "familia": "OpenAI", "rodada": 8, "esforco": "high", "braco": "limpo", "amostra": 3},
+    {"id": "claude-fable-5-2-r8-3", "motor": "claude", "modelo": "claude-fable-5-2", "rotulo": "Claude Fable 5.2 · 3", "familia": "Anthropic", "rodada": 8, "esforco": "high", "amostra": 3},
+    {"id": "gpt-6-3-astra-r8-3", "motor": "codex", "modelo": "gpt-6.3-astra", "rotulo": "GPT-6.3 Astra · 3", "familia": "OpenAI", "rodada": 8, "esforco": "high", "braco": "limpo", "amostra": 3}
   ]
 }

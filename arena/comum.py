@@ -33,6 +33,11 @@ def so_mesmo_modelo(rodada):
     return rodada in json.loads((ARENA / "modelos.json").read_text()).get("mesmo_modelo", [])
 
 
+def varias_tentativas(rodada):
+    """Rodada com mais de um desenho por modelo ("amostra") e todos contra todos: o placar é do modelo, não do desenho."""
+    return not so_mesmo_modelo(rodada) and any(c.get("amostra") for c in da_rodada(rodada))
+
+
 def do_juiz(juiz):
     """Os desenhos feitos pelo modelo do próprio juiz, em qualquer esforço: neles ele não vota."""
     return {c["id"] for c in competidores() if c["modelo"] == juiz["modelo"]}
