@@ -388,6 +388,9 @@ def main():
     info = {c["id"]: c for c in competidores()}
     rodadas = []
     for n in range(ultima_rodada(), 0, -1):
+        if not arquivo_rodada("ranking", n, "json").exists():
+            print(f"[pula] rodada {n}: sem ranking")
+            continue
         dados = json.loads(arquivo_rodada("ranking", n, "json").read_text())
         validos = [r["id"] for r in dados["ranking"] if r["valido"]]
         if n == 1:
