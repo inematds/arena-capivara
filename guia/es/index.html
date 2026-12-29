@@ -152,6 +152,14 @@
 </div></section>
 
 <section id="rodada"><div class="wrap">
+  <span class="chip">Ronda 8 · 29/12/2026</span>
+  <h2>Sin tus reglas, ¿Codex alcanza a Claude?</h2>
+  <p class="sub">En esta prueba, no. En las rondas 1 a 6, solo Codex dibujaba con las reglas del usuario, y quedaba la duda de si eso perjudicaba a los GPT. Ahora los dos lados dibujaron sin ellas, con tres dibujos por modelo. Claude se llevó 400 de los 432 votos contra los GPT y quedó por delante en los nueve enfrentamientos entre modelos, incluso para los jueces de OpenAI.</p>
+  <div class="ex" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
+    <figure><img src="../assets/rodada8-claude.jpg" alt="Nueve capibaras en bicicleta hechos por Claude: tres de Opus 5.6, tres de Fable 5.2 y tres de Sonnet 5.6" loading="lazy"><figcaption><b>Claude</b>, de arriba abajo: Opus 5.6 (92% de los votos contra los otros modelos), Fable 5.2 (72%) y Sonnet 5.6 (66%).</figcaption></figure>
+    <figure><img src="../assets/rodada8-gpt.jpg" alt="Nueve capibaras en bicicleta hechos por los GPT: tres de GPT-6.2 Sol, tres de GPT-6.3 Astra y tres de GPT-6 Luna" loading="lazy"><figcaption><b>GPT</b>, de arriba abajo: GPT-6.2 Sol (48%), GPT-6.3 Astra (32%) y GPT-6 Luna (1%).</figcaption></figure>
+  </div>
+  <p class="sub" style="margin:18px 0 44px">Lo que más pesó fue que el animal pareciera un capibara. En los 122 votos en los que GPT-6.3 Astra perdió contra Claude, 71 motivos mencionan "oso", y 45 dicen que el acabado o la bicicleta de Astra eran mejores. Lección para tu prueba: la pregunta que le haces al juez decide qué gana. El resultado vale para este pedido y estos seis modelos. <a href="../../resultados/es/#rodada8">Ver los 18 dibujos y los votos →</a></p>
   <span class="chip">Ronda 7 · 29/12/2026</span>
   <h2>¿Tus reglas cambian el dibujo de Codex?</h2>
   <p class="sub">Quienes usan Codex todos los días van guardando en él reglas, skills y plugins. En las rondas 1 a 6, Codex dibujó con todo eso activado, mientras que Claude dibujaba sin nada. Ahora, tres modelos GPT dibujaron tres veces con las reglas y tres veces con el Codex limpio. Sin las reglas, dos modelos lo hicieron mejor y uno lo hizo peor: no apareció un efecto consistente en estos tres modelos.</p>
@@ -298,6 +306,7 @@
 
 "fechadas": [5, 6, 7, 8, 9]</pre>
     <p>¿Quieres comparar idiomas? Escribe el pedido en <code>arena/prompt-en.txt</code> y pon en cada dibujo <code>"prompt": "en"</code> y, en <code>"anterior"</code>, el id del dibujo hecho en portugués. Después del juicio normal y antes del ranking, <code>python3 arena/julgar.py --rodada 9 --idioma</code> hace los enfrentamientos entre los idiomas.</p>
+    <p>¿Quieres varios intentos por modelo, como en la ronda 8? Registra cada dibujo con un id propio, el mismo <code>"modelo"</code> y <code>"amostra": 1</code>, <code>2</code>, <code>3</code>, y pon el número de la ronda en <code>"fechadas"</code>. El marcador sale por modelo, sumando sus dibujos. Si hay modelos de Anthropic y de OpenAI, sale también el enfrentamiento entre ambas.</p>
     <p>Para ejecutar Codex sin tus reglas, skills y plugins, pon <code>"braco": "limpo"</code> en la línea del dibujo en <code>arena/modelos.json</code> (usa el inicio de sesión guardado en <code>auth.json</code>, en la carpeta de Codex). Para comparar las dos formas, como en la ronda 7, registra para cada modelo al menos dos dibujos con <code>"braco": "maquina"</code> y dos con <code>"braco": "limpo"</code>, todos con ids nuevos y numerados en <code>"amostra"</code>. Después, agrega el número de la nueva ronda a las dos listas: <code>"fechadas": [5, 6, 7, 8, 9]</code> y <code>"mesmo_modelo": [7, 9]</code>. Antes de juzgar, ejecuta <code>python3 arena/renderizar.py --rodada 9</code> y comprueba que cada modelo tenga al menos dos dibujos válidos de cada forma; si falta alguno, registra uno más y vuelve a generarlos.</p>
   </div></div>
 </div></section>
@@ -327,7 +336,7 @@
   <div class="phase"><div class="tag">Hecho</div><div class="d"><strong>Ronda 5 · 29/12/2026</strong><span>Seis modelos en low y en high: 12 dibujos nuevos y 360 votos, en una competencia aparte.</span></div></div>
   <div class="phase"><div class="tag">Hecho</div><div class="d"><strong>Ronda 6 · 29/12/2026</strong><span>La prueba de la ronda 5 con el pedido en inglés: 12 dibujos nuevos, 360 votos en la competencia y 80 entre portugués e inglés.</span></div></div>
   <div class="phase"><div class="tag">Hecho</div><div class="d"><strong>Ronda 7 · 29/12/2026</strong><span>Los tres modelos GPT de la ronda 5, con y sin las reglas del usuario en Codex: 18 dibujos nuevos y 300 votos, sin efecto consistente.</span></div></div>
-  <div class="phase"><div class="tag">Siguiente</div><div class="d"><strong>Tres intentos por modelo</strong><span>Para distinguir un buen modelo de un dibujo afortunado.</span></div></div>
+  <div class="phase"><div class="tag">Hecho</div><div class="d"><strong>Ronda 8 · 29/12/2026</strong><span>Claude contra Codex, ambos sin las reglas del usuario: seis modelos, tres dibujos cada uno, 840 votos. Claude quedó por delante.</span></div></div>
   <div class="phase"><div class="tag">Idea</div><div class="d"><strong>Rondas de la comunidad</strong><span>Cada persona ejecuta la prueba con su computadora y los modelos que tiene; el ranking reúne las rondas.</span></div></div>
   <div class="phase"><div class="tag">Hermano</div><div class="d"><strong>Tríada Letal</strong><span>De la misma presentación: cuándo un agente de IA puede filtrar tus datos. <a href="https://inematds.github.io/triade-letal/guia/es/" target="_blank" rel="noopener">Ver la lista de verificación</a></span></div></div>
 </div></section>

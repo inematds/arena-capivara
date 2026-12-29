@@ -11,7 +11,26 @@ Inspirado no benchmark do pelicano de bicicleta de Simon Willison.
 ## 📖 Guia e resultado
 
 - Guia (o que é, como rodar, como montar o seu benchmark): **https://inematds.github.io/arena-capivara/guia/**
-- Resultado das sete rodadas (ranking, galeria, código de cada SVG): **https://inematds.github.io/arena-capivara/resultados/**
+- Resultado das oito rodadas (ranking, galeria, código de cada SVG): **https://inematds.github.io/arena-capivara/resultados/**
+
+## Rodada 8 (29/12/2026): Claude contra Codex, os dois sem regras
+
+| Modelo, no high | Votos contra os outros modelos | Taxa | Cada desenho |
+|---|---|---|---|
+| Claude Opus 5.6 | 199/216 | 92% | 88% · 93% · 96% |
+| Claude Fable 5.2 | 156/216 | 72% | 85% · 67% · 65% |
+| Claude Sonnet 5.6 | 189/288 | 66% | 67% · 61% · 69% |
+| GPT-6.2 Sol | 104/216 | 48% | 61% · 39% · 44% |
+| GPT-6.3 Astra | 70/216 | 32% | 29% · 36% · 32% |
+| GPT-6 Luna | 2/288 | 1% | 0% · 1% · 1% |
+
+| Votos do Claude contra | GPT-6.2 Sol | GPT-6.3 Astra | GPT-6 Luna |
+|---|---|---|---|
+| Claude Opus 5.6 | 29/36 | 36/36 | 54/54 |
+| Claude Fable 5.2 | 31/36 | 36/36 | 54/54 |
+| Claude Sonnet 5.6 | 38/54 | 50/54 | 72/72 |
+
+Seis modelos, três desenhos novos cada, sem as regras, skills e plugins do usuário em nenhum dos lados. O Claude levou 400 de 432 votos contra os GPT e ficou à frente nos nove confrontos entre modelos, para os juízes das duas empresas. **Pelo critério gravado antes de gerar, a vantagem se confirma neste teste:** só 8 das 48.620 divisões possíveis dos desenhos deram diferença igual ou maior. O que mais pesou foi o animal parecer uma capivara: nos 122 votos em que o Astra perdeu para o Claude, 71 motivos falam em "urso", e 45 dizem que o acabamento ou a bicicleta do Astra eram melhores. Vale para este pedido e estes seis modelos, e não mede quanto as regras pesaram antes. Os 840 votos, com motivo, estão em `resultados/painel-*-rodada8.jsonl`.
 
 ## Rodada 7 (29/12/2026): o Codex com e sem as regras do usuário
 
@@ -141,6 +160,8 @@ Para comparar esforços, ponha `"esforco": "low"` ou `"high"` em cada desenho e 
 ```
 
 Para comparar idiomas, escreva o pedido em `arena/prompt-en.txt` e ponha em cada desenho `"prompt": "en"` e, em `"anterior"`, o id do desenho feito em português. Depois do julgamento normal e antes do ranking, `python3 arena/julgar.py --rodada 9 --idioma` faz os confrontos entre os idiomas.
+
+Para várias tentativas por modelo, como na rodada 8, cadastre cada desenho com um id próprio, o mesmo `"modelo"` e `"amostra": 1`, `2`, `3`, e ponha o número da rodada em `"fechadas"`. O placar sai por modelo, somando os desenhos dele. Se houver modelos da Anthropic e da OpenAI, sai também o confronto entre as duas.
 
 Para rodar o Codex sem as suas regras, skills e plugins, ponha `"braco": "limpo"` na linha do desenho em `arena/modelos.json` (ele usa o login gravado em `auth.json`, na pasta do Codex). Para comparar os dois jeitos, como na rodada 7, cadastre para cada modelo pelo menos dois desenhos com `"braco": "maquina"` e dois com `"braco": "limpo"`, todos com ids novos e numerados em `"amostra"`. Depois, acrescente o número da rodada nova às duas listas: `"fechadas": [5, 6, 7, 8, 9]` e `"mesmo_modelo": [7, 9]`. Antes de julgar, rode `python3 arena/renderizar.py --rodada 9` e confira se cada modelo ficou com pelo menos dois desenhos válidos de cada jeito; se faltar, cadastre mais um e gere de novo.
 

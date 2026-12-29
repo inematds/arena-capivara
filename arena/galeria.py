@@ -167,7 +167,7 @@ def bloco(lg, dados, data, outubro=None):
     nota = f"<p class='nota'>{tx['nota'].format(**outubro)}</p>" if rod == 1 and outubro else ""
     novos = set(dados.get("novos", []))
     if rod > 1:
-        extra = {"n": len(validos), "velhos": len(validos) - len(novos), "novo": " / ".join(x["rotulo"] for x in rk if x["id"] in novos),
+        extra = {"n": len(validos), "velhos": len(validos) - len(novos), "novo": " / ".join([m["rotulo"] for m in dados["modelos"]] if dados.get("modelos") else [x["rotulo"] for x in rk if x["id"] in novos]),
                  "data": data, "j": dados["julgamentos"], "juiz": (dados["juiz"] or "").split(":", 1)[-1], **dados.get("extra", {}), "viesA": pct(dados["vies_lado_A"]), **dados["troca"],
                  "j2": (dados["segundo_juiz"] or ":").split(":", 1)[1], "p": (conc or {}).get("pares"), "ig2": (conc or {}).get("iguais"),
                  "pn": (dados.get("concordancia_novos") or {}).get("pares"), "ign": (dados.get("concordancia_novos") or {}).get("iguais"), **outubro}
@@ -317,13 +317,13 @@ def bloco_modelos(lg, dados, tx, itens, data, pre, extra):
         nome = html.escape(m["rotulo"])
         tag = f"<span class='tag {m['familia']}'>{t['fam'][m['familia']]}</span>"
         tempos = [seg[d["id"]] for d in m["desenhos"]]
-        linhas += (f"<tr><td><b>{n}</b></td><td><b>{nb(m['rotulo'])}</b><br>{tag}</td><td>{m['vitorias']}/{m['votos']}</td>"
+        linhas += (f"<tr><td><b>{n}</b></td><td><b>{nb(m['rotulo'])}</b><span class='hide-m'><br>{tag}</span></td><td>{m['vitorias']}/{m['votos']}</td>"
                    f"<td><div class='bar'><i style='width:{pct(m['taxa'])}'></i></div>{pct(m['taxa'])}</td>"
-                   f"<td>{' · '.join(pct(d['vitorias'] / d['votos']) for d in m['desenhos'] if d['votos'])}</td><td>{round(sum(tempos) / len(tempos))}{t['seg']}</td></tr>")
+                   f"<td>{' · '.join(pct(d['vitorias'] / d['votos']) for d in m['desenhos'] if d['votos'])}</td><td class='hide-m'>{round(sum(tempos) / len(tempos))}{t['seg']}</td></tr>")
         cartoes += (f"<div class='card'><div class='info'><b class='nm'>{n}º · {nome}</b> <span class='mut'>{pct(m['taxa'])}</span></div><div class='tri'>"
                     + "".join(f"<div><img src='{pre}png/{d['id']}.png' alt='{nome}, {i}' loading='lazy'><small class='mut'>{tx['votos'].format(v=d['vitorias'], t=d['votos'])}</small></div>"
                               for i, d in enumerate(m["desenhos"], 1)) + "</div></div>")
-    cols = "".join(f"<th>{c}</th>" for c in tx["modelos_cols"])
+    cols = "".join(f"<th{' class=hide-m' if i == 5 else ''}>{c}</th>" for i, c in enumerate(tx["modelos_cols"]))
     empresas, e = "", dados.get("empresas")
     if e:
         rot = {m["modelo"]: nb(m["rotulo"]) for m in dados["modelos"]}
@@ -405,8 +405,12 @@ def data_de(ids):
     return max(json.loads((RES / "respostas" / f"{i}.json").read_text())["data"][:10] for i in ids)
 
 
+def linhas_de(arq):
+    return arq.read_text().splitlines() if arq.exists() else []  # juiz que ainda não votou
+
+
 def registro(arq, a, b):
-    for linha in arq.read_text().splitlines():
+    for linha in linhas_de(arq):
         j = json.loads(linha)
         if j["a"] == a and j["b"] == b and j["vencedor"]:
             return j
@@ -418,7 +422,7 @@ def veredito(arq, a, b):
 
 def troca_de_lado(arq):
     """Em quantos pares o vencedor mudou quando os desenhos trocaram de lado."""
-    v = {(j["a"], j["b"]): j["vencedor"] for j in map(json.loads, arq.read_text().splitlines())}
+    v = {(j["a"], j["b"]): j["vencedor"] for j in map(json.loads, linhas_de(arq))}
     pares = [k for k in v if k[0] < k[1] and k[::-1] in v]
     return {"virou": sum(v[k] != v[k[::-1]] for k in pares), "pares": len(pares)}
 

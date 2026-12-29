@@ -185,6 +185,23 @@
    "empresas": "Claude contra GPT, modelo a modelo",
    "empresas_txt": "Votos que o modelo da linha levou contra o da coluna, somando todos os desenhos dos dois.",
    "empresas_col": "Votos do Claude"
+  },
+  "8": {
+   "titulo": "Claude contra Codex, os dois sem regras",
+   "intro": "Nas rodadas 1 a 6, só o Codex carregava as regras de quem roda a arena, e ficava a dúvida: a vantagem do Claude vinha daí? Agora os dois desenharam limpos, com três desenhos novos de cada um dos seis modelos. O Claude levou {ev} dos {et} votos contra os GPT e ficou à frente nos nove confrontos entre modelos. Pelo critério gravado antes de gerar, a vantagem se confirma neste teste.",
+   "empresas_txt": "Votos que o modelo da linha levou contra o da coluna, somando os três desenhos de cada um. O confronto mais disputado foi o do Claude Sonnet 5.6 com o GPT-6.2 Sol.",
+   "modelos_txt": "Soma os três desenhos de cada modelo, contando só os confrontos com os outros modelos. A coluna \"Cada desenho\" mostra quanto o resultado varia de uma tentativa para outra.",
+   "como": [
+    "{n} desenhos válidos, todos novos, de {data}: seis modelos, três vezes cada, no high, com o pedido em português. Foram gerados intercalados, e nenhum precisou ser refeito.",
+    "\"Sem regras\" quer dizer sem o arquivo de regras do usuário, as skills, os plugins e os hooks. O Codex ainda recebe as instruções dele mesmo e um terminal só de leitura, que nenhum dos nove desenhos usou. O Claude roda sem nenhuma ferramenta.",
+    "O critério foi gravado antes de gerar os desenhos. A vantagem só se confirma com três coisas juntas: a mesma empresa à frente nos nove confrontos entre modelos, a mesma empresa à frente tanto no total dos juízes da Anthropic quanto no dos da OpenAI, e uma diferença que o acaso raramente daria. Para medir o acaso, os 18 desenhos foram divididos em dois grupos de nove, de todas as 48.620 formas possíveis. Só 8 divisões deram diferença média igual ou maior que a observada; o limite era 5% delas.",
+    "Os juízes da OpenAI deram ao Claude 199 de 216 votos; os da Anthropic, 201 de 216. Nos nove confrontos entre modelos, os dois grupos de juízes puseram o Claude à frente.",
+    "O que mais pesou foi o animal parecer uma capivara. A pergunta manda olhar isso antes do acabamento. Nos 122 votos em que o Claude venceu o GPT-6.3 Astra, 71 motivos falam em \"urso\", e 45 dizem que o acabamento ou a bicicleta do Astra eram melhores. Com uma pergunta que desse mais peso ao capricho, o placar poderia ser outro.",
+    "Nas rodadas 5 e 6, no high, o Claude levou todos os 96 votos contra os GPT, com um desenho por modelo e o Codex com as regras. Aqui levou 93%. Mudou mais de uma coisa entre elas, então não dá para dizer quanto as regras pesaram.",
+    "O resultado vale para este pedido e estes seis modelos, não para tudo o que cada empresa faz. A ordem entre os modelos é uma descrição: não testamos se a diferença entre dois vizinhos é sorte.",
+    "São {j} votos, dos mesmos quatro juízes das rodadas 4 a 7, com a mesma pergunta e sem saber o modelo. Os dois juízes GPT rodaram como sempre, com as regras do usuário. Nenhum juiz votou em confronto com desenho do próprio modelo; por isso o total de votos muda de um confronto para outro. O lado esquerdo venceu {viesA} das vezes. Em {virou} das {pares} vezes em que um mesmo juiz viu o mesmo par nas duas ordens, o vencedor mudou quando os desenhos trocaram de lado.",
+    "Fonte dos dados: os votos, com o motivo de cada um, estão no <a href='https://github.com/inematds/arena-capivara/tree/main/resultados'>GitHub do projeto</a>, nos arquivos painel-*-rodada8.jsonl."
+   ]
   }
  },
  "en": {
@@ -383,6 +400,23 @@
    "empresas": "Claude vs. GPT, model by model",
    "empresas_txt": "Votes the model in the row got against the model in the column, adding up all drawings from both.",
    "empresas_col": "Claude votes"
+  },
+  "8": {
+   "titulo": "Claude vs. Codex, both without rules",
+   "intro": "In rounds 1 through 6, only Codex carried the rules of the person who runs the arena, which left a question: was that where Claude's advantage came from? This time both drew clean, with three new drawings from each of the six models. Claude took {ev} of the {et} votes against the GPT models and came out ahead in all nine model matchups. By the criterion recorded before anything was generated, the advantage holds up in this test.",
+   "empresas_txt": "Votes the model in the row took against the model in the column, adding up the three drawings from each. The closest matchup was between Claude Sonnet 5.6 and GPT-6.2 Sol.",
+   "modelos_txt": "Adds up the three drawings from each model, counting only the matchups against the other models. The \"Each drawing\" column shows how much the result varies from one attempt to another.",
+   "como": [
+    "{n} valid drawings, all new, from {data}: six models, three times each, on high, with the prompt in Portuguese. They were generated in an interleaved order, and none had to be redone.",
+    "\"Without rules\" means without the user's rules file, skills, plugins, and hooks. Codex still receives its own instructions and a read-only terminal, which none of the nine drawings used. Claude runs without any tools.",
+    "The criterion was recorded before the drawings were generated. The advantage is only confirmed if three things happen together: the same company comes out ahead in all nine model matchups, the same company comes out ahead in both the Anthropic judges' total and the OpenAI judges' total, and the difference is one that chance would rarely produce. To measure chance, the 18 drawings were split into two groups of nine in all 48,620 possible ways. Only 8 splits gave an average difference equal to or larger than the one observed; the limit was 5% of them.",
+    "The OpenAI judges gave Claude 199 of 216 votes; the Anthropic judges gave it 201 of 216. In all nine model matchups, both groups of judges put Claude ahead.",
+    "What weighed the most was whether the animal looked like a capybara. The question tells the judges to look at that before the finish. In the 122 votes where Claude beat GPT-6.3 Astra, 71 reasons mention a \"bear\", and 45 say that Astra's finish or bicycle was better. With a question that gave more weight to craftsmanship, the score could be different.",
+    "In rounds 5 and 6, on high, Claude took all 96 votes against the GPT models, with one drawing per model and Codex with the rules. Here it took 93%. More than one thing changed between them, so there's no way to tell how much the rules mattered.",
+    "The result applies to this prompt and these six models, not to everything each company does. The ranking of the models is a description: we didn't test whether the difference between two neighbors is luck.",
+    "There are {j} votes, from the same four judges as in rounds 4 through 7, with the same question and without knowing the model. The two GPT judges ran as usual, with the user's rules. No judge voted on a matchup involving a drawing from its own model; that's why the total number of votes changes from one matchup to another. The left side won {viesA} of the time. In {virou} of the {pares} times the same judge saw the same pair in both orders, the winner changed when the drawings switched sides.",
+    "Data source: the votes, with the reason for each one, are on the <a href='https://github.com/inematds/arena-capivara/tree/main/resultados'>project's GitHub</a>, in the painel-*-rodada8.jsonl files."
+   ]
   }
  },
  "es": {
@@ -581,6 +615,23 @@
    "empresas": "Claude contra GPT, modelo a modelo",
    "empresas_txt": "Votos que se llevó el modelo de la fila frente al de la columna, sumando todos los dibujos de ambos.",
    "empresas_col": "Votos de Claude"
+  },
+  "8": {
+   "titulo": "Claude contra Codex, los dos sin reglas",
+   "intro": "En las rondas 1 a 6, solo Codex cargaba con las reglas de quien administra la arena, y quedaba la duda: ¿la ventaja de Claude venía de ahí? Ahora los dos dibujaron limpios, con tres dibujos nuevos de cada uno de los seis modelos. Claude se llevó {ev} de los {et} votos contra los GPT y quedó por delante en los nueve enfrentamientos entre modelos. Según el criterio fijado antes de generar, la ventaja se confirma en esta prueba.",
+   "empresas_txt": "Votos que el modelo de la fila se llevó contra el de la columna, sumando los tres dibujos de cada uno. El enfrentamiento más reñido fue el de Claude Sonnet 5.6 contra GPT-6.2 Sol.",
+   "modelos_txt": "Suma los tres dibujos de cada modelo, contando solo los enfrentamientos con los otros modelos. La columna \"Cada dibujo\" muestra cuánto varía el resultado de un intento a otro.",
+   "como": [
+    "{n} dibujos válidos, todos nuevos, del {data}: seis modelos, tres veces cada uno, en high, con el pedido en portugués. Se generaron intercalados y no hubo que rehacer ninguno.",
+    "\"Sin reglas\" quiere decir sin el archivo de reglas del usuario, las skills, los plugins ni los hooks. Codex sigue recibiendo sus propias instrucciones y una terminal de solo lectura, que ninguno de los nueve dibujos usó. Claude se ejecuta sin ninguna herramienta.",
+    "El criterio quedó registrado antes de generar los dibujos. La ventaja solo se confirma si se cumplen tres cosas a la vez: que la misma empresa vaya por delante en los nueve enfrentamientos entre modelos, que la misma empresa vaya por delante tanto en el total de los jueces de Anthropic como en el de los jueces de OpenAI, y que haya una diferencia que el azar rara vez produciría. Para medir el azar, los 18 dibujos se dividieron en dos grupos de nueve de las 48.620 formas posibles. Solo 8 divisiones dieron una diferencia media igual o mayor que la observada; el límite era el 5% de ellas.",
+    "Los jueces de OpenAI le dieron a Claude 199 de 216 votos; los de Anthropic, 201 de 216. En los nueve enfrentamientos entre modelos, los dos grupos de jueces pusieron a Claude por delante.",
+    "Lo que más pesó fue que el animal pareciera un capibara. La pregunta pide mirar eso antes que el acabado. En los 122 votos en los que Claude le ganó a GPT-6.3 Astra, 71 motivos hablan de \"oso\", y 45 dicen que el acabado o la bicicleta de Astra eran mejores. Con una pregunta que diera más peso al esmero, el marcador podría ser otro.",
+    "En las rondas 5 y 6, en high, Claude se llevó los 96 votos contra los GPT, con un dibujo por modelo y Codex con las reglas. Aquí se llevó el 93%. Entre aquellas rondas y esta cambió más de una cosa, así que no se puede saber cuánto pesaron las reglas.",
+    "El resultado vale para este pedido y estos seis modelos, no para todo lo que hace cada empresa. El orden entre los modelos es una descripción: no comprobamos si la diferencia entre dos vecinos es cuestión de suerte.",
+    "Son {j} votos, de los mismos cuatro jueces de las rondas 4 a 7, con la misma pregunta y sin saber cuál era el modelo. Los dos jueces GPT se ejecutaron como siempre, con las reglas del usuario. Ningún juez votó en un enfrentamiento con un dibujo de su propio modelo; por eso el total de votos cambia de un enfrentamiento a otro. El lado izquierdo ganó el {viesA} de las veces. En {virou} de las {pares} veces en que un mismo juez vio el mismo par en los dos órdenes, el ganador cambió cuando los dibujos cambiaron de lado.",
+    "Fuente de los datos: los votos, con el motivo de cada uno, están en el <a href='https://github.com/inematds/arena-capivara/tree/main/resultados'>GitHub del proyecto</a>, en los archivos painel-*-rodada8.jsonl."
+   ]
   }
  }
 }

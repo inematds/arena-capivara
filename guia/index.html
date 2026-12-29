@@ -153,6 +153,14 @@
 </div></section>
 
 <section id="rodada"><div class="wrap">
+  <span class="chip">Rodada 8 · 29/12/2026</span>
+  <h2>Sem as suas regras, o Codex alcança o Claude?</h2>
+  <p class="sub">Neste teste, não. Nas rodadas 1 a 6, só o Codex desenhava com as regras do usuário, e ficava a dúvida se isso atrapalhava os GPT. Agora os dois lados desenharam limpos, com três desenhos por modelo. O Claude levou 400 dos 432 votos contra os GPT e ficou à frente nos nove confrontos entre modelos, inclusive para os juízes da OpenAI.</p>
+  <div class="ex" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
+    <figure><img src="assets/rodada8-claude.jpg" alt="Nove capivaras de bicicleta feitas pelo Claude: três do Opus 5.6, três do Fable 5.2 e três do Sonnet 5.6" loading="lazy"><figcaption><b>Claude</b>, de cima para baixo: Opus 5.6 (92% dos votos contra os outros modelos), Fable 5.2 (72%) e Sonnet 5.6 (66%).</figcaption></figure>
+    <figure><img src="assets/rodada8-gpt.jpg" alt="Nove capivaras de bicicleta feitas pelos GPT: três do GPT-6.2 Sol, três do GPT-6.3 Astra e três do GPT-6 Luna" loading="lazy"><figcaption><b>GPT</b>, de cima para baixo: GPT-6.2 Sol (48%), GPT-6.3 Astra (32%) e GPT-6 Luna (1%).</figcaption></figure>
+  </div>
+  <p class="sub" style="margin:18px 0 44px">O que mais pesou foi o animal parecer uma capivara. Nos 122 votos em que o GPT-6.3 Astra perdeu para o Claude, 71 motivos falam em "urso", e 45 dizem que o acabamento ou a bicicleta do Astra eram melhores. Lição para o seu teste: a pergunta que você faz ao juiz decide o que vence. O resultado vale para este pedido e estes seis modelos. <a href="../resultados/#rodada8">Ver os 18 desenhos e os votos →</a></p>
   <span class="chip">Rodada 7 · 29/12/2026</span>
   <h2>As suas regras mudam o desenho do Codex?</h2>
   <p class="sub">Quem usa o Codex todo dia deixa nele regras, skills e plugins. Nas rodadas 1 a 6, ele desenhou com tudo isso ligado, enquanto o Claude desenhava sem nada. Agora, três modelos GPT desenharam três vezes com as regras e três vezes com o Codex limpo. Sem as regras, dois modelos foram melhor e um foi pior: não apareceu um efeito consistente nestes três modelos.</p>
@@ -299,6 +307,7 @@
 
 "fechadas": [5, 6, 7, 8, 9]</pre>
     <p>Quer comparar idiomas? Escreva o pedido em <code>arena/prompt-en.txt</code> e ponha em cada desenho <code>"prompt": "en"</code> e, em <code>"anterior"</code>, o id do desenho feito em português. Depois do julgamento normal e antes do ranking, <code>python3 arena/julgar.py --rodada 9 --idioma</code> faz os confrontos entre os idiomas.</p>
+    <p>Quer várias tentativas por modelo, como na rodada 8? Cadastre cada desenho com um id próprio, o mesmo <code>"modelo"</code> e <code>"amostra": 1</code>, <code>2</code>, <code>3</code>, e ponha o número da rodada em <code>"fechadas"</code>. O placar sai por modelo, somando os desenhos dele. Se houver modelos da Anthropic e da OpenAI, sai também o confronto entre as duas.</p>
     <p>Para rodar o Codex sem as suas regras, skills e plugins, ponha <code>"braco": "limpo"</code> na linha do desenho em <code>arena/modelos.json</code> (ele usa o login gravado em <code>auth.json</code>, na pasta do Codex). Para comparar os dois jeitos, como na rodada 7, cadastre para cada modelo pelo menos dois desenhos com <code>"braco": "maquina"</code> e dois com <code>"braco": "limpo"</code>, todos com ids novos e numerados em <code>"amostra"</code>. Depois, acrescente o número da rodada nova às duas listas: <code>"fechadas": [5, 6, 7, 8, 9]</code> e <code>"mesmo_modelo": [7, 9]</code>. Antes de julgar, rode <code>python3 arena/renderizar.py --rodada 9</code> e confira se cada modelo ficou com pelo menos dois desenhos válidos de cada jeito; se faltar, cadastre mais um e gere de novo.</p>
   </div></div>
 </div></section>
@@ -328,7 +337,7 @@
   <div class="phase"><div class="tag">Feito</div><div class="d"><strong>Rodada 5 · 29/12/2026</strong><span>Seis modelos no low e no high: 12 desenhos novos e 360 votos, numa disputa separada.</span></div></div>
   <div class="phase"><div class="tag">Feito</div><div class="d"><strong>Rodada 6 · 29/12/2026</strong><span>O teste da rodada 5 com o pedido em inglês: 12 desenhos novos, 360 votos na disputa e 80 entre português e inglês.</span></div></div>
   <div class="phase"><div class="tag">Feito</div><div class="d"><strong>Rodada 7 · 29/12/2026</strong><span>Os três modelos GPT da rodada 5, com e sem as regras do usuário no Codex: 18 desenhos novos e 300 votos, sem efeito consistente.</span></div></div>
-  <div class="phase"><div class="tag">Próxima</div><div class="d"><strong>Três tentativas por modelo</strong><span>Para separar o modelo bom do desenho de sorte.</span></div></div>
+  <div class="phase"><div class="tag">Feito</div><div class="d"><strong>Rodada 8 · 29/12/2026</strong><span>Claude contra Codex, os dois sem as regras do usuário: seis modelos, três desenhos cada, 840 votos. O Claude ficou à frente.</span></div></div>
   <div class="phase"><div class="tag">Ideia</div><div class="d"><strong>Rodadas da comunidade</strong><span>Cada pessoa roda com a máquina e os modelos que tem; o ranking junta as rodadas.</span></div></div>
   <div class="phase"><div class="tag">Irmão</div><div class="d"><strong>Tríade Letal</strong><span>Da mesma palestra: quando um agente de IA pode vazar seus dados. <a href="https://inematds.github.io/triade-letal/guia/" target="_blank" rel="noopener">Ver o checklist</a></span></div></div>
 </div></section>
