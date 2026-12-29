@@ -121,7 +121,7 @@ def comparar_bracos(comps, jogos):
                                          for g in (limpo, outro) for x, y in itertools.combinations(g, 2)],
                       "entre_condicoes": [round(max(venceu[x, y], venceu[y, x]) / total[frozenset((x, y))], 3) for x in limpo for y in outro]}
     if not reais:
-        return None
+        raise SystemExit("PAROU: nenhum modelo desta rodada tem desenhos válidos dos dois jeitos (\"braco\"). Gere os que faltam e julgue antes do ranking.")
     media = sum(reais) / len(reais)
     combinadas = [sum(c) / len(c) for c in itertools.product(*nulos)]
     p = sum(abs(v - .5) >= abs(media - .5) - 1e-9 for v in combinadas) / len(combinadas)
