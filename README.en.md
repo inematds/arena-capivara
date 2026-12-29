@@ -125,6 +125,8 @@ python3 arena/ranking.py --tabela
 python3 arena/galeria.py         # resultados/index.html (+ en/ es/)
 ```
 
+First, install `claude` and `codex` and sign in to your account on both: the judges use both of them. The clone already comes with the published drawings and votes, and what already exists is not redone. For a test of your own, use new ids and a new round.
+
 The matchup images (`resultados/pares/`) are not in the repository; `renderizar.py` recreates them.
 
 New model: add it to `arena/modelos.json` with `"rodada": 8` and run the same steps. Each round has its own files; previous ones don't change.
@@ -140,7 +142,7 @@ To compare effort levels, put `"esforco": "low"` or `"high"` on each drawing and
 
 To compare languages, write the prompt in `arena/prompt-en.txt` and give each drawing `"prompt": "en"` and, in `"anterior"`, the id of the drawing made in Portuguese. After the normal judging and before the ranking, `python3 arena/julgar.py --rodada 8 --idioma` runs the matchups between languages.
 
-To run Codex without your rules, skills and plugins, put `"braco": "limpo"` in the drawing. To compare the two ways, as in round 7, make several drawings with `"braco": "maquina"` and `"braco": "limpo"`, number each one in `"amostra"` and put the round number in `"fechadas"` and in `"mesmo_modelo"`.
+To run Codex without your rules, skills and plugins, put `"braco": "limpo"` in the drawing (it uses the login saved in `auth.json`, in the Codex folder). To compare the two ways, as in round 7, register several drawings with new ids, half with `"braco": "maquina"` and half with `"braco": "limpo"`, number each one in `"amostra"` and put the new round number in `"fechadas"` and in `"mesmo_modelo"`.
 
 The judges are listed in `modelos.json`, in the `juizes` field: today there are four, two from Claude and two from GPT. To use other judges, register a panel with your round number (for example, `"8"`) and leave the round 4 one as it is. No judge votes on its own drawing.
 

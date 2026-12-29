@@ -115,15 +115,15 @@
   },
   "7": {
    "titulo": "As regras do usuário mudam o desenho do Codex?",
-   "intro": "Nas rodadas 1 a 6, o Claude desenhou sem nenhuma configuração pessoal, mas o Codex recebia junto as regras, a lista de skills e os plugins de quem roda a arena. Para ver se isso pesa, três modelos GPT desenharam 3 vezes de cada jeito, no high. Não deu para ver um efeito consistente: sem as regras, o GPT-6 Luna e o GPT-6.2 Sol foram melhor; o GPT-6.3 Astra foi pior.",
+   "intro": "Nas rodadas 1 a 6, o Claude desenhou sem nenhuma configuração pessoal, mas o Codex recebia junto a de quem roda a arena: regras, skills, plugins e hooks. Para ver se esse conjunto pesa, três modelos GPT desenharam 3 vezes com ele e 3 vezes sem, no esforço alto (high). Não deu para ver um efeito consistente: sem as regras, o GPT-6 Luna e o GPT-6.2 Sol foram melhor; o GPT-6.3 Astra foi pior.",
    "bracos": "Com as regras ou limpo? O mesmo modelo, três desenhos de cada jeito",
    "bracos_txt": "Cada desenho só enfrentou desenhos do mesmo modelo. As duas primeiras colunas são os votos nos confrontos entre um desenho com as regras e um limpo.",
    "bracos_cols": [
     "Modelo",
     "Com as regras",
     "Limpo",
-    "Votos do preferido, jeitos diferentes",
-    "Votos do preferido, mesmo jeito"
+    "Preferido, jeitos diferentes",
+    "Preferido, mesmo jeito"
    ],
    "bracos_nota": "As duas últimas colunas dizem, em média, que parte dos votos foi para o desenho preferido de cada par (50% seria empate). A última mostra o peso da sorte: mesmo entre dois desenhos do mesmo modelo, feitos do mesmo jeito, os juízes costumam ter um preferido claro. Por isso, um desenho só por modelo diz pouco.",
    "braco_maquina": "com as regras",
@@ -132,11 +132,11 @@
    "como": [
     "{n} desenhos válidos, todos novos, de {data}: GPT-6.3 Astra, GPT-6.2 Sol e GPT-6 Luna, no high, com o pedido em português. Os dois jeitos foram gerados intercalados.",
     "\"Com as regras\" é o Codex como está no computador que roda a arena, como nas rodadas 1 a 6. \"Limpo\" é o mesmo Codex sem o arquivo de regras (AGENTS.md), as skills, os plugins, os hooks e a configuração do usuário. As instruções do próprio Codex continuam nos dois.",
-    "O critério foi gravado antes de gerar os desenhos: só conta como mudança se os três modelos forem na mesma direção e se o acaso explicar menos de 5% dos casos. Os modelos foram em direções diferentes, e uma diferença média desse tamanho apareceria por acaso em cerca de 36% das divisões possíveis dos desenhos.",
+    "O critério foi gravado antes de gerar os desenhos: só conta como mudança se os três modelos forem na mesma direção e se menos de 5% das divisões possíveis dos desenhos em dois grupos derem uma diferença média tão grande quanto a observada. Os modelos foram em direções diferentes, e 36% das divisões (2.896 de 8.000) dão uma diferença igual ou maior.",
     "Isso não prova que as regras não pesam. Com três desenhos de cada jeito, o teste só enxerga efeitos grandes, e o resultado de cada modelo, sozinho, não basta para concluir.",
     "Três dos nove desenhos com as regras leram arquivos pessoais de instruções antes de desenhar. Um deles, do GPT-6.3 Astra, ainda viu o próprio desenho pronto e corrigiu, o que a arena não previa. Ele ficou na disputa; sem ele, o limpo do Astra continua atrás, com 8 de 36 votos. Nenhum dos limpos usou ferramentas.",
     "Nas rodadas 1 a 6, dois dos 20 desenhos do Codex também leram esses arquivos: o do GPT-6 Luna no high, na rodada 5, e o do GPT-6.2 Sol no high, na rodada 6. Nenhum viu o próprio desenho antes de responder. As tabelas dessas rodadas ficam como foram publicadas.",
-    "São {j} votos, dos mesmos quatro juízes das rodadas 4 a 6, com a mesma pergunta. Eles não sabiam o modelo nem o jeito, e nenhum votou em desenho do próprio modelo. O lado esquerdo venceu {viesA} das vezes. Em {virou} de {pares} pares, somando os juízes, o vencedor mudou quando os desenhos trocaram de lado.",
+    "São {j} votos, dos mesmos quatro juízes das rodadas 4 a 6, com a mesma pergunta. Eles não sabiam o modelo nem o jeito, e nenhum votou em desenho do próprio modelo. O lado esquerdo venceu {viesA} das vezes. Em {virou} das {pares} vezes em que um mesmo juiz viu o mesmo par nas duas ordens, o vencedor mudou quando os desenhos trocaram de lado.",
     "Fonte dos dados: os votos, com o motivo de cada um, estão no <a href='https://github.com/inematds/arena-capivara/tree/main/resultados'>GitHub do projeto</a>, nos arquivos painel-*-rodada7.jsonl."
    ]
   },
@@ -159,7 +159,19 @@
    "idioma_novo": "inglês",
    "votos": "{v} de {t} votos",
    "pedido_h": "O pedido desta rodada, em inglês",
-   "idiomas_txt": ""
+   "idiomas_txt": "",
+   "bracos_txt": "Cada desenho só enfrentou desenhos do mesmo modelo. As duas primeiras colunas são os votos nos confrontos entre um desenho com as regras e um limpo.",
+   "bracos_cols": [
+    "Modelo",
+    "Com as regras",
+    "Limpo",
+    "Preferido, jeitos diferentes",
+    "Preferido, mesmo jeito"
+   ],
+   "braco_maquina": "com as regras",
+   "braco_limpo": "limpo",
+   "bracos": "Com as regras ou limpo? O mesmo modelo, dos dois jeitos",
+   "bracos_nota": "As duas últimas colunas dizem, em média, que parte dos votos foi para o desenho preferido de cada par (50% seria empate). A última mostra o peso da sorte."
   }
  },
  "en": {
@@ -288,15 +300,15 @@
   },
   "7": {
    "titulo": "Do the user's rules change Codex's drawing?",
-   "intro": "In rounds 1 to 6, Claude drew without any personal settings, but Codex also received the rules, the list of skills and the plugins of whoever runs the arena. To see whether this matters, three GPT models drew 3 times each way, at high. No consistent effect could be seen: without the rules, GPT-6 Luna and GPT-6.2 Sol did better; GPT-6.3 Astra did worse.",
+   "intro": "In rounds 1 to 6, Claude drew without any personal configuration, but Codex also received the setup of whoever runs the arena: rules, skills, plugins and hooks. To see whether this setup matters, three GPT models drew 3 times with it and 3 times without, at high effort. We could not see a consistent effect: without the rules, GPT-6 Luna and GPT-6.2 Sol did better; GPT-6.3 Astra did worse.",
    "bracos": "With the rules or clean? The same model, three drawings each way",
    "bracos_txt": "Each drawing only faced drawings from the same model. The first two columns are the votes in matchups between a drawing with the rules and a clean one.",
    "bracos_cols": [
     "Model",
     "With the rules",
     "Clean",
-    "Votes for the favorite, different ways",
-    "Votes for the favorite, same way"
+    "Preferred, different ways",
+    "Preferred, same way"
    ],
    "bracos_nota": "The last two columns show, on average, what share of the votes went to the favorite drawing in each pair (50% would be a tie). The last one shows how much luck weighs: even between two drawings by the same model, made the same way, the judges usually have a clear favorite. That is why a single drawing per model says little.",
    "braco_maquina": "with the rules",
@@ -305,11 +317,11 @@
    "como": [
     "{n} valid drawings, all new, from {data}: GPT-6.3 Astra, GPT-6.2 Sol and GPT-6 Luna, at high, with the request in Portuguese. The two ways were generated in alternation.",
     "\"With the rules\" is Codex as it is on the computer that runs the arena, the same as in rounds 1 to 6. \"Clean\" is the same Codex without the rules file (AGENTS.md), the skills, the plugins, the hooks and the user's settings. Codex's own instructions remain in both.",
-    "The criterion was recorded before the drawings were generated: it only counts as a change if all three models go in the same direction and if chance explains less than 5% of cases. The models went in different directions, and an average difference of this size would appear by chance in about 36% of the possible splits of the drawings.",
+    "The criterion was recorded before the drawings were generated: it only counts as a change if all three models move in the same direction and if less than 5% of the possible ways of splitting the drawings into two groups give an average difference as large as the one observed. The models moved in different directions, and 36% of the splits (2,896 out of 8,000) give a difference that is equal or larger.",
     "This does not prove that the rules don't matter. With three drawings each way, the test can only detect large effects, and each model's result, on its own, is not enough to draw a conclusion.",
     "Three of the nine drawings with the rules read personal instruction files before drawing. One of them, by GPT-6.3 Astra, also saw its own finished drawing and fixed it, which the arena had not anticipated. It stayed in the contest; without it, Astra's clean side is still behind, with 8 of 36 votes. None of the clean ones used tools.",
-    "In rounds 1 to 6, two of the 20 Codex drawings also read these files: the one by GPT-6 Luna at high, in round 5, and the one by GPT-6.2 Sol at high, in round 6. Neither saw its own drawing before answering. The tables for those rounds remain as they were published.",
-    "There are {j} votes, from the same four judges as in rounds 4 to 6, with the same question. They did not know the model or the way, and none voted on a drawing by their own model. The left side won {viesA} of the time. In {virou} of {pares} pairs, adding up the judges, the winner changed when the drawings switched sides.",
+    "In rounds 1 to 6, two of the 20 Codex drawings also read these files: the one by GPT-6 Luna at high, in round 5, and the one by GPT-6.2 Sol at high, in round 6. None of the 20 saw its own drawing before answering. The tables for those rounds remain as they were published.",
+    "There are {j} votes, from the same four judges as in rounds 4 to 6, with the same question. They did not know the model or the way, and none of them voted on a drawing by their own model. The left side won {viesA} of the time. In {virou} of the {pares} times that the same judge saw the same pair in both orders, the winner changed when the drawings switched sides.",
     "Data source: the votes, with the reason for each one, are on the <a href='https://github.com/inematds/arena-capivara/tree/main/resultados'>project's GitHub</a>, in the files painel-*-rodada7.jsonl."
    ]
   },
@@ -332,7 +344,19 @@
    "idioma_novo": "English",
    "votos": "{v} of {t} votes",
    "pedido_h": "The prompt for this round, in English",
-   "idiomas_txt": ""
+   "idiomas_txt": "",
+   "bracos_txt": "Each drawing only faced drawings from the same model. The first two columns are the votes in matchups between a drawing with the rules and a clean one.",
+   "bracos_cols": [
+    "Model",
+    "With the rules",
+    "Clean",
+    "Preferred, different ways",
+    "Preferred, same way"
+   ],
+   "braco_maquina": "with the rules",
+   "braco_limpo": "clean",
+   "bracos": "With the rules or clean? The same model, both ways",
+   "bracos_nota": "The last two columns show, on average, what share of the votes went to the preferred drawing in each pair (50% would be a tie). The last one shows how much luck weighs."
   }
  },
  "es": {
@@ -461,15 +485,15 @@
   },
   "7": {
    "titulo": "¿Las reglas del usuario cambian el dibujo de Codex?",
-   "intro": "En las rondas 1 a 6, Claude dibujó sin ninguna configuración personal, pero Codex recibía además las reglas, la lista de skills y los plugins de quien ejecuta la arena. Para ver si eso influye, tres modelos GPT dibujaron 3 veces de cada forma, en high. No se pudo ver un efecto consistente: sin las reglas, a GPT-6 Luna y a GPT-6.2 Sol les fue mejor; a GPT-6.3 Astra le fue peor.",
+   "intro": "En las rondas 1 a 6, Claude dibujó sin ninguna configuración personal, pero Codex recibía además la de quien ejecuta la arena: reglas, skills, plugins y hooks. Para ver si ese conjunto influye, tres modelos GPT dibujaron 3 veces con él y 3 veces sin él, con el esfuerzo alto (high). No se vio un efecto consistente: sin las reglas, a GPT-6 Luna y GPT-6.2 Sol les fue mejor; a GPT-6.3 Astra le fue peor.",
    "bracos": "¿Con las reglas o limpio? El mismo modelo, tres dibujos de cada forma",
    "bracos_txt": "Cada dibujo solo se enfrentó a dibujos del mismo modelo. Las dos primeras columnas son los votos en los enfrentamientos entre un dibujo con las reglas y uno limpio.",
    "bracos_cols": [
     "Modelo",
     "Con las reglas",
     "Limpio",
-    "Votos del preferido, formas diferentes",
-    "Votos del preferido, misma forma"
+    "Preferido, formas distintas",
+    "Preferido, misma forma"
    ],
    "bracos_nota": "Las dos últimas columnas dicen, en promedio, qué parte de los votos fue para el dibujo preferido de cada par (50% sería empate). La última muestra el peso de la suerte: incluso entre dos dibujos del mismo modelo, hechos de la misma forma, los jueces suelen tener un preferido claro. Por eso, un solo dibujo por modelo dice poco.",
    "braco_maquina": "con las reglas",
@@ -478,11 +502,11 @@
    "como": [
     "{n} dibujos válidos, todos nuevos, del {data}: GPT-6.3 Astra, GPT-6.2 Sol y GPT-6 Luna, en high, con la petición en portugués. Las dos formas se generaron de manera intercalada.",
     "\"Con las reglas\" es Codex tal como está en la computadora que ejecuta la arena, igual que en las rondas 1 a 6. \"Limpio\" es el mismo Codex sin el archivo de reglas (AGENTS.md), las skills, los plugins, los hooks y la configuración del usuario. Las instrucciones propias de Codex siguen en los dos.",
-    "El criterio se registró antes de generar los dibujos: solo cuenta como cambio si los tres modelos van en la misma dirección y si el azar explica menos del 5% de los casos. Los modelos fueron en direcciones diferentes, y una diferencia media de ese tamaño aparecería por azar en cerca del 36% de las divisiones posibles de los dibujos.",
+    "El criterio se dejó por escrito antes de generar los dibujos: solo cuenta como cambio si los tres modelos van en la misma dirección y si menos del 5% de las divisiones posibles de los dibujos en dos grupos dan una diferencia media tan grande como la observada. Los modelos fueron en direcciones distintas, y el 36% de las divisiones (2.896 de 8.000) dan una diferencia igual o mayor.",
     "Esto no prueba que las reglas no influyan. Con tres dibujos de cada forma, la prueba solo detecta efectos grandes, y el resultado de cada modelo, por sí solo, no basta para sacar conclusiones.",
     "Tres de los nueve dibujos con las reglas leyeron archivos personales de instrucciones antes de dibujar. Uno de ellos, de GPT-6.3 Astra, además vio su propio dibujo terminado y lo corrigió, algo que la arena no preveía. Se mantuvo en la competencia; sin él, el limpio de Astra sigue por detrás, con 8 de 36 votos. Ninguno de los limpios usó herramientas.",
     "En las rondas 1 a 6, dos de los 20 dibujos de Codex también leyeron esos archivos: el de GPT-6 Luna en high, en la ronda 5, y el de GPT-6.2 Sol en high, en la ronda 6. Ninguno vio su propio dibujo antes de responder. Las tablas de esas rondas quedan como se publicaron.",
-    "Son {j} votos, de los mismos cuatro jueces de las rondas 4 a 6, con la misma pregunta. No sabían el modelo ni la forma, y ninguno votó por un dibujo de su propio modelo. El lado izquierdo ganó el {viesA} de las veces. En {virou} de {pares} pares, sumando los jueces, el ganador cambió cuando los dibujos cambiaron de lado.",
+    "Son {j} votos, de los mismos cuatro jueces de las rondas 4 a 6, con la misma pregunta. No sabían el modelo ni la forma, y ninguno votó por un dibujo de su propio modelo. El lado izquierdo ganó el {viesA} de las veces. En {virou} de las {pares} veces en que un mismo juez vio el mismo par en los dos órdenes, el ganador cambió cuando los dibujos cambiaron de lado.",
     "Fuente de los datos: los votos, con el motivo de cada uno, están en el <a href='https://github.com/inematds/arena-capivara/tree/main/resultados'>GitHub del proyecto</a>, en los archivos painel-*-rodada7.jsonl."
    ]
   },
@@ -505,7 +529,19 @@
    "idioma_novo": "inglés",
    "votos": "{v} de {t} votos",
    "pedido_h": "El pedido de esta ronda, en inglés",
-   "idiomas_txt": ""
+   "idiomas_txt": "",
+   "bracos_txt": "Cada dibujo solo se enfrentó a dibujos del mismo modelo. Las dos primeras columnas son los votos en los enfrentamientos entre un dibujo con las reglas y uno limpio.",
+   "bracos_cols": [
+    "Modelo",
+    "Con las reglas",
+    "Limpio",
+    "Preferido, formas distintas",
+    "Preferido, misma forma"
+   ],
+   "braco_maquina": "con las reglas",
+   "braco_limpo": "limpio",
+   "bracos": "¿Con las reglas o limpio? El mismo modelo, de las dos formas",
+   "bracos_nota": "Las dos últimas columnas indican, en promedio, qué parte de los votos fue para el dibujo preferido de cada par (50% sería un empate). La última muestra el peso del azar."
   }
  }
 }

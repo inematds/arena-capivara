@@ -125,6 +125,8 @@ python3 arena/ranking.py --tabela
 python3 arena/galeria.py         # resultados/index.html (+ en/ es/)
 ```
 
+Antes, instala `claude` y `codex` e inicia sesión en tu cuenta en los dos: los jueces usan ambos. El clon ya trae los dibujos y los votos publicados, y lo que ya existe no se vuelve a hacer. Para una prueba propia, usa ids nuevos y una ronda nueva.
+
 Las imágenes de los enfrentamientos (`resultados/pares/`) no están en el repositorio; `renderizar.py` las recrea.
 
 Modelo nuevo: agrégalo en `arena/modelos.json` con `"rodada": 8` y ejecuta los mismos pasos. Cada ronda tiene sus archivos; las anteriores no cambian.
@@ -140,7 +142,7 @@ Para comparar esfuerzos, pon `"esforco": "low"` o `"high"` en cada dibujo y el n
 
 Para comparar idiomas, escribe el pedido en `arena/prompt-en.txt` y pon en cada dibujo `"prompt": "en"` y, en `"anterior"`, el id del dibujo hecho en portugués. Después del juicio normal y antes del ranking, `python3 arena/julgar.py --rodada 8 --idioma` hace los enfrentamientos entre los idiomas.
 
-Para ejecutar Codex sin tus reglas, skills y plugins, pon `"braco": "limpo"` en el dibujo. Para comparar las dos formas, como en la ronda 7, haz varios dibujos con `"braco": "maquina"` y `"braco": "limpo"`, numera cada uno en `"amostra"` y pon el número de la ronda en `"fechadas"` y en `"mesmo_modelo"`.
+Para ejecutar Codex sin tus reglas, skills y plugins, pon `"braco": "limpo"` en el dibujo (usa el inicio de sesión guardado en `auth.json`, en la carpeta de Codex). Para comparar las dos formas, como en la ronda 7, registra varios dibujos con ids nuevos, la mitad con `"braco": "maquina"` y la otra mitad con `"braco": "limpo"`, numera cada uno en `"amostra"` y pon el número de la ronda nueva en `"fechadas"` y en `"mesmo_modelo"`.
 
 Los jueces están en `modelos.json`, en el campo `juizes`: hoy son cuatro, dos de Claude y dos de GPT. Para usar otros jueces, registra un panel con el número de tu ronda (por ejemplo, `"8"`) y deja el de la ronda 4 como está. Ningún juez vota por su propio dibujo.
 
