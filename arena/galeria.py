@@ -287,7 +287,7 @@ def bloco_bracos(lg, dados, tx, itens, data, pre, extra):
             + "".join(f"<img src='{pre}png/{r['id']}.png' alt='{nome}, {tx['braco_' + b]}, {r['amostra']}' loading='lazy'>" for r in sorted(rs, key=lambda r: r["amostra"]) if r["braco"] == b)
             + "</div>" for b in ("maquina", "limpo"))
         cartoes += f"<div class='card'><div class='info nm'>{nome}</div>{filas}</div>"
-        linhas += (f"<tr><td><b>{nome}</b></td><td>{votos['maquina']}/{d['votos']}</td><td>{votos['limpo']}/{d['votos']}</td>"
+        linhas += (f"<tr><td style='white-space:nowrap'><b>{nome}</b></td><td>{votos['maquina']}/{d['votos']}</td><td>{votos['limpo']}/{d['votos']}</td>"
                    f"<td>{pct(sum(d['entre_condicoes']) / len(d['entre_condicoes']))}</td><td>{pct(sum(d['mesma_condicao']) / len(d['mesma_condicao']))}</td></tr>")
     cols = "".join(f"<th>{c}</th>" for c in tx["bracos_cols"])
     return f"""<div class="rodada" id="rodada{dados['rodada']}"><span class='chip'>{RODADAS[lg]['chip'].format(n=dados['rodada'], data=data)}</span><h2>{tx['titulo'].format(**extra)}</h2><p>{tx['intro']}</p>
