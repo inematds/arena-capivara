@@ -154,7 +154,7 @@
 <section id="rodada"><div class="wrap">
   <span class="chip">Round 8 · December 29, 2026</span>
   <h2>Without your rules, does Codex catch up to Claude?</h2>
-  <p class="sub">In this test, no. In rounds 1 through 6, only Codex was drawing with the user's rules, which left open the question of whether that was holding the GPT models back. Now both sides drew clean, with three drawings per model. Claude took 400 of the 432 votes against the GPT models and came out ahead in all nine model-vs-model matchups, including with the OpenAI judges.</p>
+  <p class="sub">In this test, no. In rounds 1 through 6, only Codex was drawing with the user's rules, which left open the question of whether that was holding the GPT models back. Now both sides drew without those rules, with three drawings per model. Claude took 400 of the 432 votes against the GPT models and came out ahead in all nine model-vs-model matchups, including with the OpenAI judges.</p>
   <div class="ex" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
     <figure><img src="../assets/rodada8-claude.jpg" alt="Nine capybaras on bicycles made by Claude: three by Opus 5.6, three by Fable 5.2 and three by Sonnet 5.6" loading="lazy"><figcaption><b>Claude</b>, top to bottom: Opus 5.6 (92% of the votes against the other models), Fable 5.2 (72%) and Sonnet 5.6 (66%).</figcaption></figure>
     <figure><img src="../assets/rodada8-gpt.jpg" alt="Nine capybaras on bicycles made by the GPT models: three by GPT-6.2 Sol, three by GPT-6.3 Astra and three by GPT-6 Luna" loading="lazy"><figcaption><b>GPT</b>, top to bottom: GPT-6.2 Sol (48%), GPT-6.3 Astra (32%) and GPT-6 Luna (1%).</figcaption></figure>
@@ -211,7 +211,7 @@
     <figure><img src="../assets/duelo-rodada2.jpg" alt="Opus 5.5 on the left and Opus 5.6 on the right" loading="lazy"><figcaption>On the left, Opus 5.5; on the right, Opus 5.6. <a href="../../resultados/en/">See both rounds →</a></figcaption></figure>
   </div>
   <p class="sub" style="margin:18px 0 44px">In this round we fixed the judging: in October, the name of the file the judge received included the models. We redid the 306 matchups blind, and 294 verdicts came out the same. The main judge is a Claude, from the same company as the top two; the second judge, GPT-6 Luna, gave Opus 5.6 33 of 36.</p>
-  <span class="chip">Round 1 · 05/10/2026</span>
+  <span class="chip">Round 1 · October 5, 2026</span>
   <h2>The podium</h2>
   <p class="sub">Claude Fable 5.1 won 97% of matchups. The surprise: Qwen 3.8 27B, running on a computer, came in 5th out of 18, ahead of GPT-5.5 and Claude Sonnet 5.5. Command R 35B did not produce valid SVG. The second judge (GPT-6 Luna) agreed with the first in 92% of the 64 matchups it rechecked.</p>
   <div class="ex" style="grid-template-columns:repeat(3,1fr)">
@@ -247,12 +247,12 @@
 <section id="pre"><div class="wrap">
   <span class="chip">Prerequisites</span>
   <h2>What needs to be installed</h2>
-  <p class="sub">Only the first item is required. Use the engines you have; remove the others from <code>modelos.json</code>.</p>
+  <p class="sub">Python and at least one of the <code>claude</code> or <code>codex</code> commands are required: they're what judge the drawings. Use whichever engines you have and remove the others from <code>modelos.json</code>, including from the list of judges.</p>
   <div class="grid g3">
     <div class="card"><h3>Python 3.10+</h3><p>With <code>cairosvg</code> (SVG to PNG) and <code>Pillow</code>.</p><pre><span class="k">pip install cairosvg pillow</span></pre></div>
     <div class="card"><h3>Ollama (local)</h3><p>Any model you’ve already downloaded. An 8B runs on a laptop; a 70B needs around 48 GB of memory.</p><pre><span class="k">ollama pull llama3.1:8b</span>
 <span class="k">ollama list</span></pre></div>
-    <div class="card"><h3>Claude Code and/or Codex</h3><p>Optional. Log in with your subscription; the kit calls <code>claude -p</code> and <code>codex exec</code>.</p><pre><span class="k">claude --version</span>
+    <div class="card"><h3>Claude Code and/or Codex</h3><p>At least one of them, to judge the drawings. Log in with your subscription; the kit calls <code>claude -p</code> and <code>codex exec</code>.</p><pre><span class="k">claude --version</span>
 <span class="k">codex --version</span></pre></div>
   </div>
 </div></section>
@@ -298,7 +298,7 @@
     <h3>View the ranking and publish</h3>
 <pre><span class="k">python3 arena/ranking.py --tabela</span>  <span class="c"># table in terminal + resultados/ranking.json</span>
 <span class="k">python3 arena/galeria.py</span>          <span class="c"># resultados/index.html (+ en/ es/)</span>
-<span class="k">python3 -m http.server 8000</span>      <span class="c"># open http://localhost:8000/resultados/</span></pre>
+<span class="k">python3 -m http.server 8000</span>      <span class="c"># open http://localhost:8000/resultados/en/</span></pre>
     <p>Is there a new model out? Add it to <code>modelos.json</code> with <code>"rodada": 9</code> and run the five steps again: the new round gets its own files and the old one doesn't change.</p>
     <p>Want to compare effort levels? Put <code>"esforco": "low"</code> or <code>"high"</code> on each drawing and the round number in <code>"fechadas"</code>: it becomes a separate contest, like Round 5, and doesn't affect the others. For example, the same model with two IDs:</p>
 <pre>{"id": "meu-modelo-low",  "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · low",  "familia": "Anthropic", "rodada": 9, "esforco": "low"},
@@ -306,7 +306,7 @@
 
 "fechadas": [5, 6, 7, 8, 9]</pre>
     <p>Want to compare languages? Write the prompt in <code>arena/prompt-en.txt</code> and give each drawing <code>"prompt": "en"</code> and, in <code>"anterior"</code>, the id of the drawing made in Portuguese. After the normal judging and before the ranking, <code>python3 arena/julgar.py --rodada 9 --idioma</code> runs the matchups between languages.</p>
-    <p>Want several attempts per model, like in round 8? Register each drawing with its own id, the same <code>"modelo"</code> and <code>"amostra": 1</code>, <code>2</code>, <code>3</code>, and add the round number to <code>"fechadas"</code>. The scoreboard is shown per model, adding up that model's drawings. If there are models from both Anthropic and OpenAI, you also get the matchup between the two.</p>
+    <p>Want several attempts per model, like in round 8? Register each drawing with its own id, the same <code>"modelo"</code> and <code>"amostra": 1</code>, <code>2</code>, <code>3</code>, and add the round number to <code>"fechadas"</code>. The scoreboard is shown per model, adding up that model's drawings. If there are models from both Anthropic and OpenAI, you also get the matchup between the two. The page uses a default text for a new round. To write your own, edit <code>arena/textos-rodadas.json</code>.</p>
     <p>To run Codex without your rules, skills and plugins, add <code>"braco": "limpo"</code> to the drawing's line in <code>arena/modelos.json</code> (it uses the login saved in <code>auth.json</code>, in the Codex folder). To compare the two setups, as in round 7, register at least two drawings with <code>"braco": "maquina"</code> and two with <code>"braco": "limpo"</code> for each model, all with new ids and numbered in <code>"amostra"</code>. Then add the new round number to both lists: <code>"fechadas": [5, 6, 7, 8, 9]</code> and <code>"mesmo_modelo": [7, 9]</code>. Before judging, run <code>python3 arena/renderizar.py --rodada 9</code> and check that each model has at least two valid drawings for each setup; if any are missing, register one more and generate again.</p>
   </div></div>
 </div></section>
@@ -329,7 +329,7 @@
   <span class="chip">Upcoming rounds</span>
   <h2>What comes next</h2>
   <p class="sub">The arena is open. Submit your round as a pull request.</p>
-  <div class="phase"><div class="tag">Done</div><div class="d"><strong>Round 1 · 05/10/2026</strong><span>19 models, one attempt each, Claude Sonnet 5.5 judge + sample reviewed with GPT-6 Luna.</span></div></div>
+  <div class="phase"><div class="tag">Done</div><div class="d"><strong>Round 1 · October 5, 2026</strong><span>19 models, one attempt each, Claude Sonnet 5.5 judge + sample reviewed with GPT-6 Luna.</span></div></div>
   <div class="phase"><div class="tag">Done</div><div class="d"><strong>Round 2 · 2026-12-27</strong><span>Claude Opus 5.6 joined, and all 342 matchups were judged blind.</span></div></div>
   <div class="phase"><div class="tag">Done</div><div class="d"><strong>Round 3 · 2026-12-27</strong><span>GPT-6.2 Sol, GPT-6.3 Astra and Claude Fable 5.2 joined, with two judges on all 462 matchups.</span></div></div>
   <div class="phase"><div class="tag">Done</div><div class="d"><strong>Round 4 · December 28, 2026</strong><span>Four judges, 25 drawings, and 2,208 votes. Claude Sonnet 5.6, Claude Haiku 5.5, and GPT-6.2 Astra joined.</span></div></div>

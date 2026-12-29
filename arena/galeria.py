@@ -320,7 +320,7 @@ def bloco_modelos(lg, dados, tx, itens, data, pre, extra):
         linhas += (f"<tr><td><b>{n}</b></td><td><b>{nb(m['rotulo'])}</b><span class='hide-m'><br>{tag}</span></td><td>{m['vitorias']}/{m['votos']}</td>"
                    f"<td><div class='bar'><i style='width:{pct(m['taxa'])}'></i></div>{pct(m['taxa'])}</td>"
                    f"<td>{' · '.join(pct(d['vitorias'] / d['votos']) for d in m['desenhos'] if d['votos'])}</td><td class='hide-m'>{round(sum(tempos) / len(tempos))}{t['seg']}</td></tr>")
-        cartoes += (f"<div class='card'><div class='info'><b class='nm'>{n}º · {nome}</b> <span class='mut'>{pct(m['taxa'])}</span></div><div class='tri'>"
+        cartoes += (f"<div class='card'><div class='info'><b class='nm'>{n}. {nome}</b> <span class='mut'>{pct(m['taxa'])}</span></div><div class='tri'>"
                     + "".join(f"<div><img src='{pre}png/{d['id']}.png' alt='{nome}, {i}' loading='lazy'><small class='mut'>{tx['votos'].format(v=d['vitorias'], t=d['votos'])}</small></div>"
                               for i, d in enumerate(m["desenhos"], 1)) + "</div></div>")
     cols = "".join(f"<th{' class=hide-m' if i == 5 else ''}>{c}</th>" for i, c in enumerate(tx["modelos_cols"]))

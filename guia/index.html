@@ -248,12 +248,12 @@
 <section id="pre"><div class="wrap">
   <span class="chip">Pré-requisitos</span>
   <h2>O que precisa estar instalado</h2>
-  <p class="sub">Só o primeiro é obrigatório. Use os motores que tiver; tire os outros do <code>modelos.json</code>.</p>
+  <p class="sub">O Python e pelo menos um dos comandos <code>claude</code> ou <code>codex</code> são obrigatórios: são eles que julgam os desenhos. Use os motores que tiver e tire os outros do <code>modelos.json</code>, também da lista de juízes.</p>
   <div class="grid g3">
     <div class="card"><h3>Python 3.10+</h3><p>Com <code>cairosvg</code> (SVG para PNG) e <code>Pillow</code>.</p><pre><span class="k">pip install cairosvg pillow</span></pre></div>
     <div class="card"><h3>Ollama (local)</h3><p>Qualquer modelo que você já tenha baixado. Um 8B roda em notebook; um 70B pede uns 48 GB de memória.</p><pre><span class="k">ollama pull llama3.1:8b</span>
 <span class="k">ollama list</span></pre></div>
-    <div class="card"><h3>Claude Code e/ou Codex</h3><p>Opcional. Logados com a sua assinatura; o kit chama <code>claude -p</code> e <code>codex exec</code>.</p><pre><span class="k">claude --version</span>
+    <div class="card"><h3>Claude Code e/ou Codex</h3><p>Pelo menos um deles, para julgar os desenhos. Logados com a sua assinatura; o kit chama <code>claude -p</code> e <code>codex exec</code>.</p><pre><span class="k">claude --version</span>
 <span class="k">codex --version</span></pre></div>
   </div>
 </div></section>
@@ -307,7 +307,7 @@
 
 "fechadas": [5, 6, 7, 8, 9]</pre>
     <p>Quer comparar idiomas? Escreva o pedido em <code>arena/prompt-en.txt</code> e ponha em cada desenho <code>"prompt": "en"</code> e, em <code>"anterior"</code>, o id do desenho feito em português. Depois do julgamento normal e antes do ranking, <code>python3 arena/julgar.py --rodada 9 --idioma</code> faz os confrontos entre os idiomas.</p>
-    <p>Quer várias tentativas por modelo, como na rodada 8? Cadastre cada desenho com um id próprio, o mesmo <code>"modelo"</code> e <code>"amostra": 1</code>, <code>2</code>, <code>3</code>, e ponha o número da rodada em <code>"fechadas"</code>. O placar sai por modelo, somando os desenhos dele. Se houver modelos da Anthropic e da OpenAI, sai também o confronto entre as duas.</p>
+    <p>Quer várias tentativas por modelo, como na rodada 8? Cadastre cada desenho com um id próprio, o mesmo <code>"modelo"</code> e <code>"amostra": 1</code>, <code>2</code>, <code>3</code>, e ponha o número da rodada em <code>"fechadas"</code>. O placar sai por modelo, somando os desenhos dele. Se houver modelos da Anthropic e da OpenAI, sai também o confronto entre as duas. A página usa um texto padrão para a rodada nova. Para escrever o seu, edite <code>arena/textos-rodadas.json</code>.</p>
     <p>Para rodar o Codex sem as suas regras, skills e plugins, ponha <code>"braco": "limpo"</code> na linha do desenho em <code>arena/modelos.json</code> (ele usa o login gravado em <code>auth.json</code>, na pasta do Codex). Para comparar os dois jeitos, como na rodada 7, cadastre para cada modelo pelo menos dois desenhos com <code>"braco": "maquina"</code> e dois com <code>"braco": "limpo"</code>, todos com ids novos e numerados em <code>"amostra"</code>. Depois, acrescente o número da rodada nova às duas listas: <code>"fechadas": [5, 6, 7, 8, 9]</code> e <code>"mesmo_modelo": [7, 9]</code>. Antes de julgar, rode <code>python3 arena/renderizar.py --rodada 9</code> e confira se cada modelo ficou com pelo menos dois desenhos válidos de cada jeito; se faltar, cadastre mais um e gere de novo.</p>
   </div></div>
 </div></section>
