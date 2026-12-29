@@ -125,7 +125,7 @@
     "Preferido, jeitos diferentes",
     "Preferido, mesmo jeito"
    ],
-   "bracos_nota": "As duas últimas colunas dizem, em média, que parte dos votos foi para o desenho preferido de cada par (50% seria empate). A última mostra o peso da sorte: mesmo entre dois desenhos do mesmo modelo, feitos do mesmo jeito, os juízes costumam ter um preferido claro. Por isso, um desenho só por modelo diz pouco.",
+   "bracos_nota": "As duas últimas colunas dizem, em média, que parte dos votos foi para o desenho preferido de cada par. Mesmo se cada voto fosse no cara ou coroa, esse número daria uns {acaso}, porque são só 6 ou 8 votos por par. A última coluna mostra o peso da sorte: entre dois desenhos do mesmo modelo, feitos do mesmo jeito, o preferido levou bem mais que isso no GPT-6 Luna e no GPT-6.3 Astra, e só um pouco mais no GPT-6.2 Sol. Por isso, um desenho só por modelo diz pouco. (Corrigido em 29/12/2026: esta nota dizia que 50% seria empate.)",
    "braco_maquina": "com as regras",
    "braco_limpo": "limpo",
    "votos": "{v} de {t} votos",
@@ -171,7 +171,7 @@
    "braco_maquina": "com as regras",
    "braco_limpo": "limpo",
    "bracos": "Com as regras ou limpo? O mesmo modelo, dos dois jeitos",
-   "bracos_nota": "As duas últimas colunas dizem, em média, que parte dos votos foi para o desenho preferido de cada par (50% seria empate). A última mostra o peso da sorte."
+   "bracos_nota": "As duas últimas colunas dizem, em média, que parte dos votos foi para o desenho preferido de cada par. Mesmo se cada voto fosse no cara ou coroa, esse número daria uns {acaso}, porque são poucos votos por par. A última coluna mostra o peso da sorte."
   }
  },
  "en": {
@@ -310,7 +310,7 @@
     "Preferred, different ways",
     "Preferred, same way"
    ],
-   "bracos_nota": "The last two columns show, on average, what share of the votes went to the favorite drawing in each pair (50% would be a tie). The last one shows how much luck weighs: even between two drawings by the same model, made the same way, the judges usually have a clear favorite. That is why a single drawing per model says little.",
+   "bracos_nota": "The last two columns show, on average, what share of the votes went to the favorite drawing in each pair. Even if every vote were a coin toss, this number would come out to about {acaso}, because there are only 6 or 8 votes per pair. The last column shows how much luck matters: between two drawings from the same model, made the same way, the favorite got much more than that with GPT-6 Luna and GPT-6.3 Astra, and only a little more with GPT-6.2 Sol. That's why a single drawing per model doesn't tell you much. (Corrected on December 29, 2026: this note said that 50% would be a tie.)",
    "braco_maquina": "with the rules",
    "braco_limpo": "clean",
    "votos": "{v} of {t} votes",
@@ -356,7 +356,7 @@
    "braco_maquina": "with the rules",
    "braco_limpo": "clean",
    "bracos": "With the rules or clean? The same model, both ways",
-   "bracos_nota": "The last two columns show, on average, what share of the votes went to the preferred drawing in each pair (50% would be a tie). The last one shows how much luck weighs."
+   "bracos_nota": "The last two columns show, on average, what share of the votes went to the favorite drawing in each pair. Even if every vote were a coin toss, this number would come out to about {acaso}, because there are only a few votes per pair. The last column shows how much luck matters."
   }
  },
  "es": {
@@ -495,7 +495,7 @@
     "Preferido, formas distintas",
     "Preferido, misma forma"
    ],
-   "bracos_nota": "Las dos últimas columnas dicen, en promedio, qué parte de los votos fue para el dibujo preferido de cada par (50% sería empate). La última muestra el peso de la suerte: incluso entre dos dibujos del mismo modelo, hechos de la misma forma, los jueces suelen tener un preferido claro. Por eso, un solo dibujo por modelo dice poco.",
+   "bracos_nota": "Las dos últimas columnas indican, en promedio, qué parte de los votos se llevó el dibujo preferido de cada par. Incluso si cada voto se decidiera a cara o cruz, esa cifra daría alrededor de {acaso}, porque son solo 6 u 8 votos por par. La última columna muestra cuánto pesa la suerte: entre dos dibujos del mismo modelo, hechos de la misma forma, el preferido se llevó bastante más que eso en GPT-6 Luna y en GPT-6.3 Astra, y solo un poco más en GPT-6.2 Sol. Por eso, un solo dibujo por modelo dice poco. (Corregido el 29 de diciembre de 2026: esta nota decía que un 50% sería empate.)",
    "braco_maquina": "con las reglas",
    "braco_limpo": "limpio",
    "votos": "{v} de {t} votos",
@@ -541,7 +541,7 @@
    "braco_maquina": "con las reglas",
    "braco_limpo": "limpio",
    "bracos": "¿Con las reglas o limpio? El mismo modelo, de las dos formas",
-   "bracos_nota": "Las dos últimas columnas indican, en promedio, qué parte de los votos fue para el dibujo preferido de cada par (50% sería un empate). La última muestra el peso del azar."
+   "bracos_nota": "Las dos últimas columnas indican, en promedio, qué parte de los votos se llevó el dibujo preferido de cada par. Incluso si cada voto se decidiera a cara o cruz, esa cifra daría alrededor de {acaso}, porque son pocos votos por par. La última columna muestra cuánto pesa la suerte."
   }
  }
 }

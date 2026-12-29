@@ -5,6 +5,7 @@ Uso: python3 arena/galeria.py
 """
 import html
 import json
+import math
 import shutil
 
 from comum import ARENA, RES, arquivo_rodada, competidores, da_rodada, painel, texto_pedido, ultima_rodada
@@ -274,6 +275,11 @@ def bloco(lg, dados, data, outubro=None):
 {local}{duelo if rod == 1 else ''}</div>"""
 
 
+def no_acaso(votos):
+    """Parte dos votos que o preferido de um par levaria se cada voto fosse no cara ou coroa (com poucos votos, bem mais que 50%)."""
+    return sum(math.comb(votos, k) * max(k, votos - k) for k in range(votos + 1)) / 2 ** votos / votos
+
+
 def bloco_bracos(lg, dados, tx, itens, data, pre, extra):
     """Rodada com o mesmo modelo em duas condições: sem pódio nem ranking, porque os modelos não se enfrentam."""
     t = TXT[lg]
@@ -290,8 +296,10 @@ def bloco_bracos(lg, dados, tx, itens, data, pre, extra):
         linhas += (f"<tr><td><b>{nome.replace('-', '&#8209;', 1)}</b></td><td>{votos['maquina']}/{d['votos']}</td><td>{votos['limpo']}/{d['votos']}</td>"
                    f"<td>{pct(sum(d['entre_condicoes']) / len(d['entre_condicoes']))}</td><td>{pct(sum(d['mesma_condicao']) / len(d['mesma_condicao'])) if d['mesma_condicao'] else '–'}</td></tr>")
     cols = "".join(f"<th>{c}</th>" for c in tx["bracos_cols"])
+    por_par = [round(d["votos"] / len(d["entre_condicoes"])) for d in dados["bracos"]["modelos"].values()]
+    acaso = sum(map(no_acaso, por_par)) / len(por_par)
     return f"""<div class="rodada" id="rodada{dados['rodada']}"><span class='chip'>{RODADAS[lg]['chip'].format(n=dados['rodada'], data=data)}</span><h2>{tx['titulo'].format(**extra)}</h2><p>{tx['intro']}</p>
-<section><h2>{tx['bracos']}</h2><p>{tx['bracos_txt']}</p><div class="tblw"><table class="tbl"><thead><tr>{cols}</tr></thead><tbody>{linhas}</tbody></table></div><p class="mut">{tx['bracos_nota']}</p><div class="nivs">{cartoes}</div></section>
+<section><h2>{tx['bracos']}</h2><p>{tx['bracos_txt']}</p><div class="tblw"><table class="tbl"><thead><tr>{cols}</tr></thead><tbody>{linhas}</tbody></table></div><p class="mut">{tx['bracos_nota'].format(acaso=pct(acaso))}</p><div class="nivs">{cartoes}</div></section>
 <section><h2>{t['como']}</h2><ul class="como">{''.join(f'<li>{i}</li>' for i in itens)}</ul></section></div>"""
 
 
