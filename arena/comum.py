@@ -28,6 +28,11 @@ def da_rodada(rodada):
     return [c for c in competidores() if c.get("rodada", 1) <= rodada and c.get("rodada", 1) not in fechadas]
 
 
+def so_mesmo_modelo(rodada):
+    """Rodada em "mesmo_modelo" (modelos.json): só há confronto entre desenhos do mesmo modelo."""
+    return rodada in json.loads((ARENA / "modelos.json").read_text()).get("mesmo_modelo", [])
+
+
 def do_juiz(juiz):
     """Os desenhos feitos pelo modelo do próprio juiz, em qualquer esforço: neles ele não vota."""
     return {c["id"] for c in competidores() if c["modelo"] == juiz["modelo"]}
@@ -100,17 +105,36 @@ def rodar_claude(modelo, prompt, timeout=600, ferramentas="", imagem=None, esfor
     return r.stdout
 
 
-def rodar_codex(modelo, prompt, timeout=900, imagem=None, esforco="medium"):
-    """codex exec pela assinatura, só leitura, última mensagem em arquivo."""
+def casa_codex_limpa():
+    """Uma pasta do Codex sem as regras (AGENTS.md), skills, plugins, hooks e config.toml do usuário. O login é um link para o de sempre."""
+    origem = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
+    casa = Path.home() / ".cache" / "arena-capivara" / "codex-limpo"  # o Codex recusa pasta dentro de /tmp
+    casa.mkdir(parents=True, exist_ok=True)
+    login = casa / "auth.json"
+    if not login.is_symlink() or login.resolve() != (origem / "auth.json").resolve():
+        login.unlink(missing_ok=True)
+        login.symlink_to((origem / "auth.json").resolve())
+    return casa
+
+
+def rodar_codex(modelo, prompt, timeout=900, imagem=None, esforco="medium", limpo=False):
+    """codex exec pela assinatura, só leitura, última mensagem em arquivo.
+
+    limpo=False: o Codex como está na máquina, com o AGENTS.md e as skills do usuário (rodadas 1 a 6 e os juízes).
+    limpo=True: sem nada do usuário, como o rodar_claude."""
     with tempfile.TemporaryDirectory() as tmp:
         saida = Path(tmp) / "ultima.txt"
         cmd = ["codex", "exec", "-m", modelo, "-s", "read-only", "--skip-git-repo-check",
                "-c", f"model_reasoning_effort={esforco}", "-o", str(saida)]
+        env = None
+        if limpo:
+            cmd += ["-c", "skills.include_instructions=false", "--disable", "apps", "--disable", "plugins"]
+            env = {**os.environ, "CODEX_HOME": str(casa_codex_limpa())}
         if imagem:
             cmd += ["-i", str(imagem)]
         cmd.append("-")
         r = subprocess.run(cmd, input=prompt, capture_output=True, text=True,
-                           timeout=timeout, cwd=tmp)
+                           timeout=timeout, cwd=tmp, env=env)
         if r.returncode != 0 or not saida.exists():
             raise RuntimeError(f"codex saiu {r.returncode}: {r.stderr[-400:]}")
         return saida.read_text()

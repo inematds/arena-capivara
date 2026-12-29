@@ -22,7 +22,7 @@ import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from comum import RES, arquivo_rodada, da_rodada, do_juiz, painel, pares_de_idioma, rodar_claude, rodar_codex, ultima_rodada
+from comum import RES, arquivo_rodada, da_rodada, do_juiz, painel, pares_de_idioma, rodar_claude, rodar_codex, so_mesmo_modelo, ultima_rodada
 
 PERGUNTA = """A imagem mostra dois desenhos lado a lado, marcados A (esquerda) e B (direita).
 Os dois tentam ilustrar "uma capivara andando de bicicleta".
@@ -91,7 +91,7 @@ def julgar(par, juiz, modelo, saida, pergunta=PERGUNTA, esforco=None):
 
 def julgar_painel(a):
     """Cada juiz do painel julga todos os confrontos, menos os do próprio desenho. Um arquivo por juiz."""
-    dentro = {c["id"] for c in da_rodada(a.rodada)}
+    dentro = {c["id"]: c["modelo"] for c in da_rodada(a.rodada)}
     idiomas = {f"{x}__{y}" for p in pares_de_idioma(a.rodada) for x, y in (p, p[::-1])}
     for j in painel(a.rodada):
         if a.painel not in ("todos", j["id"]):
@@ -100,7 +100,8 @@ def julgar_painel(a):
         feitos = set()
         if saida.exists():
             feitos = {f"{r['a']}__{r['b']}" for r in map(json.loads, saida.read_text().splitlines()) if r["vencedor"]}
-        pares = [p for p in sorted((RES / "pares").glob("*.png")) if (p.stem in idiomas if a.idioma else set(p.stem.split("__")) <= dentro)
+        pares = [p for p in sorted((RES / "pares").glob("*.png")) if (p.stem in idiomas if a.idioma else set(p.stem.split("__")) <= set(dentro))
+                 and (a.idioma or not so_mesmo_modelo(a.rodada) or len({dentro[i] for i in p.stem.split("__")}) == 1)
                  and not do_juiz(j) & set(p.stem.split("__")) and p.stem not in feitos]
         random.Random(42).shuffle(pares)
         if a.amostra:

@@ -26,6 +26,8 @@ def gerar_um(comp, prompt, refazer):
     erro, texto = None, ""
     try:
         extra = {"esforco": comp["esforco"]} if comp.get("esforco") else {}
+        if comp.get("braco") == "limpo":  # Codex sem as regras do usuário
+            extra["limpo"] = True
         if comp.get("prompt"):  # pedido em outro idioma: arena/prompt-<idioma>.txt
             prompt = texto_pedido(comp["prompt"])
             if comp["motor"] == "claude" and comp["prompt"] == "en":

@@ -12,7 +12,7 @@ import re
 import cairosvg
 from PIL import Image, ImageDraw, ImageFont
 
-from comum import RES, competidores, da_rodada, pares_de_idioma
+from comum import RES, competidores, da_rodada, pares_de_idioma, so_mesmo_modelo
 
 LADO = 512
 
@@ -69,7 +69,7 @@ def main():
     args = ap.parse_args()
     for pasta in ("png", "pares"):  # pares/ não vem no repositório
         (RES / pasta).mkdir(parents=True, exist_ok=True)
-    validos = []
+    validos, modelo = [], {c["id"]: c["modelo"] for c in competidores()}
     for c in da_rodada(args.rodada) if args.rodada else competidores():
         meta = RES / "respostas" / f"{c['id']}.json"
         if not meta.exists():
@@ -82,6 +82,8 @@ def main():
             validos.append(c["id"])
     n = 0
     for a, b in itertools.combinations(validos, 2):
+        if args.rodada and so_mesmo_modelo(args.rodada) and modelo[a] != modelo[b]:
+            continue
         confronto(a, b)
         confronto(b, a)  # as duas ordens, contra viés de posição
         n += 2

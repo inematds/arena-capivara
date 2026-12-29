@@ -45,3 +45,11 @@ Formato: `- AAAA-MM-DD HH:MM · fato|aprendizado|glossário|armadilha · texto`
 - Nei, 28/12: o vídeo da rodada 2 "sai como está e depois podemos fazer outros". Não segurar nem refazer agora.
 - 28/12: outra sessão pôs a tabela #revisor-completo na capacidades-ia (3ac0726a). Nei: "tem ter a referencia de onde veio os dados" → link da fonte na rodada 4. Em inglês, data por extenso (October 5, 2026).
 - 28/12: rodada 4 pronta localmente, não publicada. Correções da revisão em state.md; o comando que as aplicava foi negado na permissão: perguntar ao Nei antes de refazer.
+
+## 29/12/2026 — Rodada 7: o Codex da arena roda com as regras do Nei (critério gravado ANTES de gerar)
+- Nei perguntou se rodar direto no Codex não daria resultado diferente. Achado: `rodar_claude` roda limpo; `rodar_codex` recebe o `AGENTS.md` global (~23 mil caracteres), a lista de skills e os plugins. Conferido em 20 sessões; em 2 (Luna high rodada 5, Sol high EN rodada 6) o modelo ainda leu o `CLAUDE.md` e memórias antes de desenhar. Nei, 29/12: "sim, faça isso".
+- Desenho: Astra 6.3, Sol 6.2 e Luna 6, em high, pedido em português; "como está nesta máquina" × "limpo" (`braco`), 3 desenhos de cada = 18, intercalados. Confronto só dentro do mesmo modelo, nas duas ordens: 90 confrontos, 300 votos. Mesmos quatro juízes das rodadas 4 a 6, sem mudar nada neles; ninguém vota no próprio modelo.
+- Medida: parte dos votos do limpo nos 9 pares limpo × máquina de cada modelo; média dos três modelos. Acaso: todas as divisões possíveis dos 6 desenhos em 3 + 3 (20 por modelo, 8.000 no total), usando também os pares do mesmo lado.
+- **"Mudou" = mesma direção nos três modelos E p < 0,05 (dois lados) no teste dos 8.000.** Fora disso: "não deu para ver diferença", que não é "não muda". Resultado por modelo é só descrição (com 3 + 3, o menor p possível é 0,10).
+- Geração refeita só por erro do motor, igual nos dois lados. Desenho que ler arquivos do usuário fica e é anotado.
+- Rodadas 1 a 6 não são refeitas nem alteradas por causa disso; no máximo, nota datada.
