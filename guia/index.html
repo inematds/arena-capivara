@@ -90,6 +90,10 @@
   .ex figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
   .ex figure img{width:100%;display:block}
   .ex figcaption{padding:12px 14px;font-size:.88rem;color:var(--mut);background:var(--card)}
+  .cmp{width:100%;border-collapse:collapse;margin:14px 0 0;background:var(--card);border:1px solid var(--line);font-size:.95rem}
+  .cmp th,.cmp td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .cmp thead th{color:var(--mut);font-size:.88rem}
+  @media(max-width:680px){.cmp thead{display:none}.cmp tr{display:block;border-bottom:1px solid var(--line);padding:10px 14px}.cmp th,.cmp td{display:block;border:0;padding:4px 0}.cmp td::before{content:attr(data-r);display:block;color:var(--mut);font-size:.88rem}}
   .phase{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
   .phase:last-child{border:none}
   .phase .tag{flex:0 0 92px;font-family:Sora;font-weight:800;color:var(--amb)}
@@ -149,6 +153,22 @@
 </div></section>
 
 <section id="rodada"><div class="wrap">
+  <span class="chip">Rodada 7 · 29/12/2026</span>
+  <h2>As suas regras mudam o desenho do Codex?</h2>
+  <p class="sub">Quem usa o Codex todo dia deixa nele regras, skills e plugins. Nas rodadas 1 a 6, esse pacote ia junto com o pedido, enquanto o Claude desenhava sem nada disso. Agora, três modelos GPT desenharam três vezes com as regras e três vezes com o Codex limpo. O limpo venceu em dois modelos e perdeu no outro: não deu para mostrar que as regras mudam o resultado.</p>
+  <div class="ex" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))">
+    <figure><img src="assets/regras-gpt-6-3-astra.jpg" alt="GPT-6.3 Astra: seis capivaras de bicicleta, três com as regras em cima e três com o Codex limpo embaixo" loading="lazy"><figcaption><b>GPT-6.3 Astra</b><br>Com as regras (em cima): 44 de 54 votos. Limpo (embaixo): 10 de 54.</figcaption></figure>
+    <figure><img src="assets/regras-gpt-6-2-sol.jpg" alt="GPT-6.2 Sol: seis capivaras de bicicleta, três com as regras em cima e três com o Codex limpo embaixo" loading="lazy"><figcaption><b>GPT-6.2 Sol</b><br>Com as regras (em cima): 15 de 54 votos. Limpo (embaixo): 39 de 54.</figcaption></figure>
+    <figure><img src="assets/regras-gpt-6-luna.jpg" alt="GPT-6 Luna: seis capivaras de bicicleta, três com as regras em cima e três com o Codex limpo embaixo" loading="lazy"><figcaption><b>GPT-6 Luna</b><br>Com as regras (em cima): 6 de 72 votos. Limpo (embaixo): 66 de 72.</figcaption></figure>
+  </div>
+  <h3 style="margin-top:28px">O que esta rodada tem de diferente</h3>
+  <table class="cmp"><thead><tr><th scope="col">Comparação</th><th scope="col">Rodadas 1 a 6</th><th scope="col">Rodada 7</th></tr></thead><tbody>
+    <tr><th scope="row">O que ela responde</th><td data-r="Rodadas 1 a 6">Qual modelo desenha melhor, e se o esforço e o idioma do pedido ajudam</td><td data-r="Rodada 7">Se as regras do usuário mudam o desenho, e quanto é sorte</td></tr>
+    <tr><th scope="row">O que o Codex recebe</th><td data-r="Rodadas 1 a 6">O pedido e as regras do usuário</td><td data-r="Rodada 7">Metade dos desenhos com as regras, metade limpo</td></tr>
+    <tr><th scope="row">Desenhos</th><td data-r="Rodadas 1 a 6">Um por modelo em cada condição</td><td data-r="Rodada 7">Três por modelo em cada condição</td></tr>
+    <tr><th scope="row">Quem enfrenta quem</th><td data-r="Rodadas 1 a 6">Modelos diferentes, no ranking</td><td data-r="Rodada 7">Só desenhos do mesmo modelo, sem ranking</td></tr>
+  </tbody></table>
+  <p class="sub" style="margin:18px 0 44px">A sorte pesou muito: entre dois desenhos do mesmo modelo, feitos do mesmo jeito, o preferido levou de 72% a 85% dos votos, em média. Além disso, em três dos nove desenhos com as regras, o Codex leu arquivos pessoais antes de desenhar. Com três desenhos de cada, o teste só enxerga efeitos grandes. Lição para o seu teste: rode os modelos sem as suas regras e faça pelo menos três tentativas com cada um. <a href="../resultados/#rodada7">Ver os 18 desenhos e os votos →</a></p>
   <span class="chip">Rodada 6 · 29/12/2026</span>
   <h2>Pedir em inglês melhora o desenho?</h2>
   <p class="sub">Repetimos a rodada 5 com o pedido em inglês: os mesmos seis modelos, no low e no high, e os mesmos juízes. Depois, cada desenho enfrentou o que o mesmo modelo fez em português. Deu 42 votos para o português e 38 para o inglês: no conjunto, não houve diferença clara. O GPT-6.2 Sol e o Claude Opus 5.6 foram melhor em inglês; o Claude Fable 5.2 e o GPT-6 Luna, em português.</p>
@@ -263,7 +283,7 @@
 
   <div class="step"><div class="b">5</div><div>
     <h3>Chame o juiz (e um segundo juiz)</h3>
-    <p>Os juízes estão em <code>modelos.json</code>, no campo <code>juizes</code>: hoje são quatro, dois do Claude e dois do GPT. Para usar outros juízes, cadastre um painel com o número da sua rodada (por exemplo, <code>"7"</code>) e deixe o da rodada 4 como está. Nenhum juiz vota no próprio desenho.</p>
+    <p>Os juízes estão em <code>modelos.json</code>, no campo <code>juizes</code>: hoje são quatro, dois do Claude e dois do GPT. Para usar outros juízes, cadastre um painel com o número da sua rodada (por exemplo, <code>"8"</code>) e deixe o da rodada 4 como está. Nenhum juiz vota no próprio desenho.</p>
 <pre><span class="k">python3 arena/julgar.py --paralelo 4</span></pre>
   </div></div>
 
@@ -272,13 +292,14 @@
 <pre><span class="k">python3 arena/ranking.py --tabela</span>  <span class="c"># tabela no terminal + resultados/ranking.json</span>
 <span class="k">python3 arena/galeria.py</span>          <span class="c"># resultados/index.html (+ en/ es/)</span>
 <span class="k">python3 -m http.server 8000</span>      <span class="c"># abra http://localhost:8000/resultados/</span></pre>
-    <p>Saiu modelo novo? Acrescente em <code>modelos.json</code> com <code>"rodada": 7</code> e rode os cinco passos de novo: a rodada nova ganha arquivos próprios e a antiga não muda.</p>
+    <p>Saiu modelo novo? Acrescente em <code>modelos.json</code> com <code>"rodada": 8</code> e rode os cinco passos de novo: a rodada nova ganha arquivos próprios e a antiga não muda.</p>
     <p>Quer comparar esforços? Ponha <code>"esforco": "low"</code> ou <code>"high"</code> em cada desenho e o número da rodada em <code>"fechadas"</code>: ela vira uma disputa separada, como a rodada 5, e não mexe nas outras. Por exemplo, o mesmo modelo com dois ids:</p>
-<pre>{"id": "meu-modelo-low",  "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · low",  "familia": "Anthropic", "rodada": 7, "esforco": "low"},
-{"id": "meu-modelo-high", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · high", "familia": "Anthropic", "rodada": 7, "esforco": "high"}
+<pre>{"id": "meu-modelo-low",  "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · low",  "familia": "Anthropic", "rodada": 8, "esforco": "low"},
+{"id": "meu-modelo-high", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · high", "familia": "Anthropic", "rodada": 8, "esforco": "high"}
 
-"fechadas": [5, 6, 7]</pre>
-    <p>Quer comparar idiomas? Escreva o pedido em <code>arena/prompt-en.txt</code> e ponha em cada desenho <code>"prompt": "en"</code> e, em <code>"anterior"</code>, o id do desenho feito em português. Depois do julgamento normal e antes do ranking, <code>python3 arena/julgar.py --rodada 7 --idioma</code> faz os confrontos entre os idiomas.</p>
+"fechadas": [5, 6, 7, 8]</pre>
+    <p>Quer comparar idiomas? Escreva o pedido em <code>arena/prompt-en.txt</code> e ponha em cada desenho <code>"prompt": "en"</code> e, em <code>"anterior"</code>, o id do desenho feito em português. Depois do julgamento normal e antes do ranking, <code>python3 arena/julgar.py --rodada 8 --idioma</code> faz os confrontos entre os idiomas.</p>
+    <p>Para rodar o Codex sem as suas regras, skills e plugins, ponha <code>"braco": "limpo"</code> no desenho (ele usa o login gravado em <code>auth.json</code>, na pasta do Codex). Para comparar os dois jeitos, como na rodada 7, cadastre vários desenhos com ids novos, metade com <code>"braco": "maquina"</code> e metade com <code>"braco": "limpo"</code>, numere cada um em <code>"amostra"</code> e ponha o número da rodada nova em <code>"fechadas"</code> e em <code>"mesmo_modelo"</code>.</p>
   </div></div>
 </div></section>
 
