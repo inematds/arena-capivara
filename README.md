@@ -11,7 +11,20 @@ Inspirado no benchmark do pelicano de bicicleta de Simon Willison.
 ## 📖 Guia e resultado
 
 - Guia (o que é, como rodar, como montar o seu benchmark): **https://inematds.github.io/arena-capivara/guia/**
-- Resultado das quatro rodadas (ranking, galeria, código de cada SVG): **https://inematds.github.io/arena-capivara/resultados/**
+- Resultado das cinco rodadas (ranking, galeria, código de cada SVG): **https://inematds.github.io/arena-capivara/resultados/**
+
+## Rodada 5 (29/12/2026): low contra high
+
+| Modelo | Low: posição e votos | High: posição e votos | Direto, low × high | Tempo, low e high |
+|---|---|---|---|---|
+| Claude Fable 5.2 | 6º, 32/54 | 1º, 54/54 | 0 × 6 | 16 s, 43 s |
+| Claude Opus 5.6 | 3º, 42/54 | 2º, 45/54 | 3 × 3 | 21 s, 27 s |
+| Claude Sonnet 5.6 | 5º, 47/72 | 4º, 55/72 | 3 × 5 | 8 s, 12 s |
+| GPT-6.3 Astra | 11º, 5/54 | 7º, 26/54 | 0 × 6 | 97 s, 147 s |
+| GPT-6.2 Sol | 9º, 16/54 | 8º, 18/54 | 3 × 3 | 26 s, 47 s |
+| GPT-6 Luna | 12º, 4/72 | 10º, 16/72 | 0 × 8 | 20 s, 44 s |
+
+Disputa separada, só com 12 desenhos novos: seis modelos, uma vez em cada esforço. No total de votos, o high ficou à frente nos seis; no confronto direto, o Opus 5.6 e o GPT-6.2 Sol empataram. Mesmos quatro juízes da rodada 4, sem ver o nome dos modelos, e nenhum votou em confronto com desenho do próprio modelo: por isso são 72 votos para o Sonnet e o Luna e 54 para os outros. É um desenho por esforço, então a diferença pode ser sorte. O pedido era o GPT-6.2 Luna, que não está disponível na assinatura; entrou o GPT-6 Luna. Os 360 votos, com motivo, estão em `resultados/painel-*-rodada5.jsonl`.
 
 ## Rodada 4 (28/12/2026): quatro juízes
 
@@ -91,9 +104,11 @@ python3 arena/galeria.py         # resultados/index.html (+ en/ es/)
 
 Os confrontos (`resultados/pares/`) não vão para o repositório; o `renderizar.py` recria.
 
-Modelo novo: acrescente em `arena/modelos.json` com `"rodada": 5` e rode os mesmos passos. Cada rodada tem os seus arquivos; as anteriores não mudam.
+Modelo novo: acrescente em `arena/modelos.json` com `"rodada": 6` e rode os mesmos passos. Cada rodada tem os seus arquivos; as anteriores não mudam.
 
-Os juízes estão em `modelos.json`, no campo `juizes`: hoje são quatro, dois do Claude e dois do GPT. Para usar outros juízes, cadastre um painel com o número da sua rodada (por exemplo, `"5"`) e deixe o da rodada 4 como está. Nenhum juiz vota no próprio desenho.
+Para comparar esforços, ponha `"esforco": "low"` ou `"high"` em cada desenho e o número da rodada em `"fechadas"`: ela vira uma disputa separada, como a rodada 5, e não mexe nas outras.
+
+Os juízes estão em `modelos.json`, no campo `juizes`: hoje são quatro, dois do Claude e dois do GPT. Para usar outros juízes, cadastre um painel com o número da sua rodada (por exemplo, `"6"`) e deixe o da rodada 4 como está. Nenhum juiz vota no próprio desenho.
 
 Projeto irmão, da mesma palestra: [Tríade Letal](https://inematds.github.io/triade-letal/guia/), quando um agente de IA pode vazar seus dados.
 

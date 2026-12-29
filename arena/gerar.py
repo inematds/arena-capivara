@@ -21,11 +21,11 @@ def gerar_um(comp, prompt, refazer):
     if meta_arq.exists() and not refazer:
         print(f"[pula] {comp['id']} (já existe)")
         return
-    print(f"[gera] {comp['id']} ({comp['motor']}:{comp['modelo']}) ...", flush=True)
+    print(f"[gera] {comp['id']} ({comp['motor']}:{comp['modelo']}, esforço {comp.get('esforco', 'padrão')}) ...", flush=True)
     inicio = time.time()
     erro, texto = None, ""
     try:
-        texto = rodar(comp, prompt)
+        texto = rodar(comp, prompt, **({"esforco": comp["esforco"]} if comp.get("esforco") else {}))
     except Exception as e:  # falha do motor ≠ "não soube desenhar"
         erro = str(e)
     svg = extrair_svg(texto)

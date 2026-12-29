@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Passo 2: SVG -> PNG (512px) e monta as imagens de confronto A|B para o juiz.
 
-Uso: python3 arena/renderizar.py
+Uso: python3 arena/renderizar.py               # todos
+     python3 arena/renderizar.py --rodada 5    # só quem disputa a rodada 5
 """
+import argparse
 import itertools
 import json
 import re
@@ -10,7 +12,7 @@ import re
 import cairosvg
 from PIL import Image, ImageDraw, ImageFont
 
-from comum import RES, competidores
+from comum import RES, competidores, da_rodada
 
 LADO = 512
 
@@ -62,8 +64,11 @@ def confronto(a, b):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--rodada", type=int)
+    a = ap.parse_args()
     validos = []
-    for c in competidores():
+    for c in da_rodada(a.rodada) if a.rodada else competidores():
         meta = RES / "respostas" / f"{c['id']}.json"
         if not meta.exists():
             continue

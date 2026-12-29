@@ -18,7 +18,7 @@ import json
 import random
 from collections import defaultdict
 
-from comum import RES, arquivo_rodada, competidores, painel
+from comum import RES, arquivo_rodada, competidores, da_rodada, do_juiz, painel
 
 
 def carregar(arq):
@@ -75,8 +75,9 @@ def resumo_painel(juizes, votos, linhas):
     """Placar de cada juiz, quanto eles concordam e se puxam para a própria empresa. Ninguém vota no próprio desenho."""
     fam = {l["id"]: l["familia"] for l in linhas}
     idx = {j: {(v["a"], v["b"]): v["vencedor"] for v in vs} for j, vs in votos.items()}
+    proprios = {j["id"]: do_juiz(j) for j in juizes}
     for l in linhas:
-        l["por_juiz"] = {j: None if j == l["id"] else [sum(v["vencedor"] == l["id"] for v in vs), sum(l["id"] in (v["a"], v["b"]) for v in vs)]
+        l["por_juiz"] = {j: None if l["id"] in proprios[j] else [sum(v["vencedor"] == l["id"] for v in vs), sum(l["id"] in (v["a"], v["b"]) for v in vs)]
                          for j, vs in votos.items()}
     acordo = {}
     for a, b in itertools.combinations(idx, 2):
@@ -91,7 +92,7 @@ def resumo_painel(juizes, votos, linhas):
 
 
 def calcular(rodada, tabela):
-    comps = [c for c in competidores() if c.get("rodada", 1) <= rodada]
+    comps = da_rodada(rodada)
     dentro = {c["id"] for c in comps}
     juizes = painel(rodada)
     votos = {j["id"]: carregar(arquivo_rodada(f"painel-{j['id']}", rodada, "jsonl")) for j in juizes}
@@ -115,6 +116,7 @@ def calcular(rodada, tabela):
             "vitorias": vit[c["id"]], "confrontos": tot[c["id"]],
             "taxa": round(vit[c["id"]] / tot[c["id"]], 3) if tot[c["id"]] else 0.0,
             "elo": round(notas.get(c["id"], 0)) if c["id"] in notas else None,
+            **({"esforco": c["esforco"]} if c.get("esforco") else {}),
         })
     linhas.sort(key=lambda x: (x["valido"], x["taxa"], x["elo"] or 0), reverse=True)
     for i, l in enumerate(linhas, 1):
@@ -136,6 +138,13 @@ def calcular(rodada, tabela):
         resumo["concordancia_novos"] = concordancia(jogos, [j for j in segundo if {j["a"], j["b"]} & novos])
     if juizes:
         resumo.update(resumo_painel(juizes, votos, linhas))
+    niveis = defaultdict(dict)  # o mesmo modelo em esforços diferentes: placar direto entre os desenhos dele
+    for l in linhas:
+        if l.get("esforco"):
+            niveis[l["modelo"]][l["esforco"]] = l["id"]
+    if niveis:
+        resumo["esforcos"] = {m: {"ids": ids, "votos": {e: sum(j["vencedor"] == i for j in jogos if {j["a"], j["b"]} <= set(ids.values()))
+                                                        for e, i in ids.items()}} for m, ids in niveis.items()}
     arquivo_rodada("ranking", rodada, "json").write_text(json.dumps(resumo, ensure_ascii=False, indent=2))
     if tabela:
         print(f"\n== rodada {rodada} ==")

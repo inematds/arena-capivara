@@ -11,7 +11,20 @@ Inspired by Simon Willison's pelican-riding-a-bicycle benchmark.
 ## 📖 Guide and results
 
 - Guide (what it is, how to run it, how to build your own benchmark): **https://inematds.github.io/arena-capivara/guia/en/**
-- Results of all four rounds (ranking, gallery, code for each SVG): **https://inematds.github.io/arena-capivara/resultados/en/**
+- Results of all five rounds (ranking, gallery, code for each SVG): **https://inematds.github.io/arena-capivara/resultados/en/**
+
+## Round 5 (December 29, 2026): low vs. high
+
+| Model | Low: rank and votes | High: rank and votes | Head-to-head, low × high | Time, low and high |
+|---|---|---|---|---|
+| Claude Fable 5.2 | 6th, 32/54 | 1st, 54/54 | 0 × 6 | 16 s, 43 s |
+| Claude Opus 5.6 | 3rd, 42/54 | 2nd, 45/54 | 3 × 3 | 21 s, 27 s |
+| Claude Sonnet 5.6 | 5th, 47/72 | 4th, 55/72 | 3 × 5 | 8 s, 12 s |
+| GPT-6.3 Astra | 11th, 5/54 | 7th, 26/54 | 0 × 6 | 97 s, 147 s |
+| GPT-6.2 Sol | 9th, 16/54 | 8th, 18/54 | 3 × 3 | 26 s, 47 s |
+| GPT-6 Luna | 12th, 4/72 | 10th, 16/72 | 0 × 8 | 20 s, 44 s |
+
+A separate contest with only 12 new drawings: six models, once at each effort level. In total votes, high came out ahead for all six; head-to-head, Opus 5.6 and GPT-6.2 Sol tied. Same four judges as in Round 4, without seeing the model names, and none voted on a matchup involving a drawing by its own model: that's why there are 72 votes for Sonnet and Luna and 54 for the others. There's only one drawing per effort level, so the difference could be luck. The request was for GPT-6.2 Luna, which isn't available on the subscription; GPT-6 Luna took its place. All 360 votes, with reasons, are in `resultados/painel-*-rodada5.jsonl`.
 
 ## Round 4 (December 28, 2026): four judges
 
@@ -91,9 +104,11 @@ python3 arena/galeria.py         # resultados/index.html (+ en/ es/)
 
 The matchup images (`resultados/pares/`) are not in the repository; `renderizar.py` recreates them.
 
-New model: add it to `arena/modelos.json` with `"rodada": 5` and run the same steps. Each round has its own files; previous ones don't change.
+New model: add it to `arena/modelos.json` with `"rodada": 6` and run the same steps. Each round has its own files; previous ones don't change.
 
-The judges are listed in `modelos.json`, in the `juizes` field: today there are four, two from Claude and two from GPT. To use other judges, register a panel with your round number (for example, `"5"`) and leave the round 4 one as it is. No judge votes on its own drawing.
+To compare effort levels, put `"esforco": "low"` or `"high"` on each drawing and the round number in `"fechadas"`: it becomes a separate contest, like Round 5, and doesn't affect the others.
+
+The judges are listed in `modelos.json`, in the `juizes` field: today there are four, two from Claude and two from GPT. To use other judges, register a panel with your round number (for example, `"6"`) and leave the round 4 one as it is. No judge votes on its own drawing.
 
 Sister project from the same talk: [Lethal Trifecta](https://inematds.github.io/triade-letal/guia/en/), when an AI agent can leak your data.
 

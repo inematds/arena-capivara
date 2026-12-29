@@ -1,0 +1,15 @@
+{
+  "id": "gpt-6-2-sol-low",
+  "motor": "codex",
+  "modelo": "gpt-6.2-sol",
+  "rotulo": "GPT-6.2 Sol · low",
+  "familia": "OpenAI",
+  "rodada": 5,
+  "esforco": "low",
+  "segundos": 25.5,
+  "tem_svg": true,
+  "erro": null,
+  "bytes_svg": 2175,
+  "data": "2026-12-29T01:16:25",
+  "renderizou": true
+}

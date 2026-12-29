@@ -148,6 +148,13 @@
 </div></section>
 
 <section id="rodada"><div class="wrap">
+  <span class="chip">Ronda 5 · 29/12/2026</span>
+  <h2>Low contra high: ¿pensar más ayuda a dibujar?</h2>
+  <p class="sub">Seis modelos volvieron a dibujar, una vez con el esfuerzo bajo (low) y otra con el alto (high). Es una competencia aparte, solo con esos 12 dibujos. Claude Fable 5.2 en high ganó los 54 votos que recibió; en low, ganó 32 de 54. En el total de votos, high quedó adelante en los seis modelos. En el enfrentamiento directo, la ventaja fue clara en Fable 5.2, GPT-6.3 Astra y GPT-6 Luna, pequeña en Claude Sonnet 5.6, y hubo empate en Claude Opus 5.6 y GPT-6.2 Sol.</p>
+  <div class="ex" style="grid-template-columns:1fr">
+    <figure><img src="../assets/duelo-rodada5.jpg" alt="Claude Fable 5.2 en low a la izquierda y en high a la derecha" loading="lazy"><figcaption>A la izquierda, Fable 5.2 en low; a la derecha, en high. High ganó los 6 votos. <a href="../../resultados/es/#rodada5">Ver los 12 dibujos y los votos →</a></figcaption></figure>
+  </div>
+  <p class="sub" style="margin:18px 0 44px">Los jueces y la pregunta son los de la ronda 4, y ningún juez votó en un enfrentamiento con un dibujo de su propio modelo. Es un solo dibujo por esfuerzo, así que la diferencia puede ser suerte. Lección para tu prueba: antes de pagar por el esfuerzo alto, compara los dos en tu tarea.</p>
   <span class="chip">Ronda 4 · 28/12/2026</span>
   <h2>Cuatro jueces: Fable 5.1 y Opus 5.6 empatados en la cima</h2>
   <p class="sub">Los jueces ahora son Claude Fable 5.2, GPT-6.3 Astra, Claude Opus 5.6 y GPT-6.2 Sol. Claude Fable 5.1 ganó 179 de 184 votos y Claude Opus 5.6, 133 de 138. Los tres jueces que votaron sobre ambos los pusieron por delante de todos los demás; Opus 5.6, que no votó por su propio dibujo, puso a Fable 5.1 en 1.º lugar. Es un empate técnico: contando solo los tres jueces que votaron sobre ambos y los mismos adversarios, cada uno ganó 130 de 132. El orden surge del porcentaje total. GPT-6.2 Sol, 1.º de la ronda 3 para el juez principal, cayó al 12.º lugar. Cambiaron los jueces y también la pregunta, que ahora se fija primero en si el animal es realmente un capibara.</p>
@@ -248,7 +255,7 @@
 
   <div class="step"><div class="b">5</div><div>
     <h3>Llama al juez (y a un segundo juez)</h3>
-    <p>Los jueces están en <code>modelos.json</code>, en el campo <code>juizes</code>: hoy son cuatro, dos de Claude y dos de GPT. Para usar otros jueces, registra un panel con el número de tu ronda (por ejemplo, <code>"5"</code>) y deja el de la ronda 4 como está. Ningún juez vota por su propio dibujo.</p>
+    <p>Los jueces están en <code>modelos.json</code>, en el campo <code>juizes</code>: hoy son cuatro, dos de Claude y dos de GPT. Para usar otros jueces, registra un panel con el número de tu ronda (por ejemplo, <code>"6"</code>) y deja el de la ronda 4 como está. Ningún juez vota por su propio dibujo.</p>
 <pre><span class="k">python3 arena/julgar.py --paralelo 4</span></pre>
   </div></div>
 
@@ -257,7 +264,8 @@
 <pre><span class="k">python3 arena/ranking.py --tabela</span>  <span class="c"># tabla en la terminal + resultados/ranking.json</span>
 <span class="k">python3 arena/galeria.py</span>          <span class="c"># resultados/index.html (+ en/ es/)</span>
 <span class="k">python3 -m http.server 8000</span>      <span class="c"># abre http://localhost:8000/resultados/</span></pre>
-    <p>¿Salió un modelo nuevo? Agrégalo en <code>modelos.json</code> con <code>"rodada": 5</code> y vuelve a ejecutar los cinco pasos: la ronda nueva tiene sus propios archivos y la anterior no cambia.</p>
+    <p>¿Salió un modelo nuevo? Agrégalo en <code>modelos.json</code> con <code>"rodada": 6</code> y vuelve a ejecutar los cinco pasos: la ronda nueva tiene sus propios archivos y la anterior no cambia.</p>
+    <p>¿Quieres comparar esfuerzos? Pon <code>"esforco": "low"</code> o <code>"high"</code> en cada dibujo y el número de la ronda en <code>"fechadas"</code>: así se convierte en una competencia aparte, como la ronda 5, y no afecta a las demás.</p>
   </div></div>
 </div></section>
 
@@ -283,6 +291,7 @@
   <div class="phase"><div class="tag">Hecho</div><div class="d"><strong>Ronda 2 · 27/12/2026</strong><span>Entró Claude Opus 5.6, y los 342 enfrentamientos se juzgaron a ciegas.</span></div></div>
   <div class="phase"><div class="tag">Hecho</div><div class="d"><strong>Ronda 3 · 27/12/2026</strong><span>Entraron GPT-6.2 Sol, GPT-6.3 Astra y Claude Fable 5.2, con dos jueces en los 462 enfrentamientos.</span></div></div>
   <div class="phase"><div class="tag">Hecho</div><div class="d"><strong>Ronda 4 · 28/12/2026</strong><span>Cuatro jueces, 25 dibujos y 2.208 votos. Se sumaron Claude Sonnet 5.6, Claude Haiku 5.5 y GPT-6.2 Astra.</span></div></div>
+  <div class="phase"><div class="tag">Hecho</div><div class="d"><strong>Ronda 5 · 29/12/2026</strong><span>Seis modelos en low y en high: 12 dibujos nuevos y 360 votos, en una competencia aparte.</span></div></div>
   <div class="phase"><div class="tag">Siguiente</div><div class="d"><strong>Tres intentos por modelo</strong><span>Para distinguir un buen modelo de un dibujo afortunado.</span></div></div>
   <div class="phase"><div class="tag">Idea</div><div class="d"><strong>Rondas de la comunidad</strong><span>Cada persona ejecuta la prueba con su computadora y los modelos que tiene; el ranking reúne las rondas.</span></div></div>
   <div class="phase"><div class="tag">Hermano</div><div class="d"><strong>Tríada Letal</strong><span>De la misma presentación: cuándo un agente de IA puede filtrar tus datos. <a href="https://inematds.github.io/triade-letal/guia/es/" target="_blank" rel="noopener">Ver la lista de verificación</a></span></div></div>

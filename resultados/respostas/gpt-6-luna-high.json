@@ -1,0 +1,15 @@
+{
+  "id": "gpt-6-luna-high",
+  "motor": "codex",
+  "modelo": "gpt-6-luna",
+  "rotulo": "GPT-6 Luna · high",
+  "familia": "OpenAI",
+  "rodada": 5,
+  "esforco": "high",
+  "segundos": 44.4,
+  "tem_svg": true,
+  "erro": null,
+  "bytes_svg": 3986,
+  "data": "2026-12-29T01:17:09",
+  "renderizou": true
+}

@@ -22,7 +22,7 @@ import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from comum import RES, arquivo_rodada, competidores, painel, rodar_claude, rodar_codex, ultima_rodada
+from comum import RES, arquivo_rodada, da_rodada, do_juiz, painel, rodar_claude, rodar_codex, ultima_rodada
 
 PERGUNTA = """A imagem mostra dois desenhos lado a lado, marcados A (esquerda) e B (direita).
 Os dois tentam ilustrar "uma capivara andando de bicicleta".
@@ -91,7 +91,7 @@ def julgar(par, juiz, modelo, saida, pergunta=PERGUNTA, esforco=None):
 
 def julgar_painel(a):
     """Cada juiz do painel julga todos os confrontos, menos os do próprio desenho. Um arquivo por juiz."""
-    dentro = {c["id"] for c in competidores() if c.get("rodada", 1) <= a.rodada}
+    dentro = {c["id"] for c in da_rodada(a.rodada)}
     for j in painel(a.rodada):
         if a.painel not in ("todos", j["id"]):
             continue
@@ -100,7 +100,7 @@ def julgar_painel(a):
         if saida.exists():
             feitos = {f"{r['a']}__{r['b']}" for r in map(json.loads, saida.read_text().splitlines()) if r["vencedor"]}
         pares = [p for p in sorted((RES / "pares").glob("*.png")) if set(p.stem.split("__")) <= dentro
-                 and j["id"] not in p.stem.split("__") and p.stem not in feitos]
+                 and not do_juiz(j) & set(p.stem.split("__")) and p.stem not in feitos]
         random.Random(42).shuffle(pares)
         if a.amostra:
             pares = pares[:a.amostra]
@@ -127,7 +127,7 @@ def main():
         return julgar_painel(a)
     modelo = a.modelo or ("claude-sonnet-5-5" if a.juiz == "claude" else "gpt-6-luna")
     saida = arquivo_rodada("julgamentos" if a.juiz == "claude" else f"julgamentos-{a.juiz}", a.rodada, "jsonl")
-    dentro = {c["id"] for c in competidores() if c.get("rodada", 1) <= a.rodada}
+    dentro = {c["id"] for c in da_rodada(a.rodada)}
     nome = "julgamentos" if a.juiz == "claude" else f"julgamentos-{a.juiz}"
     antiga = arquivo_rodada(nome, a.rodada - 1, "jsonl")
     if a.rodada > 1 and not saida.exists() and antiga.exists():

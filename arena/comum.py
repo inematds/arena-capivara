@@ -20,6 +20,19 @@ def competidores(filtro=None):
     return dados
 
 
+def da_rodada(rodada):
+    """Quem disputa a rodada. Rodada fechada ("fechadas" em modelos.json): só os desenhos dela, e eles não entram nas outras."""
+    fechadas = json.loads((ARENA / "modelos.json").read_text()).get("fechadas", [])
+    if rodada in fechadas:
+        return [c for c in competidores() if c.get("rodada", 1) == rodada]
+    return [c for c in competidores() if c.get("rodada", 1) <= rodada and c.get("rodada", 1) not in fechadas]
+
+
+def do_juiz(juiz):
+    """Os desenhos feitos pelo modelo do próprio juiz, em qualquer esforço: neles ele não vota."""
+    return {c["id"] for c in competidores() if c["modelo"] == juiz["modelo"]}
+
+
 def painel(rodada):
     """Os juízes do painel desta rodada. Sem painel próprio, vale o último cadastrado; as rodadas 1 a 3 não têm."""
     todos = json.loads((ARENA / "modelos.json").read_text()).get("juizes", {})

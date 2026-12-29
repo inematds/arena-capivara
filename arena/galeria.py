@@ -136,6 +136,7 @@ blockquote{margin:12px 0;padding:10px 16px;border-left:3px solid var(--amb);back
 .rodada{border-top:1px solid var(--line);margin-top:20px;padding-top:28px}.novo td{background:color-mix(in srgb,var(--amb) 14%,transparent)}
 .nota{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--amb);border-radius:10px;padding:12px 16px}
 footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--mut);font-size:14px}
+.nivs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}.niv{display:grid;grid-template-columns:1fr 1fr}.niv .info{font-size:14px}
 @media(max-width:720px){.podio{grid-template-columns:1fr}.hide-m{display:none}nav .sec{display:none}nav .wrap{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:8px;row-gap:4px;gap:8px;font-size:14px}nav .sp{flex-basis:100%;height:0}}
 """
 
@@ -190,7 +191,7 @@ def bloco(lg, dados, data, outubro=None):
             continue
         if r["valido"]:
             linhas.append(
-                f"<tr{' class=novo' if r['id'] in novos else ''}><td><b>{r['posicao']}</b></td><td><img src='{img(r)}' alt='' loading='lazy'></td>"
+                f"<tr{' class=novo' if r['id'] in novos and not dados.get('esforcos') else ''}><td><b>{r['posicao']}</b></td><td><img src='{img(r)}' alt='' loading='lazy'></td>"
                 f"<td><b>{html.escape(r['rotulo'])}</b><br><code class='mut'>{html.escape(r['modelo'])}</code></td>"
                 f"<td>{fam(r)}</td><td>{r['vitorias']}/{r['confrontos']}</td>"
                 + (f"<td>{r['vitorias_2o_juiz']}/{r['confrontos']}</td>" if dois else "")
@@ -215,6 +216,20 @@ def bloco(lg, dados, data, outubro=None):
                  + "".join(f"<blockquote><b>{html.escape(n)} → {lado}:</b> {html.escape(m)}{t['motivo_nota']}</blockquote>" for n, lado, m in dados.get("duelo_motivos", []))
                  + "</section>")
 
+    niveis = ""
+    if dados.get("esforcos"):  # o mesmo modelo em esforços diferentes, lado a lado
+        por_id = {r["id"]: r for r in rk}
+        ordem = ["low", "medium", "high", "xhigh", "max", "ultra"]
+        cartoes = ""
+        for d in sorted(dados["esforcos"].values(), key=lambda d: min(por_id[i]["posicao"] or 99 for i in d["ids"].values())):
+            figs = "".join(
+                f"<div><img src='{img(por_id[i])}' alt='{html.escape(por_id[i]['rotulo'])}' loading='lazy'><div class='info'><b>{e}</b> · "
+                f"{por_id[i]['posicao']}º · {pct(por_id[i]['taxa'])}<br><span class='mut'>{tx['direto'].format(v=d['votos'][e], t=sum(d['votos'].values()))}"
+                f" · {por_id[i]['segundos']}{t['seg']}</span></div></div>" for e, i in sorted(d["ids"].items(), key=lambda x: ordem.index(x[0])) if por_id[i]["valido"])
+            nome = por_id[next(iter(d["ids"].values()))]["rotulo"].split(" · ")[0]
+            cartoes += f"<div class='card'><div class='info nm'>{html.escape(nome)}</div><div class='niv'>{figs}</div></div>"
+        niveis = f"<section><h2>{tx['niveis']}</h2><p class='mut'>{tx['niveis_txt']}</p><div class='nivs'>{cartoes}</div></section>"
+
     local = ""
     locs = [r for r in validos if r["familia"] == "Local"]
     nuvs = [r for r in validos if r["familia"] != "Local"]
@@ -235,7 +250,7 @@ def bloco(lg, dados, data, outubro=None):
         cols = cols.replace(cab_v, f"<th>{t['cols'][4]} · {dados['juiz'].split(':', 1)[1]}</th><th>{t['cols'][4]} · {dados['segundo_juiz'].split(':', 1)[1]}</th>")
     return f"""<div class="rodada" id="rodada{rod}">{cab}
 <section><h2>{t['podio']}</h2><div class="podio">{podio}</div></section>
-{duelo if rod > 1 else ''}<section><h2>{t['ranking']}</h2><div class="tblw"><table class="tbl"><thead><tr>{cols}</tr></thead>
+{niveis}{duelo if rod > 1 else ''}<section><h2>{t['ranking']}</h2><div class="tblw"><table class="tbl"><thead><tr>{cols}</tr></thead>
 <tbody>{''.join(linhas)}</tbody></table></div></section>
 <section><h2>{t['como']}</h2><ul class="como">{''.join(f'<li>{i}</li>' for i in itens)}</ul></section>
 {local}{duelo if rod == 1 else ''}</div>"""
@@ -250,9 +265,12 @@ def pagina(lg, rodadas, prompt, outubro):
     """rodadas: [(dados, data)], da mais nova para a mais antiga."""
     t = TXT[lg]
     pre = "" if lg == "pt" else "../"
-    rk = rodadas[0][0]["ranking"]
+    # número de modelos e galeria vêm da última rodada aberta; as fechadas (mesmos modelos, outro esforço) entram no fim da galeria
+    aberta = next(d for d, _ in rodadas if not d.get("esforcos"))
+    rk = aberta["ranking"]
     validos = [r for r in rk if r["valido"]]
     n = len([r for r in rk if r["rodou"]])
+    fechados = [{**r, "rod": d["rodada"]} for d, _ in rodadas if d.get("esforcos") for r in d["ranking"] if r["valido"]]
     blocos = "".join(bloco(lg, d, dt, outubro) for d, dt in rodadas)
 
     def img(r):
@@ -260,9 +278,10 @@ def pagina(lg, rodadas, prompt, outubro):
 
     gal = "".join(
         f"<div class='card'><img src='{img(r)}' alt='{html.escape(r['rotulo'])}' loading='lazy'><div class='info'>"
-        f"<b>{r['posicao']}º</b> {html.escape(r['rotulo'])}<br>"
+        f"<b>{r['posicao']}º</b> {html.escape(r['rotulo'])}"
+        + (f" <span class='tag'>{RODADAS[lg]['chip'].split(' · ')[0].format(n=r['rod'])}</span>" if r.get("rod") else "") + "<br>"
         f"<a href='{pre}svgs/{r['id']}.svg'>{t['svg']}</a> · <a href='{pre}respostas/{r['id']}.txt'>{t['resposta']}</a></div></div>"
-        for r in validos)
+        for r in validos + fechados)
 
     langs = "".join(f"<a href='{(pre + ('' if l == 'pt' else l + '/')) or './'}' class='{'on' if l == lg else ''}'>{l.upper()}</a>"
                     for l in ("pt", "en", "es"))

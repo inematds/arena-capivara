@@ -1,0 +1,15 @@
+{
+  "id": "claude-fable-5-2-low",
+  "motor": "claude",
+  "modelo": "claude-fable-5-2",
+  "rotulo": "Claude Fable 5.2 · low",
+  "familia": "Anthropic",
+  "rodada": 5,
+  "esforco": "low",
+  "segundos": 15.9,
+  "tem_svg": true,
+  "erro": null,
+  "bytes_svg": 3087,
+  "data": "2026-12-29T01:15:59",
+  "renderizou": true
+}

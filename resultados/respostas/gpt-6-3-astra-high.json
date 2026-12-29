@@ -1,0 +1,15 @@
+{
+  "id": "gpt-6-3-astra-high",
+  "motor": "codex",
+  "modelo": "gpt-6.3-astra",
+  "rotulo": "GPT-6.3 Astra · high",
+  "familia": "OpenAI",
+  "rodada": 5,
+  "esforco": "high",
+  "segundos": 147.3,
+  "tem_svg": true,
+  "erro": null,
+  "bytes_svg": 14230,
+  "data": "2026-12-29T01:18:22",
+  "renderizou": true
+}
