@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">Capivara andando de bicicleta</title>
+  <desc id="desc">Uma capivara sorridente pedala uma bicicleta azul sob o sol.</desc>
+
+  <rect width="640" height="420" rx="24" fill="#e9f7f1"/>
+  <circle cx="520" cy="82" r="38" fill="#facc15"/>
+  <path d="M0 330 Q150 300 300 326 T640 316 V420 H0Z" fill="#b8dfc5"/>
+  <path d="M0 365 Q160 340 320 365 T640 352" fill="none" stroke="#8ec9a1" stroke-width="5"/>
+
+  <!-- rodas -->
+  <g fill="none" stroke="#273746" stroke-width="7">
+    <circle cx="190" cy="300" r="68"/>
+    <circle cx="440" cy="300" r="68"/>
+  </g>
+  <g fill="none" stroke="#79a9dc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M190 300 L270 218 L330 300 L190 300"/>
+    <path d="M270 218 L390 218 L440 300 L330 300"/>
+    <path d="M390 218 L440 300"/>
+    <path d="M270 218 L252 203"/>
+    <path d="M390 218 L405 199"/>
+    <path d="M236 203 L269 203"/>
+    <path d="M398 198 L425 198"/>
+  </g>
+  <circle cx="330" cy="300" r="11" fill="#facc15" stroke="#273746" stroke-width="4"/>
+  <path d="M330 300 L304 278 M330 300 L350 318" stroke="#273746" stroke-width="5" stroke-linecap="round"/>
+  <path d="M304 278 L292 283 M350 318 L362 312" stroke="#273746" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- capivara -->
+  <g stroke="#704a31" stroke-width="4" stroke-linejoin="round">
+    <path d="M270 175
+      C272 142 300 119 341 119
+      C369 119 389 132 400 154
+      L421 161
+      C432 164 438 173 434 181
+      C430 189 416 190 401 186
+      C395 209 378 225 351 230
+      L345 257
+      L315 257
+      L319 226
+      C294 221 276 202 270 175Z"
+      fill="#b77b4f"/>
+    <path d="M291 133 C282 119 286 106 301 105 C315 111 317 124 312 136Z" fill="#9a623f"/>
+    <path d="M296 127 C293 119 296 114 302 114 C308 118 307 124 304 130Z" fill="#e8ad89" stroke="none"/>
+    <path d="M355 126 C354 111 362 102 375 107 C384 117 380 128 374 135Z" fill="#9a623f"/>
+    <path d="M364 124 C363 117 367 113 372 116 C376 121 373 126 370 129Z" fill="#e8ad89" stroke="none"/>
+    <ellipse cx="392" cy="166" rx="5" ry="4" fill="#273746" stroke="none"/>
+    <path d="M428 178 Q420 183 410 178" fill="none" stroke="#704a31" stroke-width="3"/>
+    <path d="M322 225 L330 248 M377 222 L370 248" fill="none" stroke="#704a31" stroke-width="12" stroke-linecap="round"/>
+    <path d="M315 257 L339 257 M359 257 L380 257" fill="none" stroke="#704a31" stroke-width="7" stroke-linecap="round"/>
+    <path d="M333 149 Q351 140 369 149" fill="none" stroke="#d89a6a" stroke-width="4"/>
+  </g>
+
+  <!-- braços no guidão -->
+  <path d="M295 185 Q281 194 270 218 M377 184 Q387 194 390 218"
+        fill="none" stroke="#b77b4f" stroke-width="15" stroke-linecap="round"/>
+  <path d="M270 218 L254 204 M390 218 L405 199"
+        fill="none" stroke="#b77b4f" stroke-width="12" stroke-linecap="round"/>
+
+  <!-- bandana -->
+  <path d="M283 151 Q326 129 378 149 L383 160 Q333 143 287 164Z" fill="#f28c72" stroke="#704a31" stroke-width="3"/>
+  <path d="M376 150 L393 143 L387 160Z" fill="#f28c72" stroke="#704a31" stroke-width="3"/>
+
+  <!-- movimento -->
+  <path d="M96 220 l-19 0 M104 239 l-28 0 M493 223 l22 0" stroke="#79a9dc" stroke-width="5" stroke-linecap="round"/>
+</svg>

@@ -11,7 +11,17 @@ Inspired by Simon Willison's pelican-riding-a-bicycle benchmark.
 ## 📖 Guide and results
 
 - Guide (what it is, how to run it, how to build your own benchmark): **https://inematds.github.io/arena-capivara/guia/en/**
-- Results of all six rounds (ranking, gallery, code for each SVG): **https://inematds.github.io/arena-capivara/resultados/en/**
+- Results of all seven rounds (ranking, gallery, code for each SVG): **https://inematds.github.io/arena-capivara/resultados/en/**
+
+## Round 7 (December 29, 2026): Codex with and without the user's rules
+
+| Model, at high | With the rules | Clean |
+|---|---|---|
+| GPT-6.3 Astra | 44/54 | 10/54 |
+| GPT-6.2 Sol | 15/54 | 39/54 |
+| GPT-6 Luna | 6/72 | 66/72 |
+
+In rounds 1 to 6, Claude drew without personal settings, but Codex also received the rules (`AGENTS.md`), the skills and the plugins of whoever runs the arena. Here, each model made three drawings each way, and they only faced each other within the same model. **No consistent effect could be seen:** without the rules, Luna and Sol did better and Astra did worse. By the criterion recorded before generating, this does not count as a change (p = 0.36). It also does not prove that the rules don't matter: with three drawings each way, the test can only detect large effects. Three of the nine drawings with the rules read personal instruction files before drawing, and one of them saw its own drawing and fixed it. The earlier tables remain as they were published. The 300 votes, with reasons, are in `resultados/painel-*-rodada7.jsonl`.
 
 ## Round 6 (December 29, 2026): the same test, with the prompt in English
 
@@ -117,20 +127,22 @@ python3 arena/galeria.py         # resultados/index.html (+ en/ es/)
 
 The matchup images (`resultados/pares/`) are not in the repository; `renderizar.py` recreates them.
 
-New model: add it to `arena/modelos.json` with `"rodada": 7` and run the same steps. Each round has its own files; previous ones don't change.
+New model: add it to `arena/modelos.json` with `"rodada": 8` and run the same steps. Each round has its own files; previous ones don't change.
 
 To compare effort levels, put `"esforco": "low"` or `"high"` on each drawing and the round number in `"fechadas"`: it becomes a separate contest, like Round 5, and doesn't affect the others. For example, the same model with two IDs:
 
 ```
-{"id": "meu-modelo-low",  "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · low",  "familia": "Anthropic", "rodada": 7, "esforco": "low"},
-{"id": "meu-modelo-high", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · high", "familia": "Anthropic", "rodada": 7, "esforco": "high"}
+{"id": "meu-modelo-low",  "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · low",  "familia": "Anthropic", "rodada": 8, "esforco": "low"},
+{"id": "meu-modelo-high", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · high", "familia": "Anthropic", "rodada": 8, "esforco": "high"}
 
-"fechadas": [5, 6, 7]
+"fechadas": [5, 6, 7, 8]
 ```
 
-To compare languages, write the prompt in `arena/prompt-en.txt` and give each drawing `"prompt": "en"` and, in `"anterior"`, the id of the drawing made in Portuguese. After the normal judging and before the ranking, `python3 arena/julgar.py --rodada 7 --idioma` runs the matchups between languages.
+To compare languages, write the prompt in `arena/prompt-en.txt` and give each drawing `"prompt": "en"` and, in `"anterior"`, the id of the drawing made in Portuguese. After the normal judging and before the ranking, `python3 arena/julgar.py --rodada 8 --idioma` runs the matchups between languages.
 
-The judges are listed in `modelos.json`, in the `juizes` field: today there are four, two from Claude and two from GPT. To use other judges, register a panel with your round number (for example, `"7"`) and leave the round 4 one as it is. No judge votes on its own drawing.
+To run Codex without your rules, skills and plugins, put `"braco": "limpo"` in the drawing. To compare the two ways, as in round 7, make several drawings with `"braco": "maquina"` and `"braco": "limpo"`, number each one in `"amostra"` and put the round number in `"fechadas"` and in `"mesmo_modelo"`.
+
+The judges are listed in `modelos.json`, in the `juizes` field: today there are four, two from Claude and two from GPT. To use other judges, register a panel with your round number (for example, `"8"`) and leave the round 4 one as it is. No judge votes on its own drawing.
 
 Sister project from the same talk: [Lethal Trifecta](https://inematds.github.io/triade-letal/guia/en/), when an AI agent can leak your data.
 

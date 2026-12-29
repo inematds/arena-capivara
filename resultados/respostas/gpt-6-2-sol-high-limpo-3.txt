@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" role="img" aria-labelledby="titulo">
+  <title id="titulo">Capivara andando de bicicleta</title>
+  <defs>
+    <linearGradient id="ceu" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ceebe5"/>
+      <stop offset="1" stop-color="#fcf1d7"/>
+    </linearGradient>
+    <linearGradient id="pelo" x2=".2" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#d9a069"/>
+      <stop offset="1" stop-color="#b67749"/>
+    </linearGradient>
+    <g id="roda">
+      <circle r="75" fill="none" stroke="#293d3b" stroke-width="10"/>
+      <circle r="67" fill="none" stroke="#f6e8c9" stroke-width="3"/>
+      <path d="M0-65V65M-65 0H65M-46-46l92 92M46-46l-92 92" fill="none" stroke="#6b8179" stroke-width="1.6"/>
+      <circle r="6" fill="#e8b865" stroke="#293d3b" stroke-width="3"/>
+    </g>
+  </defs>
+
+  <rect width="640" height="440" fill="url(#ceu)"/>
+  <circle cx="506" cy="92" r="39" fill="#f7c978"/>
+  <path d="M0 262Q85 211 183 249T362 254T519 221Q582 204 640 222V440H0Z" fill="#bbd7b0"/>
+  <path d="M0 288Q112 261 217 284T414 285T640 263V440H0Z" fill="#d6dfb8"/>
+  <path d="M0 370Q164 363 324 374T640 365V440H0Z" fill="#f0d6a8"/>
+  <path d="M31 386h44m485-3h42M92 421h54m327-2h56" fill="none" stroke="#dab989" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="321" cy="402" rx="257" ry="9" fill="#805e43" opacity=".16"/>
+
+  <g fill="none" stroke="#719989" stroke-width="3" stroke-linecap="round">
+    <path d="M62 177h64m-85 19h63m-45 19h42"/>
+  </g>
+
+  <use href="#roda" x="151" y="321"/>
+  <use href="#roda" x="489" y="321"/>
+
+  <path d="M150 314l136-9a16 16 0 0 1 1 32l-137-9a7 7 0 0 1 0-14Z" fill="#eeddb7" stroke="#40534d" stroke-width="3"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M151 321l92-88 44 88H151m92-88 169-13 20 38-145 63m125-101 77 101M243 233l-11-24" stroke="#294943" stroke-width="12"/>
+    <path d="M151 321l92-88 44 88H151m92-88 169-13 20 38-145 63m125-101 77 101" stroke="#3d8f7f" stroke-width="6"/>
+    <path d="M412 220l-13-25q-9-17 12-18h22" stroke="#294943" stroke-width="8"/>
+    <path d="M417 177h17M208 210h47" stroke="#44352f" stroke-width="9"/>
+  </g>
+  <circle cx="287" cy="321" r="15" fill="#f2c878" stroke="#294943" stroke-width="4"/>
+  <path d="m287 321 24-21m-9 0h22" fill="none" stroke="#294943" stroke-width="5" stroke-linecap="round"/>
+
+  <g stroke="#5d3b2c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M215 201q-9 17 6 31l26 22-7 30q-2 8 7 8h16q8 0 5-7l-9-8 13-27q3-7-3-13l-25-28Z" fill="#a46743"/>
+    <path d="M180 187c0-36 30-61 71-66l44-6c25-4 46 12 50 37 5 36-18 58-58 70l-45 10c-33 6-62-13-62-45Z" fill="url(#pelo)"/>
+    <path d="M239 178c-20 5-25 22-13 36 9 11 31 14 56 14l-2 40c-1 11 8 25 16 31 8 5 20 3 24-1 4-6-2-11-14-15l2-56c0-13-6-20-19-23l-24-5" fill="url(#pelo)"/>
+    <path d="M316 156q18-5 34 6l22 14 37-7q11-2 15 5 4 8-5 13l-45 10q-8 2-16-2l-32-16" fill="url(#pelo)"/>
+    <path d="M301 110c-11-6-20-23-13-32 9-11 25 1 29 14" fill="#b67749"/>
+    <path d="M284 139c-7-21 4-44 26-53 20-8 40 0 54 10l27 12q12 5 12 19l-1 17q-1 15-17 20l-39 9c-28 7-54-6-62-34Z" fill="url(#pelo)"/>
+    <path d="M309 113c-9-8-11-23-5-28 8-6 20 1 22 12" fill="#c68a56"/>
+  </g>
+
+  <path d="M309 91q-5 6 5 15" fill="none" stroke="#edb58c" stroke-width="4" stroke-linecap="round"/>
+  <path d="M367 118q14-10 28-2 5 5 5 12l-1 15q-1 11-12 15l-13 3q-12-8-12-24 0-12 5-19Z" fill="#a46a4e"/>
+  <path d="M330 121q5-6 11-2m36 26q8 4 16-2" fill="none" stroke="#5d3b2c" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="337" cy="126" rx="3.6" ry="4.3" fill="#382d27"/>
+  <circle cx="338" cy="125" r="1" fill="#fff4da"/>
+  <ellipse cx="392" cy="125" rx="4.8" ry="3.4" transform="rotate(18 392 125)" fill="#4e352b"/>
+  <ellipse cx="329" cy="141" rx="8" ry="4" fill="#ea9d7c" opacity=".7"/>
+  <path d="m412 178 3 4m-108 111 4 4m-10-2 3 4" fill="none" stroke="#794d35" stroke-width="2" stroke-linecap="round"/>
+</svg>

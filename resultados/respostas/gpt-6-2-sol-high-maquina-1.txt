@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Capivara andando de bicicleta</title>
+  <desc id="descricao">Uma capivara marrom pedala uma bicicleta verde-azulada por um caminho entre colinas.</desc>
+  <defs>
+    <linearGradient id="ceu" x2="0" y2="1">
+      <stop stop-color="#e1f2ed"/>
+      <stop offset="1" stop-color="#f8faf0"/>
+    </linearGradient>
+    <linearGradient id="pelagem" x2=".4" y2="1">
+      <stop stop-color="#dca06e"/>
+      <stop offset="1" stop-color="#b77952"/>
+    </linearGradient>
+    <g id="roda">
+      <circle r="78" fill="none" stroke="#293736" stroke-width="11"/>
+      <circle r="69" fill="none" stroke="#6c8580" stroke-width="2"/>
+      <path d="M0-67V67 M-67 0H67 M-47-47L47 47 M47-47L-47 47" stroke="#8aa29a" stroke-width="2"/>
+      <path d="M-68-34A76 76 0 0 1-34-68" fill="none" stroke="#64736d" stroke-width="3" stroke-linecap="round"/>
+      <circle r="7" fill="#f8f3e7" stroke="#293736" stroke-width="3"/>
+    </g>
+  </defs>
+
+  <rect width="720" height="480" rx="32" fill="url(#ceu)"/>
+  <circle cx="568" cy="103" r="47" fill="#f3d395"/>
+  <path d="M73 117h89a13 13 0 0 0-22-10 25 25 0 0 0-47 2 13 13 0 0 0-20 8Zm468 49h100a14 14 0 0 0-23-9 25 25 0 0 0-46 4 17 17 0 0 0-31 5Z" fill="#fff" opacity=".75"/>
+  <path d="M0 296q79-96 189-57t194 6q122-68 208-21t129 12v169H0Z" fill="#c3dbc8"/>
+  <path d="M0 328q103-13 184-48t180 9q81 39 176 4t180 9v144a34 34 0 0 1-34 34H34a34 34 0 0 1-34-34Z" fill="#a5c9b1"/>
+  <path d="M0 385c159-31 285-26 420-10s227 17 300-3v74a34 34 0 0 1-34 34H34a34 34 0 0 1-34-34Z" fill="#eae0cb"/>
+  <path d="M31 435h99m414 1h72m-35 10h54" fill="none" stroke="#d2c3a8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M46 362q-5-14-13-18m13 18q3-18 12-24m-12 24 17-9m577-12q-2-12-10-17m10 17q3-15 11-21m18 35q0-13 10-20" fill="none" stroke="#6a9c83" stroke-width="3" stroke-linecap="round"/>
+  <path d="M82 279h38m-19 18h24m-69 24h54" fill="none" stroke="#f9faf0" stroke-width="4" stroke-linecap="round"/>
+
+  <ellipse cx="356" cy="416" rx="243" ry="14" fill="#816c51" opacity=".16"/>
+  <use href="#roda" x="206" y="335"/>
+  <use href="#roda" x="506" y="335"/>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m206 335 90-80 148-15-111 98-127-3m90-80 37 83m109-102 64 99" stroke="#254844" stroke-width="13"/>
+    <path d="m206 335 90-80 148-15-111 98-127-3m90-80 37 83m109-102 64 99" stroke="#3f857a" stroke-width="7"/>
+    <path d="m300 254-8-19m151 6-15-30q-4-10 6-13h26" stroke="#293736" stroke-width="7"/>
+    <path d="M275 239q-6-2-6-7 0-6 7-6l45 4q6 1 5 7l-2 4Z" fill="#293736"/>
+    <path d="M449 198h19" stroke="#293736" stroke-width="9"/>
+  </g>
+
+  <g stroke="#5b392d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M276 214c-18 16-19 37-11 54l27 41c4 7 9 11 17 11h13c7 0 9-8 3-12l-14-7-18-44 24-28Z" fill="#a76b4b"/>
+    <path d="M383 170c12 7 26 18 39 20l31-5c12-2 16 13 5 18l-38 10c-17 1-36-10-48-22Z" fill="#a76b4b"/>
+    <path d="M385 126c-7-9-8-23 1-29 11-6 22 4 23 20Z" fill="#b57956"/>
+    <path d="M235 236c-19-10-24-27-21-43 5-34 39-55 79-57 18-1 31 3 42 7 13-23 38-34 61-34 20 0 31 9 48 15l22 6c15 4 22 15 22 30 0 18-14 29-32 31l-46 1c-11 27-41 46-77 52-34 6-72 6-98-8Z" fill="url(#pelagem)"/>
+  </g>
+
+  <path d="M448 133c20 0 37 8 37 25 0 16-12 26-29 29l-24 1c-10-8-12-18-8-30 4-13 11-21 24-25Z" fill="#a9694d"/>
+  <path d="M230 192c8-22 31-35 60-37m-50 51c2-4 5-7 8-9" fill="none" stroke="#f1bd8e" stroke-width="4" stroke-linecap="round"/>
+  <path d="M349 133c-8-10-7-23 2-28 10-6 22 2 24 13 1 6-4 12-10 15" fill="#ce9168" stroke="#5b392d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M356 124c-3-4-3-9 1-11 4-2 9 2 9 6-1 3-5 6-10 5Z" fill="#9a604d"/>
+  <circle cx="413" cy="145" r="5" fill="#352720"/>
+  <circle cx="414.5" cy="143.5" r="1.4" fill="#fff5e6"/>
+  <path d="M475 145q8 0 8 5-1 5-8 5-5-1-5-5 0-3 5-5Z" fill="#49332b"/>
+  <path d="M477 169q-11 8-23 3" fill="none" stroke="#5b392d" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M442 160h.1m5 4h.1m-9 2h.1" fill="none" stroke="#744631" stroke-width="2.5" stroke-linecap="round"/>
+
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="333" cy="338" r="14" fill="#e9e3d2" stroke="#293736" stroke-width="4"/>
+    <path d="m306 316 27 22 27 22" fill="none" stroke="#293736" stroke-width="4"/>
+    <path d="M295 320h25m29 42h24" fill="none" stroke="#293736" stroke-width="6"/>
+    <path d="M322 222c15 2 32 15 47 30 10 10 13 19 10 29l-19 60 11 5c10 4 9 13 0 14h-24c-8-1-13-7-11-15l15-67-36-28" fill="#cb8e60" stroke="#5b392d" stroke-width="4"/>
+    <path d="m365 351 2 6m-9-6 2 6" fill="none" stroke="#945c42" stroke-width="2"/>
+    <path d="M376 190c8 5 16 13 25 18l49-17c8-3 17 1 18 7 1 5-2 8-7 10l-54 22c-9 4-19 0-27-5l-22-16" fill="#d49868" stroke="#5b392d" stroke-width="4"/>
+    <path d="m452 196 3 7m4-9 3 6" fill="none" stroke="#945c42" stroke-width="2"/>
+  </g>
+
+  <circle cx="206" cy="335" r="5" fill="#f8f3e7" stroke="#293736" stroke-width="2"/>
+  <circle cx="506" cy="335" r="5" fill="#f8f3e7" stroke="#293736" stroke-width="2"/>
+</svg>

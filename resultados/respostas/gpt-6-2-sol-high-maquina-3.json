@@ -1,0 +1,18 @@
+{
+  "id": "gpt-6-2-sol-high-maquina-3",
+  "motor": "codex",
+  "modelo": "gpt-6.2-sol",
+  "rotulo": "GPT-6.2 Sol · com regras · 3",
+  "familia": "OpenAI",
+  "rodada": 7,
+  "esforco": "high",
+  "braco": "maquina",
+  "amostra": 3,
+  "segundos": 45.3,
+  "tem_svg": true,
+  "erro": null,
+  "bytes_svg": 3453,
+  "pedido": "Gere um SVG de uma capivara andando de bicicleta. Responda apenas com o código SVG.",
+  "data": "2026-12-29T06:21:33",
+  "renderizou": true
+}

@@ -11,7 +11,17 @@ Inspirado no benchmark do pelicano de bicicleta de Simon Willison.
 ## 📖 Guia e resultado
 
 - Guia (o que é, como rodar, como montar o seu benchmark): **https://inematds.github.io/arena-capivara/guia/**
-- Resultado das seis rodadas (ranking, galeria, código de cada SVG): **https://inematds.github.io/arena-capivara/resultados/**
+- Resultado das sete rodadas (ranking, galeria, código de cada SVG): **https://inematds.github.io/arena-capivara/resultados/**
+
+## Rodada 7 (29/12/2026): o Codex com e sem as regras do usuário
+
+| Modelo, no high | Com as regras | Limpo |
+|---|---|---|
+| GPT-6.3 Astra | 44/54 | 10/54 |
+| GPT-6.2 Sol | 15/54 | 39/54 |
+| GPT-6 Luna | 6/72 | 66/72 |
+
+Nas rodadas 1 a 6, o Claude desenhou sem configuração pessoal, mas o Codex recebia junto as regras (`AGENTS.md`), as skills e os plugins de quem roda a arena. Aqui, cada modelo fez três desenhos de cada jeito, e eles só se enfrentaram dentro do mesmo modelo. **Não deu para ver um efeito consistente:** sem as regras, o Luna e o Sol foram melhor e o Astra foi pior. Pelo critério gravado antes de gerar, isso não conta como mudança (p = 0,36). Também não prova que as regras não pesam: com três desenhos de cada jeito, o teste só enxerga efeitos grandes. Três dos nove desenhos com as regras leram arquivos pessoais de instruções antes de desenhar, e um deles viu o próprio desenho e corrigiu. As tabelas anteriores ficam como foram publicadas. Os 300 votos, com motivo, estão em `resultados/painel-*-rodada7.jsonl`.
 
 ## Rodada 6 (29/12/2026): o mesmo teste, com o pedido em inglês
 
@@ -117,20 +127,22 @@ python3 arena/galeria.py         # resultados/index.html (+ en/ es/)
 
 Os confrontos (`resultados/pares/`) não vão para o repositório; o `renderizar.py` recria.
 
-Modelo novo: acrescente em `arena/modelos.json` com `"rodada": 7` e rode os mesmos passos. Cada rodada tem os seus arquivos; as anteriores não mudam.
+Modelo novo: acrescente em `arena/modelos.json` com `"rodada": 8` e rode os mesmos passos. Cada rodada tem os seus arquivos; as anteriores não mudam.
 
 Para comparar esforços, ponha `"esforco": "low"` ou `"high"` em cada desenho e o número da rodada em `"fechadas"`: ela vira uma disputa separada, como a rodada 5, e não mexe nas outras. Por exemplo, o mesmo modelo com dois ids:
 
 ```
-{"id": "meu-modelo-low",  "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · low",  "familia": "Anthropic", "rodada": 7, "esforco": "low"},
-{"id": "meu-modelo-high", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · high", "familia": "Anthropic", "rodada": 7, "esforco": "high"}
+{"id": "meu-modelo-low",  "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · low",  "familia": "Anthropic", "rodada": 8, "esforco": "low"},
+{"id": "meu-modelo-high", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · high", "familia": "Anthropic", "rodada": 8, "esforco": "high"}
 
-"fechadas": [5, 6, 7]
+"fechadas": [5, 6, 7, 8]
 ```
 
-Para comparar idiomas, escreva o pedido em `arena/prompt-en.txt` e ponha em cada desenho `"prompt": "en"` e, em `"anterior"`, o id do desenho feito em português. Depois do julgamento normal e antes do ranking, `python3 arena/julgar.py --rodada 7 --idioma` faz os confrontos entre os idiomas.
+Para comparar idiomas, escreva o pedido em `arena/prompt-en.txt` e ponha em cada desenho `"prompt": "en"` e, em `"anterior"`, o id do desenho feito em português. Depois do julgamento normal e antes do ranking, `python3 arena/julgar.py --rodada 8 --idioma` faz os confrontos entre os idiomas.
 
-Os juízes estão em `modelos.json`, no campo `juizes`: hoje são quatro, dois do Claude e dois do GPT. Para usar outros juízes, cadastre um painel com o número da sua rodada (por exemplo, `"7"`) e deixe o da rodada 4 como está. Nenhum juiz vota no próprio desenho.
+Para rodar o Codex sem as suas regras, skills e plugins, ponha `"braco": "limpo"` no desenho. Para comparar os dois jeitos, como na rodada 7, faça vários desenhos com `"braco": "maquina"` e `"braco": "limpo"`, numere cada um em `"amostra"` e ponha o número da rodada em `"fechadas"` e em `"mesmo_modelo"`.
+
+Os juízes estão em `modelos.json`, no campo `juizes`: hoje são quatro, dois do Claude e dois do GPT. Para usar outros juízes, cadastre um painel com o número da sua rodada (por exemplo, `"8"`) e deixe o da rodada 4 como está. Nenhum juiz vota no próprio desenho.
 
 Projeto irmão, da mesma palestra: [Tríade Letal](https://inematds.github.io/triade-letal/guia/), quando um agente de IA pode vazar seus dados.
 

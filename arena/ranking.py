@@ -18,7 +18,7 @@ import json
 import random
 from collections import defaultdict
 
-from comum import RES, arquivo_rodada, competidores, da_rodada, do_juiz, painel, pares_de_idioma
+from comum import RES, arquivo_rodada, competidores, da_rodada, do_juiz, painel, pares_de_idioma, so_mesmo_modelo
 
 
 def carregar(arq):
@@ -91,6 +91,40 @@ def resumo_painel(juizes, votos, linhas):
             "claude_x_gpt": {j: {"claude": sum(fam[i[k]] == "Anthropic" for k in cruz), "pares": len(cruz)} for j, i in idx.items()}}
 
 
+def comparar_bracos(comps, jogos):
+    """O mesmo modelo em duas condições ("braco"), com vários desenhos de cada. Critério gravado antes da rodada 7:
+    parte dos votos do 2º braço nos confrontos entre os braços, contra todas as divisões possíveis dos mesmos desenhos."""
+    def parte(grupo, resto, venceu, total):
+        t = sum(total[frozenset((x, y))] for x in grupo for y in resto)
+        return sum(venceu[x, y] for x in grupo for y in resto) / t
+
+    modelos, nulos, reais = {}, [], []
+    for m in dict.fromkeys(c["modelo"] for c in comps):
+        ids = [c["id"] for c in comps if c["modelo"] == m]
+        limpo = tuple(c["id"] for c in comps if c["modelo"] == m and c["braco"] == "limpo")
+        outro = tuple(i for i in ids if i not in limpo)
+        venceu, total = defaultdict(int), defaultdict(int)
+        for j in jogos:
+            if j["a"] in ids and j["b"] in ids:
+                venceu[j["vencedor"], j["b"] if j["vencedor"] == j["a"] else j["a"]] += 1
+                total[frozenset((j["a"], j["b"]))] += 1
+        nulo = [parte(g, [i for i in ids if i not in g], venceu, total) for g in itertools.combinations(ids, len(limpo))]
+        real = parte(limpo, outro, venceu, total)
+        nulos.append(nulo)
+        reais.append(real)
+        modelos[m] = {"limpo": sum(venceu[x, y] for x in limpo for y in outro), "votos": sum(total[frozenset((x, y))] for x in limpo for y in outro),
+                      "parte_limpo": round(real, 3), "p": round(sum(abs(v - .5) >= abs(real - .5) - 1e-9 for v in nulo) / len(nulo), 3),
+                      # sorte: entre dois desenhos da MESMA condição, quanto dos votos leva o preferido (50% = iguais)
+                      "mesma_condicao": [round(max(venceu[x, y], venceu[y, x]) / total[frozenset((x, y))], 3)
+                                         for g in (limpo, outro) for x, y in itertools.combinations(g, 2)],
+                      "entre_condicoes": [round(max(venceu[x, y], venceu[y, x]) / total[frozenset((x, y))], 3) for x in limpo for y in outro]}
+    media = sum(reais) / len(reais)
+    combinadas = [sum(c) / len(c) for c in itertools.product(*nulos)]
+    p = sum(abs(v - .5) >= abs(media - .5) - 1e-9 for v in combinadas) / len(combinadas)
+    lados = {(v > .5) - (v < .5) for v in reais}
+    return {"modelos": modelos, "media_limpo": round(media, 3), "p": round(p, 4), "divisoes": len(combinadas), "mudou": len(lados) == 1 and 0 not in lados and p < .05}
+
+
 def calcular(rodada, tabela):
     comps = da_rodada(rodada)
     dentro = {c["id"] for c in comps}
@@ -117,10 +151,11 @@ def calcular(rodada, tabela):
             "taxa": round(vit[c["id"]] / tot[c["id"]], 3) if tot[c["id"]] else 0.0,
             "elo": round(notas.get(c["id"], 0)) if c["id"] in notas else None,
             **({"esforco": c["esforco"]} if c.get("esforco") else {}),
+            **({"braco": c["braco"], "amostra": c.get("amostra")} if c.get("braco") else {}),
         })
     linhas.sort(key=lambda x: (x["valido"], x["taxa"], x["elo"] or 0), reverse=True)
     for i, l in enumerate(linhas, 1):
-        l["posicao"] = i if l["valido"] else None
+        l["posicao"] = i if l["valido"] and not so_mesmo_modelo(rodada) else None  # só mesmo modelo: não há posição geral
     resumo = {
         "juiz": jogos[0]["juiz"] if jogos else None,
         "julgamentos": len(jogos),
@@ -140,11 +175,13 @@ def calcular(rodada, tabela):
         resumo.update(resumo_painel(juizes, votos, linhas))
     niveis = defaultdict(dict)  # o mesmo modelo em esforços diferentes: placar direto entre os desenhos dele
     for l in linhas:
-        if l.get("esforco"):
+        if l.get("esforco") and not so_mesmo_modelo(rodada):
             niveis[l["modelo"]][l["esforco"]] = l["id"]
     if niveis:
         resumo["esforcos"] = {m: {"ids": ids, "votos": {e: sum(j["vencedor"] == i for j in jogos if {j["a"], j["b"]} <= set(ids.values()))
                                                         for e, i in ids.items()}} for m, ids in niveis.items()}
+    if so_mesmo_modelo(rodada) and jogos:
+        resumo["bracos"] = comparar_bracos([c for c in comps if next(l for l in linhas if l["id"] == c["id"])["valido"]], jogos)
     if pares_de_idioma(rodada):  # fora do ranking: cada desenho contra o do mesmo modelo com o pedido no outro idioma
         vs = [v for j in juizes for v in carregar(arquivo_rodada(f"idioma-{j['id']}", rodada, "jsonl"))]
         resumo["idiomas"] = [{"antes": x, "novo": y, "votos_antes": sum(v["vencedor"] == x for v in vs if {v["a"], v["b"]} == {x, y}),
@@ -154,6 +191,8 @@ def calcular(rodada, tabela):
         print(f"\n== rodada {rodada} ==")
         print(f"juiz: {resumo['juiz']} | julgamentos: {len(jogos)} | lado A venceu {resumo['vies_lado_A']}")
         if juizes:
+            if resumo.get("bracos"):
+                print("condições:", json.dumps(resumo["bracos"], ensure_ascii=False, indent=1))
             print("acordo:", resumo["acordo"], "| unânimes:", resumo["unanimes"], "| Claude x GPT:", resumo["claude_x_gpt"])
         if resumo["concordancia"]:
             print(f"concordância com {resumo['segundo_juiz']}: {resumo['concordancia']}")

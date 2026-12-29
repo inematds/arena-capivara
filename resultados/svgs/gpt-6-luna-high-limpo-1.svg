@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+  <title id="title">Capivara andando de bicicleta</title>
+  <desc id="desc">Uma capivara simpática pedala uma bicicleta azul por um caminho ensolarado.</desc>
+
+  <rect width="800" height="520" fill="#dff3ef"/>
+  <circle cx="667" cy="100" r="48" fill="#f7c85c"/>
+  <path d="M0 350 Q160 295 330 340 T800 320 V520 H0Z" fill="#a8cf9a"/>
+  <path d="M0 410 Q190 370 390 410 T800 385 V520 H0Z" fill="#82b77d"/>
+  <path d="M0 455 Q200 420 400 450 T800 430 V520 H0Z" fill="#e8d7aa"/>
+
+  <g fill="#6d9f70">
+    <circle cx="95" cy="320" r="7"/><circle cx="121" cy="307" r="5"/>
+    <circle cx="710" cy="338" r="6"/><circle cx="741" cy="323" r="5"/>
+    <circle cx="567" cy="375" r="5"/><circle cx="184" cy="382" r="5"/>
+  </g>
+
+  <!-- Wheels -->
+  <g fill="none" stroke="#344a50" stroke-width="8">
+    <circle cx="250" cy="385" r="72"/>
+    <circle cx="530" cy="385" r="72"/>
+  </g>
+  <g stroke="#789095" stroke-width="2.5">
+    <path d="M250 313V457M178 385H322M199 334L301 436M301 334L199 436"/>
+    <path d="M530 313V457M458 385H602M479 334L581 436M581 334L479 436"/>
+  </g>
+
+  <!-- Bicycle frame -->
+  <g fill="none" stroke="#338b9a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M250 385L337 300L393 385L250 385"/>
+    <path d="M337 300L466 300L393 385"/>
+    <path d="M466 300L530 385"/>
+    <path d="M337 300L316 278"/>
+    <path d="M466 300L485 276L510 276"/>
+  </g>
+  <circle cx="393" cy="385" r="12" fill="#f1a544"/>
+  <path d="M318 276H350" stroke="#344a50" stroke-width="8" stroke-linecap="round"/>
+  <path d="M479 272L493 280" stroke="#344a50" stroke-width="7" stroke-linecap="round"/>
+  <path d="M250 385L242 367M530 385L540 365" stroke="#344a50" stroke-width="6" stroke-linecap="round"/>
+  <path d="M376 400L407 370M405 402L376 370" stroke="#344a50" stroke-width="6" stroke-linecap="round"/>
+  <path d="M360 404H376M407 367H423" stroke="#344a50" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Capybara body -->
+  <path d="M300 275
+           Q302 230 350 218
+           Q386 208 418 224
+           Q445 239 455 271
+           L445 309
+           Q411 328 363 321
+           Q329 315 308 299Z"
+        fill="#a9683f" stroke="#75472f" stroke-width="5"/>
+  <path d="M330 304Q332 332 320 350L344 353Q358 329 360 319" fill="#8c5637"/>
+  <path d="M410 306Q421 329 418 348L443 350Q447 324 435 300" fill="#8c5637"/>
+  <path d="M318 348L349 348" stroke="#4b4036" stroke-width="7" stroke-linecap="round"/>
+  <path d="M416 347L447 346" stroke="#4b4036" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Head and muzzle -->
+  <path d="M413 233
+           Q430 205 463 211
+           Q493 215 504 238
+           Q516 261 500 281
+           Q484 298 453 286
+           Q433 280 421 264Z"
+        fill="#b87549" stroke="#75472f" stroke-width="5"/>
+  <path d="M470 251Q493 244 513 254Q525 261 515 274Q500 288 475 278Z"
+        fill="#d69a6e" stroke="#75472f" stroke-width="4"/>
+  <ellipse cx="515" cy="261" rx="7" ry="5" fill="#3d302a"/>
+  <circle cx="477" cy="232" r="5.5" fill="#302820"/>
+  <path d="M450 218Q442 196 456 192Q472 191 475 216Z" fill="#8d5438" stroke="#75472f" stroke-width="4"/>
+  <path d="M454 207Q457 200 465 204" fill="none" stroke="#d59a72" stroke-width="3"/>
+  <path d="M486 282Q497 289 506 281" fill="none" stroke="#75472f" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Front legs reaching the handlebars -->
+  <path d="M438 267Q456 276 467 291L487 278" fill="none" stroke="#a9683f" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M429 278Q444 293 451 307L472 300" fill="none" stroke="#a9683f" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M484 275L492 273M469 298L478 296" stroke="#75472f" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Scarf -->
+  <path d="M416 266Q436 281 454 267L459 280Q439 294 420 280Z" fill="#e5a84e"/>
+  <path d="M447 279L457 299L468 282Z" fill="#e5a84e"/>
+</svg>

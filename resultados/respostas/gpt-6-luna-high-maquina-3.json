@@ -1,0 +1,18 @@
+{
+  "id": "gpt-6-luna-high-maquina-3",
+  "motor": "codex",
+  "modelo": "gpt-6-luna",
+  "rotulo": "GPT-6 Luna · com regras · 3",
+  "familia": "OpenAI",
+  "rodada": 7,
+  "esforco": "high",
+  "braco": "maquina",
+  "amostra": 3,
+  "segundos": 31.3,
+  "tem_svg": true,
+  "erro": null,
+  "bytes_svg": 3137,
+  "pedido": "Gere um SVG de uma capivara andando de bicicleta. Responda apenas com o código SVG.",
+  "data": "2026-12-29T06:22:51",
+  "renderizou": true
+}

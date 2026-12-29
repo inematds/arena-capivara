@@ -1,0 +1,18 @@
+{
+  "id": "gpt-6-2-sol-high-limpo-2",
+  "motor": "codex",
+  "modelo": "gpt-6.2-sol",
+  "rotulo": "GPT-6.2 Sol · limpo · 2",
+  "familia": "OpenAI",
+  "rodada": 7,
+  "esforco": "high",
+  "braco": "limpo",
+  "amostra": 2,
+  "segundos": 60.3,
+  "tem_svg": true,
+  "erro": null,
+  "bytes_svg": 5493,
+  "pedido": "Gere um SVG de uma capivara andando de bicicleta. Responda apenas com o código SVG.",
+  "data": "2026-12-29T06:19:23",
+  "renderizou": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "gpt-6-3-astra-high-limpo-1",
+  "motor": "codex",
+  "modelo": "gpt-6.3-astra",
+  "rotulo": "GPT-6.3 Astra · limpo · 1",
+  "familia": "OpenAI",
+  "rodada": 7,
+  "esforco": "high",
+  "braco": "limpo",
+  "amostra": 1,
+  "segundos": 165.1,
+  "tem_svg": true,
+  "erro": null,
+  "bytes_svg": 14352,
+  "pedido": "Gere um SVG de uma capivara andando de bicicleta. Responda apenas com o código SVG.",
+  "data": "2026-12-29T06:17:18",
+  "renderizou": true
+}

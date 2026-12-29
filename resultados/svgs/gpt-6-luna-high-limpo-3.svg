@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#f5f0df"/>
+  <circle cx="400" cy="230" r="175" fill="#e8f1d8"/>
+  <path d="M78 402H722" stroke="#9aab78" stroke-width="5" stroke-linecap="round"/>
+  <path d="M119 402l18-18m-5 18 18-18M663 402l18-18m-5 18 18-18" stroke="#b8c99a" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- wheels -->
+  <circle cx="235" cy="350" r="78" fill="none" stroke="#45545b" stroke-width="8"/>
+  <circle cx="555" cy="350" r="78" fill="none" stroke="#45545b" stroke-width="8"/>
+  <circle cx="235" cy="350" r="7" fill="#45545b"/>
+  <circle cx="555" cy="350" r="7" fill="#45545b"/>
+  <g stroke="#a4b0ae" stroke-width="2">
+    <path d="M235 272v156M157 350h156M180 295l110 110m0-110L180 405"/>
+    <path d="M555 272v156M477 350h156M500 295l110 110m0-110L500 405"/>
+  </g>
+
+  <!-- bicycle frame -->
+  <g fill="none" stroke="#d86b45" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M235 350l99-103 91 103H235l65-68 34-35"/>
+    <path d="M425 350l82-110 48 110"/>
+    <path d="M493 240h48"/>
+  </g>
+  <path d="M326 238h54" stroke="#45545b" stroke-width="9" stroke-linecap="round"/>
+  <path d="M324 238l10 18" stroke="#45545b" stroke-width="7" stroke-linecap="round"/>
+  <path d="M490 240l-16-14m25 14 14-14" stroke="#45545b" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- pedals -->
+  <circle cx="334" cy="350" r="12" fill="#45545b"/>
+  <path d="M334 350l24 25m-33 2h22" stroke="#45545b" stroke-width="6" stroke-linecap="round"/>
+  <path d="M334 350l-21-25m-10 2h22" stroke="#45545b" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- capybara body -->
+  <path d="M319 201c13-34 50-49 91-41 34 7 60 35 62 67 2 26-14 44-41 49l-72-6c-34-5-54-32-40-69z" fill="#a96e48" stroke="#704832" stroke-width="5"/>
+  <path d="M357 212c28-16 64-14 91 3" fill="none" stroke="#c58c60" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- head -->
+  <path d="M438 184c18-20 46-22 65-8 14 10 20 26 17 43-3 19-18 31-39 30l-31-6c-18-5-27-20-24-37 2-9 6-16 12-22z" fill="#a96e48" stroke="#704832" stroke-width="5"/>
+  <path d="M458 183c-2-15 4-25 15-28 12 3 17 13 13 26" fill="#a96e48" stroke="#704832" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M490 182c1-13 9-20 19-20 10 6 12 15 7 26" fill="#a96e48" stroke="#704832" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="489" cy="202" r="3.5" fill="#342b26"/>
+  <ellipse cx="514" cy="222" rx="8" ry="6" fill="#342b26"/>
+  <path d="M492 228c8 8 17 7 23 2" fill="none" stroke="#704832" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- rider arms -->
+  <path d="M450 211c-13 15-10 29 4 34l39-8" fill="none" stroke="#a96e48" stroke-width="15" stroke-linecap="round"/>
+  <path d="M481 236l17 4" stroke="#704832" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- legs -->
+  <path d="M368 254c-9 24-19 43-34 58-9 10-10 21-2 27 9 6 18 1 26-8l44-48" fill="#a96e48" stroke="#704832" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M420 253c9 22 15 39 13 58l-25 35c-6 9-3 19 6 22 8 3 15-1 21-10l38-42c7-9 8-18 3-30l-10-41" fill="#a96e48" stroke="#704832" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M329 339l-18 5m105 58-15 5" stroke="#704832" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- scarf -->
+  <path d="M438 178c13 7 29 8 42 2l8 13c-18 12-38 12-56 1z" fill="#f0bc55" stroke="#704832" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M454 192l-8 20 16-5" fill="#f0bc55" stroke="#704832" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- small motion accents -->
+  <path d="M290 173l-17-10m24-7-9-16m-15 42-19-1" stroke="#d7a64b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M570 215l16-9m-12 23 19 2" stroke="#d7a64b" stroke-width="5" stroke-linecap="round"/>
+</svg>

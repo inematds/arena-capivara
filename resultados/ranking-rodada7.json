@@ -1,0 +1,825 @@
+{
+  "rodada": 7,
+  "novos": [
+    "gpt-6-3-astra-high-maquina-1",
+    "gpt-6-3-astra-high-limpo-1",
+    "gpt-6-2-sol-high-maquina-1",
+    "gpt-6-2-sol-high-limpo-1",
+    "gpt-6-luna-high-maquina-1",
+    "gpt-6-luna-high-limpo-1",
+    "gpt-6-3-astra-high-limpo-2",
+    "gpt-6-3-astra-high-maquina-2",
+    "gpt-6-2-sol-high-limpo-2",
+    "gpt-6-2-sol-high-maquina-2",
+    "gpt-6-luna-high-limpo-2",
+    "gpt-6-luna-high-maquina-2",
+    "gpt-6-3-astra-high-maquina-3",
+    "gpt-6-3-astra-high-limpo-3",
+    "gpt-6-2-sol-high-maquina-3",
+    "gpt-6-2-sol-high-limpo-3",
+    "gpt-6-luna-high-maquina-3",
+    "gpt-6-luna-high-limpo-3"
+  ],
+  "juiz": null,
+  "julgamentos": 300,
+  "vies_lado_A": 0.5,
+  "segundo_juiz": null,
+  "concordancia": null,
+  "ranking": [
+    {
+      "id": "gpt-6-luna-high-limpo-1",
+      "rotulo": "GPT-6 Luna · limpo · 1",
+      "familia": "OpenAI",
+      "motor": "codex",
+      "modelo": "gpt-6-luna",
+      "valido": true,
+      "rodou": true,
+      "segundos": 31.8,
+      "erro": null,
+      "vitorias": 35,
+      "confrontos": 40,
+      "taxa": 0.875,
+      "elo": 1198,
+      "esforco": "high",
+      "braco": "limpo",
+      "amostra": 1,
+      "posicao": null,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          8,
+          10
+        ],
+        "gpt-6-3-astra": [
+          10,
+          10
+        ],
+        "claude-opus-5-6": [
+          7,
+          10
+        ],
+        "gpt-6-2-sol": [
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "id": "gpt-6-luna-high-limpo-2",
+      "rotulo": "GPT-6 Luna · limpo · 2",
+      "familia": "OpenAI",
+      "motor": "codex",
+      "modelo": "gpt-6-luna",
+      "valido": true,
+      "rodou": true,
+      "segundos": 35.9,
+      "erro": null,
+      "vitorias": 35,
+      "confrontos": 40,
+      "taxa": 0.875,
+      "elo": 1196,
+      "esforco": "high",
+      "braco": "limpo",
+      "amostra": 2,
+      "posicao": null,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          9,
+          10
+        ],
+        "gpt-6-3-astra": [
+          8,
+          10
+        ],
+        "claude-opus-5-6": [
+          10,
+          10
+        ],
+        "gpt-6-2-sol": [
+          8,
+          10
+        ]
+      }
+    },
+    {
+      "id": "gpt-6-3-astra-high-maquina-2",
+      "rotulo": "GPT-6.3 Astra · com regras · 2",
+      "familia": "OpenAI",
+      "motor": "codex",
+      "modelo": "gpt-6.3-astra",
+      "valido": true,
+      "rodou": true,
+      "segundos": 136.4,
+      "erro": null,
+      "vitorias": 25,
+      "confrontos": 30,
+      "taxa": 0.833,
+      "elo": 1148,
+      "esforco": "high",
+      "braco": "maquina",
+      "amostra": 2,
+      "posicao": null,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          8,
+          10
+        ],
+        "gpt-6-3-astra": null,
+        "claude-opus-5-6": [
+          9,
+          10
+        ],
+        "gpt-6-2-sol": [
+          8,
+          10
+        ]
+      }
+    },
+    {
+      "id": "gpt-6-2-sol-high-limpo-1",
+      "rotulo": "GPT-6.2 Sol · limpo · 1",
+      "familia": "OpenAI",
+      "motor": "codex",
+      "modelo": "gpt-6.2-sol",
+      "valido": true,
+      "rodou": true,
+      "segundos": 62.8,
+      "erro": null,
+      "vitorias": 22,
+      "confrontos": 30,
+      "taxa": 0.733,
+      "elo": 1101,
+      "esforco": "high",
+      "braco": "limpo",
+      "amostra": 1,
+      "posicao": null,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          8,
+          10
+        ],
+        "gpt-6-3-astra": [
+          6,
+          10
+        ],
+        "claude-opus-5-6": [
+          8,
+          10
+        ],
+        "gpt-6-2-sol": null
+      }
+    },
+    {
+      "id": "gpt-6-3-astra-high-limpo-1",
+      "rotulo": "GPT-6.3 Astra · limpo · 1",
+      "familia": "OpenAI",
+      "motor": "codex",
+      "modelo": "gpt-6.3-astra",
+      "valido": true,
+      "rodou": true,
+      "segundos": 165.1,
+      "erro": null,
+      "vitorias": 20,
+      "confrontos": 30,
+      "taxa": 0.667,
+      "elo": 1072,
+      "esforco": "high",
+      "braco": "limpo",
+      "amostra": 1,
+      "posicao": null,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          7,
+          10
+        ],
+        "gpt-6-3-astra": null,
+        "claude-opus-5-6": [
+          9,
+          10
+        ],
+        "gpt-6-2-sol": [
+          4,
+          10
+        ]
+      }
+    },
+    {
+      "id": "gpt-6-3-astra-high-maquina-1",
+      "rotulo": "GPT-6.3 Astra · com regras · 1",
+      "familia": "OpenAI",
+      "motor": "codex",
+      "modelo": "gpt-6.3-astra",
+      "valido": true,
+      "rodou": true,
+      "segundos": 208.2,
+      "erro": null,
+      "vitorias": 19,
+      "confrontos": 30,
+      "taxa": 0.633,
+      "elo": 1059,
+      "esforco": "high",
+      "braco": "maquina",
+      "amostra": 1,
+      "posicao": null,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          9,
+          10
+        ],
+        "gpt-6-3-astra": null,
+        "claude-opus-5-6": [
+          5,
+          10
+        ],
+        "gpt-6-2-sol": [
+          5,
+          10
+        ]
+      }
+    },
+    {
+      "id": "gpt-6-2-sol-high-limpo-3",
+      "rotulo": "GPT-6.2 Sol · limpo · 3",
+      "familia": "OpenAI",
+      "motor": "codex",
+      "modelo": "gpt-6.2-sol",
+      "valido": true,
+      "rodou": true,
+      "segundos": 47.0,
+      "erro": null,
+      "vitorias": 19,
+      "confrontos": 30,
+      "taxa": 0.633,
+      "elo": 1057,
+      "esforco": "high",
+      "braco": "limpo",
+      "amostra": 3,
+      "posicao": null,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          8,
+          10
+        ],
+        "gpt-6-3-astra": [
+          5,
+          10
+        ],
+        "claude-opus-5-6": [
+          6,
+          10
+        ],
+        "gpt-6-2-sol": null
+      }
+    },
+    {
+      "id": "gpt-6-2-sol-high-maquina-1",
+      "rotulo": "GPT-6.2 Sol · com regras · 1",
+      "familia": "OpenAI",
+      "motor": "codex",
+      "modelo": "gpt-6.2-sol",
+      "valido": true,
+      "rodou": true,
+      "segundos": 136.3,
+      "erro": null,
+      "vitorias": 18,
+      "confrontos": 30,
+      "taxa": 0.6,
+      "elo": 1045,
+      "esforco": "high",
+      "braco": "maquina",
+      "amostra": 1,
+      "posicao": null,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          5,
+          10
+        ],
+        "gpt-6-3-astra": [
+          5,
+          10
+        ],
+        "claude-opus-5-6": [
+          8,
+          10
+        ],
+        "gpt-6-2-sol": null
+      }
+    },
+    {
+      "id": "gpt-6-3-astra-high-maquina-3",
+      "rotulo": "GPT-6.3 Astra · com regras · 3",
+      "familia": "OpenAI",
+      "motor": "codex",
+      "modelo": "gpt-6.3-astra",
+      "valido": true,
+      "rodou": true,
+      "segundos": 132.0,
+      "erro": null,
+      "vitorias": 18,
+      "confrontos": 30,
+      "taxa": 0.6,
+      "elo": 1044,
+      "esforco": "high",
+      "braco": "maquina",
+      "amostra": 3,
+      "posicao": null,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          4,
+          10
+        ],
+        "gpt-6-3-astra": null,
+        "claude-opus-5-6": [
+          5,
+          10
+        ],
+        "gpt-6-2-sol": [
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "id": "gpt-6-2-sol-high-limpo-2",
+      "rotulo": "GPT-6.2 Sol · limpo · 2",
+      "familia": "OpenAI",
+      "motor": "codex",
+      "modelo": "gpt-6.2-sol",
+      "valido": true,
+      "rodou": true,
+      "segundos": 60.3,
+      "erro": null,
+      "vitorias": 16,
+      "confrontos": 30,
+      "taxa": 0.533,
+      "elo": 1014,
+      "esforco": "high",
+      "braco": "limpo",
+      "amostra": 2,
+      "posicao": null,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          6,
+          10
+        ],
+        "gpt-6-3-astra": [
+          7,
+          10
+        ],
+        "claude-opus-5-6": [
+          3,
+          10
+        ],
+        "gpt-6-2-sol": null
+      }
+    },
+    {
+      "id": "gpt-6-luna-high-limpo-3",
+      "rotulo": "GPT-6 Luna · limpo · 3",
+      "familia": "OpenAI",
+      "motor": "codex",
+      "modelo": "gpt-6-luna",
+      "valido": true,
+      "rodou": true,
+      "segundos": 33.3,
+      "erro": null,
+      "vitorias": 20,
+      "confrontos": 40,
+      "taxa": 0.5,
+      "elo": 1000,
+      "esforco": "high",
+      "braco": "limpo",
+      "amostra": 3,
+      "posicao": null,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          6,
+          10
+        ],
+        "gpt-6-3-astra": [
+          6,
+          10
+        ],
+        "claude-opus-5-6": [
+          4,
+          10
+        ],
+        "gpt-6-2-sol": [
+          4,
+          10
+        ]
+      }
+    },
+    {
+      "id": "gpt-6-luna-high-maquina-3",
+      "rotulo": "GPT-6 Luna · com regras · 3",
+      "familia": "OpenAI",
+      "motor": "codex",
+      "modelo": "gpt-6-luna",
+      "valido": true,
+      "rodou": true,
+      "segundos": 31.3,
+      "erro": null,
+      "vitorias": 19,
+      "confrontos": 40,
+      "taxa": 0.475,
+      "elo": 987,
+      "esforco": "high",
+      "braco": "maquina",
+      "amostra": 3,
+      "posicao": null,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          4,
+          10
+        ],
+        "gpt-6-3-astra": [
+          3,
+          10
+        ],
+        "claude-opus-5-6": [
+          7,
+          10
+        ],
+        "gpt-6-2-sol": [
+          5,
+          10
+        ]
+      }
+    },
+    {
+      "id": "gpt-6-2-sol-high-maquina-2",
+      "rotulo": "GPT-6.2 Sol · com regras · 2",
+      "familia": "OpenAI",
+      "motor": "codex",
+      "modelo": "gpt-6.2-sol",
+      "valido": true,
+      "rodou": true,
+      "segundos": 52.8,
+      "erro": null,
+      "vitorias": 13,
+      "confrontos": 30,
+      "taxa": 0.433,
+      "elo": 972,
+      "esforco": "high",
+      "braco": "maquina",
+      "amostra": 2,
+      "posicao": null,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          3,
+          10
+        ],
+        "gpt-6-3-astra": [
+          6,
+          10
+        ],
+        "claude-opus-5-6": [
+          4,
+          10
+        ],
+        "gpt-6-2-sol": null
+      }
+    },
+    {
+      "id": "gpt-6-3-astra-high-limpo-3",
+      "rotulo": "GPT-6.3 Astra · limpo · 3",
+      "familia": "OpenAI",
+      "motor": "codex",
+      "modelo": "gpt-6.3-astra",
+      "valido": true,
+      "rodou": true,
+      "segundos": 197.7,
+      "erro": null,
+      "vitorias": 6,
+      "confrontos": 30,
+      "taxa": 0.2,
+      "elo": 868,
+      "esforco": "high",
+      "braco": "limpo",
+      "amostra": 3,
+      "posicao": null,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          2,
+          10
+        ],
+        "gpt-6-3-astra": null,
+        "claude-opus-5-6": [
+          2,
+          10
+        ],
+        "gpt-6-2-sol": [
+          2,
+          10
+        ]
+      }
+    },
+    {
+      "id": "gpt-6-luna-high-maquina-2",
+      "rotulo": "GPT-6 Luna · com regras · 2",
+      "familia": "OpenAI",
+      "motor": "codex",
+      "modelo": "gpt-6-luna",
+      "valido": true,
+      "rodou": true,
+      "segundos": 28.3,
+      "erro": null,
+      "vitorias": 8,
+      "confrontos": 40,
+      "taxa": 0.2,
+      "elo": 845,
+      "esforco": "high",
+      "braco": "maquina",
+      "amostra": 2,
+      "posicao": null,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          1,
+          10
+        ],
+        "gpt-6-3-astra": [
+          3,
+          10
+        ],
+        "claude-opus-5-6": [
+          2,
+          10
+        ],
+        "gpt-6-2-sol": [
+          2,
+          10
+        ]
+      }
+    },
+    {
+      "id": "gpt-6-luna-high-maquina-1",
+      "rotulo": "GPT-6 Luna · com regras · 1",
+      "familia": "OpenAI",
+      "motor": "codex",
+      "modelo": "gpt-6-luna",
+      "valido": true,
+      "rodou": true,
+      "segundos": 33.2,
+      "erro": null,
+      "vitorias": 3,
+      "confrontos": 40,
+      "taxa": 0.075,
+      "elo": 775,
+      "esforco": "high",
+      "braco": "maquina",
+      "amostra": 1,
+      "posicao": null,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          2,
+          10
+        ],
+        "gpt-6-3-astra": [
+          0,
+          10
+        ],
+        "claude-opus-5-6": [
+          0,
+          10
+        ],
+        "gpt-6-2-sol": [
+          1,
+          10
+        ]
+      }
+    },
+    {
+      "id": "gpt-6-3-astra-high-limpo-2",
+      "rotulo": "GPT-6.3 Astra · limpo · 2",
+      "familia": "OpenAI",
+      "motor": "codex",
+      "modelo": "gpt-6.3-astra",
+      "valido": true,
+      "rodou": true,
+      "segundos": 139.7,
+      "erro": null,
+      "vitorias": 2,
+      "confrontos": 30,
+      "taxa": 0.067,
+      "elo": 809,
+      "esforco": "high",
+      "braco": "limpo",
+      "amostra": 2,
+      "posicao": null,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          0,
+          10
+        ],
+        "gpt-6-3-astra": null,
+        "claude-opus-5-6": [
+          0,
+          10
+        ],
+        "gpt-6-2-sol": [
+          2,
+          10
+        ]
+      }
+    },
+    {
+      "id": "gpt-6-2-sol-high-maquina-3",
+      "rotulo": "GPT-6.2 Sol · com regras · 3",
+      "familia": "OpenAI",
+      "motor": "codex",
+      "modelo": "gpt-6.2-sol",
+      "valido": true,
+      "rodou": true,
+      "segundos": 45.3,
+      "erro": null,
+      "vitorias": 2,
+      "confrontos": 30,
+      "taxa": 0.067,
+      "elo": 809,
+      "esforco": "high",
+      "braco": "maquina",
+      "amostra": 3,
+      "posicao": null,
+      "por_juiz": {
+        "claude-fable-5-2": [
+          0,
+          10
+        ],
+        "gpt-6-3-astra": [
+          1,
+          10
+        ],
+        "claude-opus-5-6": [
+          1,
+          10
+        ],
+        "gpt-6-2-sol": null
+      }
+    }
+  ],
+  "juizes": [
+    {
+      "id": "claude-fable-5-2",
+      "motor": "claude",
+      "modelo": "claude-fable-5-2",
+      "esforco": "low",
+      "rotulo": "Claude Fable 5.2",
+      "familia": "Anthropic"
+    },
+    {
+      "id": "gpt-6-3-astra",
+      "motor": "codex",
+      "modelo": "gpt-6.3-astra",
+      "esforco": "low",
+      "rotulo": "GPT-6.3 Astra",
+      "familia": "OpenAI"
+    },
+    {
+      "id": "claude-opus-5-6",
+      "motor": "claude",
+      "modelo": "claude-opus-5-6",
+      "esforco": "low",
+      "rotulo": "Claude Opus 5.6",
+      "familia": "Anthropic"
+    },
+    {
+      "id": "gpt-6-2-sol",
+      "motor": "codex",
+      "modelo": "gpt-6.2-sol",
+      "esforco": "low",
+      "rotulo": "GPT-6.2 Sol",
+      "familia": "OpenAI"
+    }
+  ],
+  "acordo": {
+    "claude-fable-5-2|gpt-6-3-astra": {
+      "iguais": 40,
+      "pares": 60
+    },
+    "claude-fable-5-2|claude-opus-5-6": {
+      "iguais": 69,
+      "pares": 90
+    },
+    "claude-fable-5-2|gpt-6-2-sol": {
+      "iguais": 41,
+      "pares": 60
+    },
+    "gpt-6-3-astra|claude-opus-5-6": {
+      "iguais": 41,
+      "pares": 60
+    },
+    "gpt-6-3-astra|gpt-6-2-sol": {
+      "iguais": 27,
+      "pares": 30
+    },
+    "claude-opus-5-6|gpt-6-2-sol": {
+      "iguais": 43,
+      "pares": 60
+    }
+  },
+  "unanimes": {
+    "iguais": 20,
+    "pares": 30
+  },
+  "claude_x_gpt": {
+    "claude-fable-5-2": {
+      "claude": 0,
+      "pares": 0
+    },
+    "gpt-6-3-astra": {
+      "claude": 0,
+      "pares": 0
+    },
+    "claude-opus-5-6": {
+      "claude": 0,
+      "pares": 0
+    },
+    "gpt-6-2-sol": {
+      "claude": 0,
+      "pares": 0
+    }
+  },
+  "bracos": {
+    "modelos": {
+      "gpt-6.3-astra": {
+        "limpo": 10,
+        "votos": 54,
+        "parte_limpo": 0.185,
+        "p": 0.3,
+        "mesma_condicao": [
+          1.0,
+          0.833,
+          0.667,
+          0.833,
+          0.667,
+          0.667
+        ],
+        "entre_condicoes": [
+          0.5,
+          0.667,
+          0.667,
+          1.0,
+          1.0,
+          1.0,
+          0.833,
+          1.0,
+          1.0
+        ]
+      },
+      "gpt-6.2-sol": {
+        "limpo": 39,
+        "votos": 54,
+        "parte_limpo": 0.722,
+        "p": 0.2,
+        "mesma_condicao": [
+          0.667,
+          0.667,
+          0.667,
+          0.5,
+          0.833,
+          1.0
+        ],
+        "entre_condicoes": [
+          0.667,
+          0.667,
+          1.0,
+          0.667,
+          0.833,
+          0.833,
+          0.667,
+          0.833,
+          1.0
+        ]
+      },
+      "gpt-6-luna": {
+        "limpo": 66,
+        "votos": 72,
+        "parte_limpo": 0.917,
+        "p": 0.1,
+        "mesma_condicao": [
+          0.625,
+          0.875,
+          1.0,
+          0.875,
+          0.875,
+          0.875
+        ],
+        "entre_condicoes": [
+          1.0,
+          1.0,
+          0.875,
+          1.0,
+          1.0,
+          1.0,
+          0.875,
+          1.0,
+          0.5
+        ]
+      }
+    },
+    "media_limpo": 0.608,
+    "p": 0.362,
+    "divisoes": 8000,
+    "mudou": false
+  }
+}

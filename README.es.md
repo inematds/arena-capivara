@@ -11,7 +11,17 @@ Inspirado en el benchmark del pelícano en bicicleta de Simon Willison.
 ## 📖 Guía y resultados
 
 - Guía (qué es, cómo correrlo, cómo armar tu propio benchmark): **https://inematds.github.io/arena-capivara/guia/es/**
-- Resultado de las seis rondas (clasificación, galería, código de cada SVG): **https://inematds.github.io/arena-capivara/resultados/es/**
+- Resultado de las siete rondas (clasificación, galería, código de cada SVG): **https://inematds.github.io/arena-capivara/resultados/es/**
+
+## Ronda 7 (29/12/2026): Codex con y sin las reglas del usuario
+
+| Modelo, en high | Con las reglas | Limpio |
+|---|---|---|
+| GPT-6.3 Astra | 44/54 | 10/54 |
+| GPT-6.2 Sol | 15/54 | 39/54 |
+| GPT-6 Luna | 6/72 | 66/72 |
+
+En las rondas 1 a 6, Claude dibujó sin configuración personal, pero Codex recibía además las reglas (`AGENTS.md`), las skills y los plugins de quien ejecuta la arena. Aquí, cada modelo hizo tres dibujos de cada forma, y estos solo se enfrentaron dentro del mismo modelo. **No se pudo ver un efecto consistente:** sin las reglas, a Luna y a Sol les fue mejor y a Astra le fue peor. Según el criterio registrado antes de generar, esto no cuenta como cambio (p = 0,36). Tampoco prueba que las reglas no influyan: con tres dibujos de cada forma, la prueba solo detecta efectos grandes. Tres de los nueve dibujos con las reglas leyeron archivos personales de instrucciones antes de dibujar, y uno de ellos vio su propio dibujo y lo corrigió. Las tablas anteriores quedan como se publicaron. Los 300 votos, con su motivo, están en `resultados/painel-*-rodada7.jsonl`.
 
 ## Ronda 6 (29/12/2026): la misma prueba, con el pedido en inglés
 
@@ -117,20 +127,22 @@ python3 arena/galeria.py         # resultados/index.html (+ en/ es/)
 
 Las imágenes de los enfrentamientos (`resultados/pares/`) no están en el repositorio; `renderizar.py` las recrea.
 
-Modelo nuevo: agrégalo en `arena/modelos.json` con `"rodada": 7` y ejecuta los mismos pasos. Cada ronda tiene sus archivos; las anteriores no cambian.
+Modelo nuevo: agrégalo en `arena/modelos.json` con `"rodada": 8` y ejecuta los mismos pasos. Cada ronda tiene sus archivos; las anteriores no cambian.
 
 Para comparar esfuerzos, pon `"esforco": "low"` o `"high"` en cada dibujo y el número de la ronda en `"fechadas"`: así se convierte en una competencia aparte, como la ronda 5, y no afecta a las demás. Por ejemplo, el mismo modelo con dos ids:
 
 ```
-{"id": "meu-modelo-low",  "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · low",  "familia": "Anthropic", "rodada": 7, "esforco": "low"},
-{"id": "meu-modelo-high", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · high", "familia": "Anthropic", "rodada": 7, "esforco": "high"}
+{"id": "meu-modelo-low",  "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · low",  "familia": "Anthropic", "rodada": 8, "esforco": "low"},
+{"id": "meu-modelo-high", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · high", "familia": "Anthropic", "rodada": 8, "esforco": "high"}
 
-"fechadas": [5, 6, 7]
+"fechadas": [5, 6, 7, 8]
 ```
 
-Para comparar idiomas, escribe el pedido en `arena/prompt-en.txt` y pon en cada dibujo `"prompt": "en"` y, en `"anterior"`, el id del dibujo hecho en portugués. Después del juicio normal y antes del ranking, `python3 arena/julgar.py --rodada 7 --idioma` hace los enfrentamientos entre los idiomas.
+Para comparar idiomas, escribe el pedido en `arena/prompt-en.txt` y pon en cada dibujo `"prompt": "en"` y, en `"anterior"`, el id del dibujo hecho en portugués. Después del juicio normal y antes del ranking, `python3 arena/julgar.py --rodada 8 --idioma` hace los enfrentamientos entre los idiomas.
 
-Los jueces están en `modelos.json`, en el campo `juizes`: hoy son cuatro, dos de Claude y dos de GPT. Para usar otros jueces, registra un panel con el número de tu ronda (por ejemplo, `"7"`) y deja el de la ronda 4 como está. Ningún juez vota por su propio dibujo.
+Para ejecutar Codex sin tus reglas, skills y plugins, pon `"braco": "limpo"` en el dibujo. Para comparar las dos formas, como en la ronda 7, haz varios dibujos con `"braco": "maquina"` y `"braco": "limpo"`, numera cada uno en `"amostra"` y pon el número de la ronda en `"fechadas"` y en `"mesmo_modelo"`.
+
+Los jueces están en `modelos.json`, en el campo `juizes`: hoy son cuatro, dos de Claude y dos de GPT. Para usar otros jueces, registra un panel con el número de tu ronda (por ejemplo, `"8"`) y deja el de la ronda 4 como está. Ningún juez vota por su propio dibujo.
 
 Proyecto hermano, de la misma charla: [Tríada Letal](https://inematds.github.io/triade-letal/guia/es/), cuando un agente de IA puede filtrar tus datos.
 

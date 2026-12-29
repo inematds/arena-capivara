@@ -53,3 +53,6 @@ Formato: `- AAAA-MM-DD HH:MM · fato|aprendizado|glossário|armadilha · texto`
 - **"Mudou" = mesma direção nos três modelos E p < 0,05 (dois lados) no teste dos 8.000.** Fora disso: "não deu para ver diferença", que não é "não muda". Resultado por modelo é só descrição (com 3 + 3, o menor p possível é 0,10).
 - Geração refeita só por erro do motor, igual nos dois lados. Desenho que ler arquivos do usuário fica e é anotado.
 - Rodadas 1 a 6 não são refeitas nem alteradas por causa disso; no máximo, nota datada.
+- 29/12, gerados 18/18 sem erro do motor (anotado antes de haver placar). Limpo: 0 de 9 usou ferramenta. Com regras: 3 de 9 usaram, e os três leram o `CLAUDE.md` e memórias (`sol-maquina-1`, `sol-maquina-2`, `astra-maquina-2`). O `astra-maquina-2` ainda renderizou o SVG, viu a imagem e ajustou; o `sol-maquina-1` renderizou só para validar. Todos ficam na disputa, como previsto no critério.
+- O limpo continua com o terminal ligado (só leitura); não usou, mas poderia. O Claude da arena roda sem ferramenta nenhuma.
+- 29/12, placar da rodada 7 (limpo × com regras): Astra 10 × 44, Sol 39 × 15, Luna 66 × 6. Direções diferentes, p = 0,36: **pelo critério, não deu para ver diferença consistente**. Nada de rodadas anteriores é refeito. Mesmo jeito, mesmo modelo: o preferido leva 72 a 85% dos votos, ou seja, a sorte pesa muito com 1 desenho por modelo.
