@@ -30,7 +30,7 @@ Inspired by Simon Willison's pelican-riding-a-bicycle benchmark.
 | Claude Fable 5.2 | 31/36 | 36/36 | 54/54 |
 | Claude Sonnet 5.6 | 38/54 | 50/54 | 72/72 |
 
-Six models, three new drawings each, without the user's rules, skills and plugins on either side. Claude got 400 of 432 votes against the GPT models and came out ahead in all nine matchups between models, according to the judges from both companies. **By the criterion recorded before generating, the lead holds up in this test:** only 8 of the 48,620 possible splits of the drawings gave a difference that was equal or larger. What mattered most was whether the animal looked like a capybara: in the 122 votes where Astra lost to Claude, 71 reasons mention a "bear", and 45 say Astra's finish or bicycle was better. This applies to this prompt and these six models, and it doesn't measure how much the rules mattered before. The 840 votes, each with its reason, are in `resultados/painel-*-rodada8.jsonl`.
+Six models, three new drawings each, without the user's rules, skills and plugins on either side. Claude got 400 of 432 votes against the GPT models and came out ahead in all nine matchups between models, according to the judges from both companies. **By the criterion recorded before generating, the lead holds up in this test:** only 8 of the 48,620 possible splits of the drawings gave a difference that was equal or larger. What mattered most was whether the animal looked like a capybara: in the 122 votes where Astra lost to Claude, 71 reasons mention a "bear", and 68 praise its finish even while voting against it. This applies to this prompt and these six models, and it doesn't measure how much the rules mattered before. The 840 votes, each with its reason, are in `resultados/painel-*-rodada8.jsonl`.
 
 ## Round 7 (December 29, 2026): Codex with and without the user's rules
 
@@ -165,7 +165,7 @@ For multiple attempts per model, as in round 8, register each drawing with its o
 
 To run Codex without your rules, skills and plugins, add `"braco": "limpo"` to the drawing's line in `arena/modelos.json` (it uses the login saved in `auth.json`, in the Codex folder). To compare the two setups, as in round 7, register at least two drawings with `"braco": "maquina"` and two with `"braco": "limpo"` for each model, all with new ids and numbered in `"amostra"`. Then add the new round number to both lists: `"fechadas": [5, 6, 7, 8, 9]` and `"mesmo_modelo": [7, 9]`. Before judging, run `python3 arena/renderizar.py --rodada 9` and check that each model has at least two valid drawings for each setup; if any are missing, register one more and generate again.
 
-The judges are listed in `modelos.json`, in the `juizes` field: today there are four, two from Claude and two from GPT. To use other judges, register a panel with your round number (for example, `"9"`) and leave the round 4 one as it is. No judge votes on its own drawing.
+The judges are listed in `modelos.json`, in the `juizes` field: today there are four, two from Claude and two from GPT. To use other judges, register a panel with your round number (for example, `"9"`) and leave the round 4 one as it is. No judge votes on its own drawing. The judges run through a Claude or Codex subscription: an Ollama model can draw, but it can't judge.
 
 Sister project from the same talk: [Lethal Trifecta](https://inematds.github.io/triade-letal/guia/en/), when an AI agent can leak your data.
 

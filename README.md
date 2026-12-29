@@ -30,7 +30,7 @@ Inspirado no benchmark do pelicano de bicicleta de Simon Willison.
 | Claude Fable 5.2 | 31/36 | 36/36 | 54/54 |
 | Claude Sonnet 5.6 | 38/54 | 50/54 | 72/72 |
 
-Seis modelos, três desenhos novos cada, sem as regras, skills e plugins do usuário em nenhum dos lados. O Claude levou 400 de 432 votos contra os GPT e ficou à frente nos nove confrontos entre modelos, para os juízes das duas empresas. **Pelo critério gravado antes de gerar, a vantagem se confirma neste teste:** só 8 das 48.620 divisões possíveis dos desenhos deram diferença igual ou maior. O que mais pesou foi o animal parecer uma capivara: nos 122 votos em que o Astra perdeu para o Claude, 71 motivos falam em "urso", e 45 dizem que o acabamento ou a bicicleta do Astra eram melhores. Vale para este pedido e estes seis modelos, e não mede quanto as regras pesaram antes. Os 840 votos, com motivo, estão em `resultados/painel-*-rodada8.jsonl`.
+Seis modelos, três desenhos novos cada, sem as regras, skills e plugins do usuário em nenhum dos lados. O Claude levou 400 de 432 votos contra os GPT e ficou à frente nos nove confrontos entre modelos, para os juízes das duas empresas. **Pelo critério gravado antes de gerar, a vantagem se confirma neste teste:** só 8 das 48.620 divisões possíveis dos desenhos deram diferença igual ou maior. O que mais pesou foi o animal parecer uma capivara: nos 122 votos em que o Astra perdeu para o Claude, 71 motivos falam em "urso", e 68 elogiam o acabamento dele mesmo votando contra. Vale para este pedido e estes seis modelos, e não mede quanto as regras pesaram antes. Os 840 votos, com motivo, estão em `resultados/painel-*-rodada8.jsonl`.
 
 ## Rodada 7 (29/12/2026): o Codex com e sem as regras do usuário
 
@@ -165,7 +165,7 @@ Para várias tentativas por modelo, como na rodada 8, cadastre cada desenho com 
 
 Para rodar o Codex sem as suas regras, skills e plugins, ponha `"braco": "limpo"` na linha do desenho em `arena/modelos.json` (ele usa o login gravado em `auth.json`, na pasta do Codex). Para comparar os dois jeitos, como na rodada 7, cadastre para cada modelo pelo menos dois desenhos com `"braco": "maquina"` e dois com `"braco": "limpo"`, todos com ids novos e numerados em `"amostra"`. Depois, acrescente o número da rodada nova às duas listas: `"fechadas": [5, 6, 7, 8, 9]` e `"mesmo_modelo": [7, 9]`. Antes de julgar, rode `python3 arena/renderizar.py --rodada 9` e confira se cada modelo ficou com pelo menos dois desenhos válidos de cada jeito; se faltar, cadastre mais um e gere de novo.
 
-Os juízes estão em `modelos.json`, no campo `juizes`: hoje são quatro, dois do Claude e dois do GPT. Para usar outros juízes, cadastre um painel com o número da sua rodada (por exemplo, `"9"`) e deixe o da rodada 4 como está. Nenhum juiz vota no próprio desenho.
+Os juízes estão em `modelos.json`, no campo `juizes`: hoje são quatro, dois do Claude e dois do GPT. Para usar outros juízes, cadastre um painel com o número da sua rodada (por exemplo, `"9"`) e deixe o da rodada 4 como está. Nenhum juiz vota no próprio desenho. Os juízes rodam pela assinatura do Claude ou do Codex: um modelo do Ollama pode desenhar, mas não julgar.
 
 Projeto irmão, da mesma palestra: [Tríade Letal](https://inematds.github.io/triade-letal/guia/), quando um agente de IA pode vazar seus dados.
 

@@ -159,7 +159,7 @@
     <figure><img src="../assets/rodada8-claude.jpg" alt="Nueve capibaras en bicicleta hechos por Claude: tres de Opus 5.6, tres de Fable 5.2 y tres de Sonnet 5.6" loading="lazy"><figcaption><b>Claude</b>, de arriba abajo: Opus 5.6 (92% de los votos contra los otros modelos), Fable 5.2 (72%) y Sonnet 5.6 (66%).</figcaption></figure>
     <figure><img src="../assets/rodada8-gpt.jpg" alt="Nueve capibaras en bicicleta hechos por los GPT: tres de GPT-6.2 Sol, tres de GPT-6.3 Astra y tres de GPT-6 Luna" loading="lazy"><figcaption><b>GPT</b>, de arriba abajo: GPT-6.2 Sol (48%), GPT-6.3 Astra (32%) y GPT-6 Luna (1%).</figcaption></figure>
   </div>
-  <p class="sub" style="margin:18px 0 44px">Lo que más pesó fue que el animal pareciera un capibara. En los 122 votos en los que GPT-6.3 Astra perdió contra Claude, 71 motivos mencionan "oso", y 45 dicen que el acabado o la bicicleta de Astra eran mejores. Lección para tu prueba: la pregunta que le haces al juez decide qué gana. El resultado vale para este pedido y estos seis modelos. <a href="../../resultados/es/#rodada8">Ver los 18 dibujos y los votos →</a></p>
+  <p class="sub" style="margin:18px 0 44px">Lo que más pesó fue que el animal pareciera un capibara. En los 122 votos en los que GPT-6.3 Astra perdió contra Claude, 71 motivos hablan de "oso", y 68 elogian su acabado aun votando en contra. Lección para tu prueba: la pregunta que le haces al juez decide qué gana. El resultado vale para este pedido y estos seis modelos. <a href="../../resultados/es/#rodada8">Ver los 18 dibujos y los votos →</a></p>
   <span class="chip">Ronda 7 · 29/12/2026</span>
   <h2>¿Tus reglas cambian el dibujo de Codex?</h2>
   <p class="sub">Quienes usan Codex todos los días van guardando en él reglas, skills y plugins. En las rondas 1 a 6, Codex dibujó con todo eso activado, mientras que Claude dibujaba sin nada. Ahora, tres modelos GPT dibujaron tres veces con las reglas y tres veces con el Codex limpio. Sin las reglas, dos modelos lo hicieron mejor y uno lo hizo peor: no apareció un efecto consistente en estos tres modelos.</p>
@@ -290,7 +290,7 @@
 
   <div class="step"><div class="b">5</div><div>
     <h3>Llama al juez (y a un segundo juez)</h3>
-    <p>Los jueces están en <code>modelos.json</code>, en el campo <code>juizes</code>: hoy son cuatro, dos de Claude y dos de GPT. Para usar otros jueces, registra un panel con el número de tu ronda (por ejemplo, <code>"9"</code>) y deja el de la ronda 4 como está. Ningún juez vota por su propio dibujo.</p>
+    <p>Los jueces están en <code>modelos.json</code>, en el campo <code>juizes</code>: hoy son cuatro, dos de Claude y dos de GPT. Para usar otros jueces, registra un panel con el número de tu ronda (por ejemplo, <code>"9"</code>) y deja el de la ronda 4 como está. Ningún juez vota por su propio dibujo. Los jueces funcionan con la suscripción de Claude o de Codex: un modelo de Ollama puede dibujar, pero no juzgar.</p>
 <pre><span class="k">python3 arena/julgar.py --paralelo 4</span></pre>
   </div></div>
 

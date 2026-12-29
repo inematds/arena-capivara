@@ -30,7 +30,7 @@ Inspirado en el benchmark del pelícano en bicicleta de Simon Willison.
 | Claude Fable 5.2 | 31/36 | 36/36 | 54/54 |
 | Claude Sonnet 5.6 | 38/54 | 50/54 | 72/72 |
 
-Seis modelos, tres dibujos nuevos cada uno, sin las reglas, skills y plugins del usuario en ninguno de los dos lados. Claude se llevó 400 de 432 votos contra los GPT y quedó por delante en los nueve enfrentamientos entre modelos, para los jueces de las dos empresas. **Según el criterio que quedó registrado antes de generar, la ventaja se confirma en esta prueba:** solo 8 de las 48.620 divisiones posibles de los dibujos dieron una diferencia igual o mayor. Lo que más pesó fue que el animal pareciera un capibara: en los 122 votos en los que Astra perdió contra Claude, 71 motivos hablan de "oso", y 45 dicen que el acabado o la bicicleta de Astra eran mejores. Esto vale para este pedido y estos seis modelos, y no mide cuánto pesaron las reglas antes. Los 840 votos, con su motivo, están en `resultados/painel-*-rodada8.jsonl`.
+Seis modelos, tres dibujos nuevos cada uno, sin las reglas, skills y plugins del usuario en ninguno de los dos lados. Claude se llevó 400 de 432 votos contra los GPT y quedó por delante en los nueve enfrentamientos entre modelos, para los jueces de las dos empresas. **Según el criterio que quedó registrado antes de generar, la ventaja se confirma en esta prueba:** solo 8 de las 48.620 divisiones posibles de los dibujos dieron una diferencia igual o mayor. Lo que más pesó fue que el animal pareciera un capibara: en los 122 votos en los que Astra perdió contra Claude, 71 motivos hablan de "oso", y 68 elogian su acabado aun votando en contra. Esto vale para este pedido y estos seis modelos, y no mide cuánto pesaron las reglas antes. Los 840 votos, con su motivo, están en `resultados/painel-*-rodada8.jsonl`.
 
 ## Ronda 7 (29/12/2026): Codex con y sin las reglas del usuario
 
@@ -165,7 +165,7 @@ Para hacer varios intentos por modelo, como en la ronda 8, registra cada dibujo 
 
 Para ejecutar Codex sin tus reglas, skills y plugins, pon `"braco": "limpo"` en la línea del dibujo en `arena/modelos.json` (usa el inicio de sesión guardado en `auth.json`, en la carpeta de Codex). Para comparar las dos formas, como en la ronda 7, registra para cada modelo al menos dos dibujos con `"braco": "maquina"` y dos con `"braco": "limpo"`, todos con ids nuevos y numerados en `"amostra"`. Después, agrega el número de la nueva ronda a las dos listas: `"fechadas": [5, 6, 7, 8, 9]` y `"mesmo_modelo": [7, 9]`. Antes de juzgar, ejecuta `python3 arena/renderizar.py --rodada 9` y comprueba que cada modelo tenga al menos dos dibujos válidos de cada forma; si falta alguno, registra uno más y vuelve a generarlos.
 
-Los jueces están en `modelos.json`, en el campo `juizes`: hoy son cuatro, dos de Claude y dos de GPT. Para usar otros jueces, registra un panel con el número de tu ronda (por ejemplo, `"9"`) y deja el de la ronda 4 como está. Ningún juez vota por su propio dibujo.
+Los jueces están en `modelos.json`, en el campo `juizes`: hoy son cuatro, dos de Claude y dos de GPT. Para usar otros jueces, registra un panel con el número de tu ronda (por ejemplo, `"9"`) y deja el de la ronda 4 como está. Ningún juez vota por su propio dibujo. Los jueces funcionan con la suscripción de Claude o de Codex: un modelo de Ollama puede dibujar, pero no juzgar.
 
 Proyecto hermano, de la misma charla: [Tríada Letal](https://inematds.github.io/triade-letal/guia/es/), cuando un agente de IA puede filtrar tus datos.
 

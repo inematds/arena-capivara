@@ -96,6 +96,8 @@ def julgar_painel(a):
     for j in painel(a.rodada):
         if a.painel not in ("todos", j["id"]):
             continue
+        if j["motor"] not in ("claude", "codex"):
+            raise SystemExit(f"Juiz {j['id']}: motor \"{j['motor']}\" não julga. Use claude ou codex.")
         saida = arquivo_rodada(f"{'idioma' if a.idioma else 'painel'}-{j['id']}", a.rodada, "jsonl")
         feitos = set()
         if saida.exists():

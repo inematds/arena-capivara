@@ -159,7 +159,7 @@
     <figure><img src="../assets/rodada8-claude.jpg" alt="Nine capybaras on bicycles made by Claude: three by Opus 5.6, three by Fable 5.2 and three by Sonnet 5.6" loading="lazy"><figcaption><b>Claude</b>, top to bottom: Opus 5.6 (92% of the votes against the other models), Fable 5.2 (72%) and Sonnet 5.6 (66%).</figcaption></figure>
     <figure><img src="../assets/rodada8-gpt.jpg" alt="Nine capybaras on bicycles made by the GPT models: three by GPT-6.2 Sol, three by GPT-6.3 Astra and three by GPT-6 Luna" loading="lazy"><figcaption><b>GPT</b>, top to bottom: GPT-6.2 Sol (48%), GPT-6.3 Astra (32%) and GPT-6 Luna (1%).</figcaption></figure>
   </div>
-  <p class="sub" style="margin:18px 0 44px">What mattered most was whether the animal looked like a capybara. In the 122 votes where GPT-6.3 Astra lost to Claude, 71 of the reasons mention a "bear", and 45 say Astra's finish or bicycle was better. The lesson for your own test: the question you ask the judge decides what wins. The result applies to this prompt and these six models. <a href="../../resultados/en/#rodada8">See the 18 drawings and the votes →</a></p>
+  <p class="sub" style="margin:18px 0 44px">What mattered most was whether the animal looked like a capybara. In the 122 votes where GPT-6.3 Astra lost to Claude, 71 reasons mention a "bear", and 68 praise its finish even while voting against it. The lesson for your own test: the question you ask the judge decides what wins. The result applies to this prompt and these six models. <a href="../../resultados/en/#rodada8">See the 18 drawings and the votes →</a></p>
   <span class="chip">Round 7 · December 29, 2026</span>
   <h2>Do your rules change what Codex draws?</h2>
   <p class="sub">People who use Codex every day set it up with their own rules, skills and plugins. In rounds 1 through 6, it drew with all of that turned on, while Claude drew with none of it. Now, three GPT models have each drawn three times with the rules and three times with a clean Codex. Without the rules, two models did better and one did worse: no consistent effect showed up across these three models.</p>
@@ -290,7 +290,7 @@
 
   <div class="step"><div class="b">5</div><div>
     <h3>Call the judge (and a second judge)</h3>
-    <p>The judges are listed in <code>modelos.json</code>, in the <code>juizes</code> field: today there are four, two from Claude and two from GPT. To use other judges, register a panel with your round number (for example, <code>"9"</code>) and leave the round 4 one as it is. No judge votes on its own drawing.</p>
+    <p>The judges are listed in <code>modelos.json</code>, in the <code>juizes</code> field: today there are four, two from Claude and two from GPT. To use other judges, register a panel with your round number (for example, <code>"9"</code>) and leave the round 4 one as it is. No judge votes on its own drawing. The judges run through a Claude or Codex subscription: an Ollama model can draw, but it can't judge.</p>
 <pre><span class="k">python3 arena/julgar.py --paralelo 4</span></pre>
   </div></div>
 
