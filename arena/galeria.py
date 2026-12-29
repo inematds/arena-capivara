@@ -288,7 +288,7 @@ def bloco_bracos(lg, dados, tx, itens, data, pre, extra):
             + "</div>" for b in ("maquina", "limpo"))
         cartoes += f"<div class='card'><div class='info nm'>{nome}</div>{filas}</div>"
         linhas += (f"<tr><td><b>{nome.replace('-', '&#8209;', 1)}</b></td><td>{votos['maquina']}/{d['votos']}</td><td>{votos['limpo']}/{d['votos']}</td>"
-                   f"<td>{pct(sum(d['entre_condicoes']) / len(d['entre_condicoes']))}</td><td>{pct(sum(d['mesma_condicao']) / len(d['mesma_condicao']))}</td></tr>")
+                   f"<td>{pct(sum(d['entre_condicoes']) / len(d['entre_condicoes']))}</td><td>{pct(sum(d['mesma_condicao']) / len(d['mesma_condicao'])) if d['mesma_condicao'] else '–'}</td></tr>")
     cols = "".join(f"<th>{c}</th>" for c in tx["bracos_cols"])
     return f"""<div class="rodada" id="rodada{dados['rodada']}"><span class='chip'>{RODADAS[lg]['chip'].format(n=dados['rodada'], data=data)}</span><h2>{tx['titulo'].format(**extra)}</h2><p>{tx['intro']}</p>
 <section><h2>{tx['bracos']}</h2><p>{tx['bracos_txt']}</p><div class="tblw"><table class="tbl"><thead><tr>{cols}</tr></thead><tbody>{linhas}</tbody></table></div><p class="mut">{tx['bracos_nota']}</p><div class="nivs">{cartoes}</div></section>

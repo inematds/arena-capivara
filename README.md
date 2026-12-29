@@ -142,7 +142,7 @@ Para comparar esforços, ponha `"esforco": "low"` ou `"high"` em cada desenho e 
 
 Para comparar idiomas, escreva o pedido em `arena/prompt-en.txt` e ponha em cada desenho `"prompt": "en"` e, em `"anterior"`, o id do desenho feito em português. Depois do julgamento normal e antes do ranking, `python3 arena/julgar.py --rodada 8 --idioma` faz os confrontos entre os idiomas.
 
-Para rodar o Codex sem as suas regras, skills e plugins, ponha `"braco": "limpo"` no desenho (ele usa o login gravado em `auth.json`, na pasta do Codex). Para comparar os dois jeitos, como na rodada 7, cadastre vários desenhos com ids novos, metade com `"braco": "maquina"` e metade com `"braco": "limpo"`, numere cada um em `"amostra"` e ponha o número da rodada nova em `"fechadas"` e em `"mesmo_modelo"`.
+Para rodar o Codex sem as suas regras, skills e plugins, ponha `"braco": "limpo"` na linha do desenho em `arena/modelos.json` (ele usa o login gravado em `auth.json`, na pasta do Codex). Para comparar os dois jeitos, como na rodada 7, cadastre para cada modelo pelo menos dois desenhos com `"braco": "maquina"` e dois com `"braco": "limpo"`, todos com ids novos e numerados em `"amostra"`. Depois, acrescente o número da rodada nova às duas listas: `"fechadas": [5, 6, 7, 8]` e `"mesmo_modelo": [7, 8]`.
 
 Os juízes estão em `modelos.json`, no campo `juizes`: hoje são quatro, dois do Claude e dois do GPT. Para usar outros juízes, cadastre um painel com o número da sua rodada (por exemplo, `"8"`) e deixe o da rodada 4 como está. Nenhum juiz vota no próprio desenho.
 

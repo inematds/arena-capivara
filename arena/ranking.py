@@ -103,6 +103,8 @@ def comparar_bracos(comps, jogos):
         ids = [c["id"] for c in comps if c["modelo"] == m]
         limpo = tuple(c["id"] for c in comps if c["modelo"] == m and c["braco"] == "limpo")
         outro = tuple(i for i in ids if i not in limpo)
+        if not limpo or not outro:  # sem os dois jeitos não há o que comparar
+            continue
         venceu, total = defaultdict(int), defaultdict(int)
         for j in jogos:
             if j["a"] in ids and j["b"] in ids:
@@ -118,6 +120,8 @@ def comparar_bracos(comps, jogos):
                       "mesma_condicao": [round(max(venceu[x, y], venceu[y, x]) / total[frozenset((x, y))], 3)
                                          for g in (limpo, outro) for x, y in itertools.combinations(g, 2)],
                       "entre_condicoes": [round(max(venceu[x, y], venceu[y, x]) / total[frozenset((x, y))], 3) for x in limpo for y in outro]}
+    if not reais:
+        return None
     media = sum(reais) / len(reais)
     combinadas = [sum(c) / len(c) for c in itertools.product(*nulos)]
     p = sum(abs(v - .5) >= abs(media - .5) - 1e-9 for v in combinadas) / len(combinadas)
