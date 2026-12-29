@@ -5,3 +5,4 @@
 - [ ] short da Arena: não feito (precisa protótipo aprovado pelo Nei)
 - [x] rodada 4 publicada em 28/12 (capacidades-ia aprovada 10; arena: última ressalva do kit corrigida sem nova conferência)
 - [x] rodada 5 publicada em 29/12 (low × high, 12 desenhos, 360 votos; revisor: arena 10 na conferência final, capacidades-ia 9)
+- [x] rodada 6 publicada em 29/12 (pedido em inglês, 440 votos; revisor: arena 10 na conferência final, capacidades-ia 9)

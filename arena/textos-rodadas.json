@@ -240,7 +240,7 @@
    "duelo": "Where English helped the most: {antes} vs. {novo}",
    "duelo_txt": "On the left, the prompt in Portuguese; on the right, in English. Here is what each eligible judge wrote, with A on the left and B on the right:",
    "como": [
-    "{n} valid drawings, all new, from {data}: six models, one attempt at each effort level. Compared with Round 5, the language of the request changed, and for the Claude models, so did the language of the system prompt, which switched to English. In both rounds, the GPT models' tool reads an instruction file in Portuguese on this machine. For this reason, the test does not isolate the effect of the request alone.",
+    "{n} valid drawings, all new, from {data}: six models, one attempt at each effort level. Compared with Round 5, the language of the prompt changed, and for the Claude models, so did the language of the system prompt, which switched to English. In both rounds, the GPT models' tool reads an instruction file in Portuguese on this machine. For this reason, the test does not isolate the effect of the prompt alone.",
     "Four judges, the same as in Round 5, with the same question in Portuguese, at low effort: Claude Fable 5.2, GPT-6.3 Astra, Claude Opus 5.6, and GPT-6.2 Sol. Each pair was seen in both orders, without the model names, effort level, or language.",
     "There are 360 votes in the contest, plus 80 more in the head-to-head between languages. No judge voted on a matchup involving a drawing by its own model. That's why, in the contest, the Sonnet and Luna drawings have 72 votes and the others have 54. Position follows the win percentage; when it is tied, ELO breaks the tie.",
     "In matchups of a Claude against a GPT, Claude won 189 of 192 votes.",
@@ -386,7 +386,7 @@
    "duelo": "Donde más ayudó el inglés: {antes} contra {novo}",
    "duelo_txt": "A la izquierda, el pedido en portugués; a la derecha, en inglés. Lo que escribió cada juez que podía votar, con A a la izquierda y B a la derecha:",
    "como": [
-    "{n} diseños válidos, todos nuevos, de {data}: seis modelos, un intento en cada esfuerzo. Con respecto a la ronda 5, cambió el idioma del pedido y, en los modelos Claude, también el del mensaje de sistema, que pasó al inglés. La herramienta de los modelos GPT lee, en las dos rondas, un archivo de instrucciones en portugués de esta máquina. Por eso, la prueba no aísla el efecto del pedido por sí solo.",
+    "{n} dibujos válidos, todos nuevos, de {data}: seis modelos, un intento en cada esfuerzo. Con respecto a la ronda 5, cambió el idioma del pedido y, en los modelos Claude, también el del mensaje de sistema, que pasó al inglés. La herramienta de los modelos GPT lee, en las dos rondas, un archivo de instrucciones en portugués de esta máquina. Por eso, la prueba no aísla el efecto del pedido por sí solo.",
     "Cuatro jueces, los mismos de la ronda 5, con la misma pregunta en portugués, con esfuerzo bajo: Claude Fable 5.2, GPT-6.3 Astra, Claude Opus 5.6 y GPT-6.2 Sol. Cada par se vio en los dos órdenes, sin el nombre de los modelos, el esfuerzo ni el idioma.",
     "Son 360 votos en la competencia y otros 80 en el enfrentamiento entre idiomas. Ningún juez votó en un enfrentamiento con un dibujo de su propio modelo. Por eso, en la competencia, los dibujos de Sonnet y de Luna tienen 72 votos, y los demás, 54. La posición sigue el porcentaje de victorias; cuando es igual, el ELO desempata.",
     "En los enfrentamientos de un Claude contra un GPT, Claude ganó 189 de los 192 votos.",
