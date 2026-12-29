@@ -150,11 +150,11 @@
 <section id="rodada"><div class="wrap">
   <span class="chip">Round 5 · December 29, 2026</span>
   <h2>Low vs. high: does thinking more help with drawing?</h2>
-  <p class="sub">Six models drew again, once at low effort and once at high effort. This is a separate contest with only these 12 drawings. Claude Fable 5.2 on high won all 54 votes it got; on low, it won 32 of 54. In total votes, high came out ahead for all six models. Head-to-head, the advantage was clear for Fable 5.2, GPT-6.3 Astra, and GPT-6 Luna, small for Claude Sonnet 5.6, and it was a tie for Claude Opus 5.6 and GPT-6.2 Sol.</p>
+  <p class="sub">Six models drew again, once at low effort and once at high effort. This is a separate contest with only these 12 drawings. Claude Fable 5.2 on high won all 54 votes it got; on low, it won 32 of 54. In total votes, high came out ahead for all six models. Head-to-head, the advantage was clear for Fable 5.2, GPT-6.3 Astra, and GPT-6 Luna, small for Claude Sonnet 5.6, and it was a tie for Claude Opus 5.6 and GPT-6.2 Sol. The request was for GPT-6.2 Luna, which isn't available on the subscription; GPT-6 Luna was used instead.</p>
   <div class="ex" style="grid-template-columns:1fr">
     <figure><img src="../assets/duelo-rodada5.jpg" alt="Claude Fable 5.2 on low on the left and on high on the right" loading="lazy"><figcaption>On the left, Fable 5.2 on low; on the right, on high. High won all 6 votes. <a href="../../resultados/en/#rodada5">See the 12 drawings and the votes →</a></figcaption></figure>
   </div>
-  <p class="sub" style="margin:18px 0 44px">The judges and the question are the same as in Round 4, and no judge voted on a matchup involving a drawing by its own model. There's only one drawing per effort level, so the difference could be luck. A lesson for your own testing: before paying for high effort, compare the two on your task.</p>
+  <p class="sub" style="margin:18px 0 44px">The judges and the question are the same as in Round 4, and no judge voted on a matchup involving a drawing by its own model. There's only one drawing per effort level, so the difference could be luck. Lesson for your test: before always leaving it on high effort, compare the two on your task.</p>
   <span class="chip">Round 4 · December 28, 2026</span>
   <h2>Four judges: Fable 5.1 and Opus 5.6 tied at the top</h2>
   <p class="sub">The judges are now Claude Fable 5.2, GPT-6.3 Astra, Claude Opus 5.6, and GPT-6.2 Sol. Claude Fable 5.1 won 179 of 184 votes and Claude Opus 5.6 won 133 of 138. The three judges who voted on both put them ahead of all the others; Opus 5.6, which did not vote on its own drawing, put Fable 5.1 in 1st place. They are effectively tied: counting only the three judges that voted on both and the same opponents, each one won 130 of 132. The order comes from the overall percentage. GPT-6.2 Sol, 1st in round 3 for the main judge, dropped to 12th. The judges changed, and so did the question, which now looks first at whether the animal really is a capybara.</p>
@@ -265,7 +265,11 @@
 <span class="k">python3 arena/galeria.py</span>          <span class="c"># resultados/index.html (+ en/ es/)</span>
 <span class="k">python3 -m http.server 8000</span>      <span class="c"># open http://localhost:8000/resultados/</span></pre>
     <p>Is there a new model out? Add it to <code>modelos.json</code> with <code>"rodada": 6</code> and run the five steps again: the new round gets its own files and the old one doesn't change.</p>
-    <p>Want to compare effort levels? Put <code>"esforco": "low"</code> or <code>"high"</code> on each drawing and the round number in <code>"fechadas"</code>: it becomes a separate contest, like Round 5, and doesn't affect the others.</p>
+    <p>Want to compare effort levels? Put <code>"esforco": "low"</code> or <code>"high"</code> on each drawing and the round number in <code>"fechadas"</code>: it becomes a separate contest, like Round 5, and doesn't affect the others. For example, the same model with two IDs:</p>
+<pre>{"id": "meu-modelo-low",  "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · low",  "familia": "Anthropic", "rodada": 6, "esforco": "low"},
+{"id": "meu-modelo-high", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · high", "familia": "Anthropic", "rodada": 6, "esforco": "high"}
+
+"fechadas": [5, 6]</pre>
   </div></div>
 </div></section>
 

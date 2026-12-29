@@ -98,9 +98,9 @@ TXT = {
 
 # Textos das rodadas seguintes (PT é a fonte; EN/ES em arena/textos-rodadas.json, pelo tradutor central).
 RODADAS = json.loads((ARENA / "textos-rodadas.json").read_text())
-for _t in RODADAS.values():  # rodada sem texto próprio usa o "padrao"
+for _t in RODADAS.values():  # o que faltar no texto da rodada vem do "padrao"
     for _n in range(2, ultima_rodada() + 1):
-        _t.setdefault(str(_n), _t["padrao"])
+        _t[str(_n)] = {**_t["padrao"], **_t.get(str(_n), {})} if painel(_n) else _t[str(_n)]
 
 CSS = """
 :root{--bg:#0b0d10;--card:#13171c;--line:#232a33;--tx:#e8e6e1;--mut:#9aa3ad;--amb:#E2A23B;--sky:#38bdf8;--pro:#cbd5e1}
@@ -213,7 +213,7 @@ def bloco(lg, dados, data, outubro=None):
                  f"<div class='duelo'><img src='{pre}{img_duelo}' alt='' loading='lazy'></div>"
                  + (f"<blockquote>{nome1}{html.escape(motivo)}{t['motivo_nota']}</blockquote>" if motivo else "")
                  + (f"<blockquote><b>{dados['segundo_juiz'].split(':', 1)[1]}:</b> {html.escape(dados['duelo_motivo2'])}{t['motivo_nota']}</blockquote>" if dados.get("duelo_motivo2") else "")
-                 + "".join(f"<blockquote><b>{html.escape(n)} → {lado}:</b> {html.escape(m)}{t['motivo_nota']}</blockquote>" for n, lado, m in dados.get("duelo_motivos", []))
+                 + "".join(f"<blockquote><b>{html.escape(n)} → {lado}:</b> {html.escape(tx['motivos'][n]) if n in tx.get('motivos', {}) else html.escape(m) + t['motivo_nota']}</blockquote>" for n, lado, m in dados.get("duelo_motivos", []))
                  + "</section>")
 
     niveis = ""

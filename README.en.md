@@ -106,7 +106,14 @@ The matchup images (`resultados/pares/`) are not in the repository; `renderizar.
 
 New model: add it to `arena/modelos.json` with `"rodada": 6` and run the same steps. Each round has its own files; previous ones don't change.
 
-To compare effort levels, put `"esforco": "low"` or `"high"` on each drawing and the round number in `"fechadas"`: it becomes a separate contest, like Round 5, and doesn't affect the others.
+To compare effort levels, put `"esforco": "low"` or `"high"` on each drawing and the round number in `"fechadas"`: it becomes a separate contest, like Round 5, and doesn't affect the others. For example, the same model with two IDs:
+
+```
+{"id": "meu-modelo-low",  "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · low",  "familia": "Anthropic", "rodada": 6, "esforco": "low"},
+{"id": "meu-modelo-high", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · high", "familia": "Anthropic", "rodada": 6, "esforco": "high"}
+
+"fechadas": [5, 6]
+```
 
 The judges are listed in `modelos.json`, in the `juizes` field: today there are four, two from Claude and two from GPT. To use other judges, register a panel with your round number (for example, `"6"`) and leave the round 4 one as it is. No judge votes on its own drawing.
 

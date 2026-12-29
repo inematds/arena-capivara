@@ -106,7 +106,14 @@ Las imágenes de los enfrentamientos (`resultados/pares/`) no están en el repos
 
 Modelo nuevo: agrégalo en `arena/modelos.json` con `"rodada": 6` y ejecuta los mismos pasos. Cada ronda tiene sus archivos; las anteriores no cambian.
 
-Para comparar esfuerzos, pon `"esforco": "low"` o `"high"` en cada dibujo y el número de la ronda en `"fechadas"`: así se convierte en una competencia aparte, como la ronda 5, y no afecta a las demás.
+Para comparar esfuerzos, pon `"esforco": "low"` o `"high"` en cada dibujo y el número de la ronda en `"fechadas"`: así se convierte en una competencia aparte, como la ronda 5, y no afecta a las demás. Por ejemplo, el mismo modelo con dos ids:
+
+```
+{"id": "meu-modelo-low",  "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · low",  "familia": "Anthropic", "rodada": 6, "esforco": "low"},
+{"id": "meu-modelo-high", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · high", "familia": "Anthropic", "rodada": 6, "esforco": "high"}
+
+"fechadas": [5, 6]
+```
 
 Los jueces están en `modelos.json`, en el campo `juizes`: hoy son cuatro, dos de Claude y dos de GPT. Para usar otros jueces, registra un panel con el número de tu ronda (por ejemplo, `"6"`) y deja el de la ronda 4 como está. Ningún juez vota por su propio dibujo.
 

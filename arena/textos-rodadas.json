@@ -70,11 +70,14 @@
     "{n} desenhos válidos, uma tentativa por modelo. Modelos novos: {novo}, em {data}.",
     "{j} votos de juízes de IA, cada par nas duas ordens e sem o nome dos modelos. Nenhum juiz votou no próprio desenho. Vencer é preferência, não acerto.",
     "O lado esquerdo venceu {viesA} das vezes."
-   ]
+   ],
+   "niveis": "O mesmo modelo, low e high",
+   "niveis_txt": "Embaixo de cada desenho: a posição na rodada, a porcentagem de vitórias, os votos no confronto direto entre os dois e o tempo que o modelo levou.",
+   "direto": "direto: {v} de {t}"
   },
   "5": {
    "titulo": "Low contra high: seis modelos, dois desenhos cada",
-   "intro": "Uma disputa separada, só com 12 desenhos novos: cada modelo desenhou uma vez no esforço baixo (low) e uma no alto (high). O Claude Fable 5.2 no high venceu os 54 votos que recebeu. No total de votos, o high ficou à frente do low nos seis modelos. No confronto direto, a vantagem foi clara em três (Fable 5.2, GPT-6.3 Astra e GPT-6 Luna), pequena no Sonnet 5.6, e deu empate no Opus 5.6 e no GPT-6.2 Sol.",
+   "intro": "Uma disputa separada, só com 12 desenhos novos: cada modelo desenhou uma vez no esforço baixo (low) e uma no alto (high). O Claude Fable 5.2 no high venceu os 54 votos que recebeu. No total de votos, o high ficou à frente do low nos seis modelos. No confronto direto, a vantagem foi clara em três (Fable 5.2, GPT-6.3 Astra e GPT-6 Luna), pequena no Sonnet 5.6, e deu empate no Opus 5.6 e no GPT-6.2 Sol. O pedido era o GPT-6.2 Luna, que não está disponível na assinatura; no lugar entrou o GPT-6 Luna.",
    "total": "Vitórias, soma dos juízes",
    "niveis": "O mesmo modelo, low e high",
    "niveis_txt": "Embaixo de cada desenho: a posição entre os 12, a porcentagem de vitórias, os votos no confronto direto entre os dois e o tempo que o modelo levou.",
@@ -87,7 +90,6 @@
    ],
    "como": [
     "{n} desenhos válidos, todos novos, de {data}: seis modelos, uma tentativa em cada esforço. Os 25 desenhos da rodada 4 não entram aqui, e estes 12 não mudam as rodadas anteriores.",
-    "O pedido era o GPT-6.2 Luna, mas ele não está disponível na assinatura. No lugar entrou o GPT-6 Luna.",
     "Quatro juízes, os mesmos da rodada 4 e com a mesma pergunta, no esforço baixo: Claude Fable 5.2, GPT-6.3 Astra, Claude Opus 5.6 e GPT-6.2 Sol. Cada par foi visto nas duas ordens, sem o nome dos modelos nem o esforço.",
     "Nenhum juiz votou em confronto com desenho do próprio modelo, em nenhum esforço. Por isso os desenhos do Sonnet e do Luna têm 72 votos, e os outros, 54. Fable contra Opus foi julgado só pelos dois GPT; Astra contra Sol, só pelos dois Claude.",
     "Nos confrontos de um Claude contra um GPT, o Claude venceu 191 dos 192 votos. Os dois juízes da OpenAI deram ao Claude todos os 96 votos deles.",
@@ -168,11 +170,14 @@
     "{n} valid drawings, one attempt per model. New models: {novo}, on {data}.",
     "{j} votes from AI judges, each pair in both orders and without the model names. No judge voted on its own drawing. Winning reflects preference, not correctness.",
     "The left side won {viesA} of the time."
-   ]
+   ],
+   "niveis": "Same model, low and high",
+   "niveis_txt": "Below each drawing: its rank in the round, its win percentage, the votes in the head-to-head between the two, and the time the model took.",
+   "direto": "head-to-head: {v} of {t}"
   },
   "5": {
    "titulo": "Low vs. high: six models, two drawings each",
-   "intro": "A separate contest with only 12 new drawings: each model drew once at low effort and once at high effort. Claude Fable 5.2 on high won all 54 votes it got. In total votes, high came out ahead of low for all six models. Head-to-head, the advantage was clear for three (Fable 5.2, GPT-6.3 Astra, and GPT-6 Luna), small for Sonnet 5.6, and it was a tie for Opus 5.6 and GPT-6.2 Sol.",
+   "intro": "A separate contest with only 12 new drawings: each model drew once at low effort and once at high effort. Claude Fable 5.2 on high won all 54 votes it got. In total votes, high came out ahead of low for all six models. Head-to-head, the advantage was clear for three (Fable 5.2, GPT-6.3 Astra, and GPT-6 Luna), small for Sonnet 5.6, and it was a tie for Opus 5.6 and GPT-6.2 Sol. The request was for GPT-6.2 Luna, which isn't available on the subscription; GPT-6 Luna was used instead.",
    "total": "Wins, all judges combined",
    "niveis": "Same model, low and high",
    "niveis_txt": "Below each drawing: its rank among the 12, its win percentage, the votes in the head-to-head between the two, and the time the model took.",
@@ -181,7 +186,6 @@
    "duelo_txt": "Low on the left, high on the right. Here's what each judge eligible to vote wrote, with A on the left and B on the right:",
    "como": [
     "{n} valid drawings, all new, from {data}: six models, one attempt at each effort level. The 25 drawings from Round 4 aren't included here, and these 12 don't change the earlier rounds.",
-    "The request was for GPT-6.2 Luna, but it isn't available on the subscription. GPT-6 Luna took its place.",
     "Four judges, the same as in Round 4 and with the same question, at low effort: Claude Fable 5.2, GPT-6.3 Astra, Claude Opus 5.6, and GPT-6.2 Sol. Each pair was shown in both orders, without the model names or effort levels.",
     "No judge voted on a matchup involving a drawing by its own model, at either effort level. That's why the Sonnet and Luna drawings have 72 votes, and the others have 54. Fable vs. Opus was judged only by the two GPTs; Astra vs. Sol, only by the two Claudes.",
     "In matchups between a Claude and a GPT, the Claude won 191 of 192 votes. The two OpenAI judges gave all 96 of their votes to Claude.",
@@ -192,7 +196,12 @@
    "par": [
     "claude-fable-5-2-low",
     "claude-fable-5-2-high"
-   ]
+   ],
+   "motivos": {
+    "GPT-6.3 Astra": "The wide, square snout, small ears, and plump body make the capybara more recognizable, and the position of the paws on the pedals better conveys the motion of pedaling.",
+    "Claude Opus 5.6": "Both are recognizable capybaras, but B has a squarer, more anatomical snout and pedals more convincingly, with both legs on the pedals, paws on the handlebars, and a bicycle with a complete crankset, while A shows only one stiff leg.",
+    "GPT-6.2 Sol": "B shows a more recognizable capybara thanks to the wide, square snout, small ears, and plump body with no visible tail, and it also shows the seat and the placement of the paws on the handlebars and pedals more clearly."
+   }
   }
  },
  "es": {
@@ -266,11 +275,14 @@
     "{n} dibujos válidos, un intento por modelo. Modelos nuevos: {novo}, el {data}.",
     "{j} votos de jueces de IA, cada par en ambos órdenes y sin el nombre de los modelos. Ningún juez votó por su propio dibujo. Ganar refleja una preferencia, no un acierto.",
     "El lado izquierdo ganó {viesA} de las veces."
-   ]
+   ],
+   "niveis": "El mismo modelo, low y high",
+   "niveis_txt": "Debajo de cada dibujo: la posición en la ronda, el porcentaje de victorias, los votos en el enfrentamiento directo entre los dos y el tiempo que tardó el modelo.",
+   "direto": "directo: {v} de {t}"
   },
   "5": {
    "titulo": "Low contra high: seis modelos, dos dibujos cada uno",
-   "intro": "Una competencia aparte, solo con 12 dibujos nuevos: cada modelo dibujó una vez con el esfuerzo bajo (low) y una con el alto (high). Claude Fable 5.2 en high ganó los 54 votos que recibió. En el total de votos, high quedó adelante de low en los seis modelos. En el enfrentamiento directo, la ventaja fue clara en tres (Fable 5.2, GPT-6.3 Astra y GPT-6 Luna), pequeña en Sonnet 5.6, y hubo empate en Opus 5.6 y GPT-6.2 Sol.",
+   "intro": "Una competencia aparte, solo con 12 dibujos nuevos: cada modelo dibujó una vez con el esfuerzo bajo (low) y una con el alto (high). Claude Fable 5.2 en high ganó los 54 votos que recibió. En el total de votos, high quedó adelante de low en los seis modelos. En el enfrentamiento directo, la ventaja fue clara en tres (Fable 5.2, GPT-6.3 Astra y GPT-6 Luna), pequeña en Sonnet 5.6, y hubo empate en Opus 5.6 y GPT-6.2 Sol. El pedido era GPT-6.2 Luna, que no está disponible en la suscripción; en su lugar se usó GPT-6 Luna.",
    "total": "Victorias, suma de los jueces",
    "niveis": "El mismo modelo, low y high",
    "niveis_txt": "Debajo de cada dibujo: la posición entre los 12, el porcentaje de victorias, los votos en el enfrentamiento directo entre los dos y el tiempo que tardó el modelo.",
@@ -279,7 +291,6 @@
    "duelo_txt": "Low a la izquierda, high a la derecha. Lo que escribió cada juez que podía votar, con A a la izquierda y B a la derecha:",
    "como": [
     "{n} dibujos válidos, todos nuevos, del {data}: seis modelos, un intento con cada esfuerzo. Los 25 dibujos de la ronda 4 no entran aquí, y estos 12 no cambian las rondas anteriores.",
-    "El pedido era GPT-6.2 Luna, pero no está disponible en la suscripción. En su lugar entró GPT-6 Luna.",
     "Cuatro jueces, los mismos de la ronda 4 y con la misma pregunta, con el esfuerzo bajo: Claude Fable 5.2, GPT-6.3 Astra, Claude Opus 5.6 y GPT-6.2 Sol. Cada par se vio en los dos órdenes, sin el nombre de los modelos ni el esfuerzo.",
     "Ningún juez votó en un enfrentamiento con un dibujo de su propio modelo, con ningún esfuerzo. Por eso los dibujos de Sonnet y de Luna tienen 72 votos, y los demás, 54. Fable contra Opus fue juzgado solo por los dos GPT; Astra contra Sol, solo por los dos Claude.",
     "En los enfrentamientos de un Claude contra un GPT, Claude ganó 191 de los 192 votos. Los dos jueces de OpenAI le dieron a Claude sus 96 votos.",
@@ -290,7 +301,12 @@
    "par": [
     "claude-fable-5-2-low",
     "claude-fable-5-2-high"
-   ]
+   ],
+   "motivos": {
+    "GPT-6.3 Astra": "El hocico ancho y cuadrado, las orejas pequeñas y el cuerpo rechoncho hacen que el capibara sea más reconocible, y la posición de las patas en los pedales transmite mejor el movimiento de pedalear.",
+    "Claude Opus 5.6": "Ambos son capibaras reconocibles, pero B tiene un hocico más cuadrado y anatómico y pedalea de forma más convincente, con las dos piernas en los pedales, las patas en el manubrio y una bicicleta con biela completa, mientras que A muestra solo una pierna rígida.",
+    "GPT-6.2 Sol": "B muestra un capibara más reconocible por el hocico ancho y cuadrado, las orejas pequeñas y el cuerpo rechoncho sin cola visible, además de que deja más claros el asiento y el apoyo de las patas en el manubrio y en los pedales."
+   }
   }
  }
 }

@@ -151,11 +151,11 @@
 <section id="rodada"><div class="wrap">
   <span class="chip">Rodada 5 · 29/12/2026</span>
   <h2>Low contra high: pensar mais ajuda a desenhar?</h2>
-  <p class="sub">Seis modelos desenharam de novo, uma vez no esforço baixo (low) e outra no alto (high). É uma disputa separada, só com esses 12 desenhos. O Claude Fable 5.2 no high venceu os 54 votos que recebeu; no low, venceu 32 de 54. No total de votos, o high ficou à frente nos seis modelos. No confronto direto, a vantagem foi clara no Fable 5.2, no GPT-6.3 Astra e no GPT-6 Luna, pequena no Claude Sonnet 5.6, e deu empate no Claude Opus 5.6 e no GPT-6.2 Sol.</p>
+  <p class="sub">Seis modelos desenharam de novo, uma vez no esforço baixo (low) e outra no alto (high). É uma disputa separada, só com esses 12 desenhos. O Claude Fable 5.2 no high venceu os 54 votos que recebeu; no low, venceu 32 de 54. No total de votos, o high ficou à frente nos seis modelos. No confronto direto, a vantagem foi clara no Fable 5.2, no GPT-6.3 Astra e no GPT-6 Luna, pequena no Claude Sonnet 5.6, e deu empate no Claude Opus 5.6 e no GPT-6.2 Sol. O pedido era o GPT-6.2 Luna, que não está disponível na assinatura; no lugar entrou o GPT-6 Luna.</p>
   <div class="ex" style="grid-template-columns:1fr">
     <figure><img src="assets/duelo-rodada5.jpg" alt="Claude Fable 5.2 no low à esquerda e no high à direita" loading="lazy"><figcaption>À esquerda, o Fable 5.2 no low; à direita, no high. O high venceu os 6 votos. <a href="../resultados/#rodada5">Ver os 12 desenhos e os votos →</a></figcaption></figure>
   </div>
-  <p class="sub" style="margin:18px 0 44px">Os juízes e a pergunta são os da rodada 4, e nenhum juiz votou em confronto com desenho do próprio modelo. É um desenho por esforço, então a diferença pode ser sorte. Lição para o seu teste: antes de pagar pelo esforço alto, compare os dois na sua tarefa.</p>
+  <p class="sub" style="margin:18px 0 44px">Os juízes e a pergunta são os da rodada 4, e nenhum juiz votou em confronto com desenho do próprio modelo. É um desenho por esforço, então a diferença pode ser sorte. Lição para o seu teste: antes de deixar sempre no esforço alto, compare os dois na sua tarefa.</p>
   <span class="chip">Rodada 4 · 28/12/2026</span>
   <h2>Quatro juízes: Fable 5.1 e Opus 5.6 empatados no topo</h2>
   <p class="sub">Os juízes agora são o Claude Fable 5.2, o GPT-6.3 Astra, o Claude Opus 5.6 e o GPT-6.2 Sol. O Claude Fable 5.1 venceu 179 de 184 votos e o Claude Opus 5.6, 133 de 138. Os três juízes que votaram nos dois os puseram na frente de todos os outros; o Opus 5.6, que não votou no próprio desenho, pôs o Fable 5.1 em 1º. É empate técnico: contando só os três juízes que votaram nos dois e os mesmos adversários, cada um venceu 130 de 132. A ordem vem da porcentagem total. O GPT-6.2 Sol, 1º da rodada 3 para o juiz principal, caiu para 12º. Mudaram os juízes e também a pergunta, que agora olha primeiro se o animal é mesmo uma capivara.</p>
@@ -266,7 +266,11 @@
 <span class="k">python3 arena/galeria.py</span>          <span class="c"># resultados/index.html (+ en/ es/)</span>
 <span class="k">python3 -m http.server 8000</span>      <span class="c"># abra http://localhost:8000/resultados/</span></pre>
     <p>Saiu modelo novo? Acrescente em <code>modelos.json</code> com <code>"rodada": 6</code> e rode os cinco passos de novo: a rodada nova ganha arquivos próprios e a antiga não muda.</p>
-    <p>Quer comparar esforços? Ponha <code>"esforco": "low"</code> ou <code>"high"</code> em cada desenho e o número da rodada em <code>"fechadas"</code>: ela vira uma disputa separada, como a rodada 5, e não mexe nas outras.</p>
+    <p>Quer comparar esforços? Ponha <code>"esforco": "low"</code> ou <code>"high"</code> em cada desenho e o número da rodada em <code>"fechadas"</code>: ela vira uma disputa separada, como a rodada 5, e não mexe nas outras. Por exemplo, o mesmo modelo com dois ids:</p>
+<pre>{"id": "meu-modelo-low",  "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · low",  "familia": "Anthropic", "rodada": 6, "esforco": "low"},
+{"id": "meu-modelo-high", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · high", "familia": "Anthropic", "rodada": 6, "esforco": "high"}
+
+"fechadas": [5, 6]</pre>
   </div></div>
 </div></section>
 

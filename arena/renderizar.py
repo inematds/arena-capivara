@@ -67,6 +67,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rodada", type=int)
     a = ap.parse_args()
+    for pasta in ("png", "pares"):  # pares/ não vem no repositório
+        (RES / pasta).mkdir(parents=True, exist_ok=True)
     validos = []
     for c in da_rodada(a.rodada) if a.rodada else competidores():
         meta = RES / "respostas" / f"{c['id']}.json"
