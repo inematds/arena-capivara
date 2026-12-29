@@ -67,7 +67,7 @@
    "duelo": "{antes} × {novo}",
    "duelo_txt": "O que escreveu cada juiz que podia votar, com A à esquerda e B à direita:",
    "como": [
-    "{n} desenhos válidos, uma tentativa por modelo. Modelos novos: {novo}, em {data}.",
+    "{n} desenhos válidos, uma tentativa para cada desenho. Desenhos novos: {novo}, em {data}.",
     "{j} votos de juízes de IA, cada par nas duas ordens e sem o nome dos modelos. Nenhum juiz votou no próprio desenho. Vencer é preferência, não acerto.",
     "O lado esquerdo venceu {viesA} das vezes."
    ],
@@ -167,7 +167,7 @@
    "duelo": "{antes} × {novo}",
    "duelo_txt": "Here is what each judge eligible to vote wrote, with A on the left and B on the right:",
    "como": [
-    "{n} valid drawings, one attempt per model. New models: {novo}, on {data}.",
+    "{n} valid drawings, one attempt per drawing. New drawings: {novo}, on {data}.",
     "{j} votes from AI judges, each pair in both orders and without the model names. No judge voted on its own drawing. Winning reflects preference, not correctness.",
     "The left side won {viesA} of the time."
    ],
@@ -272,7 +272,7 @@
    "duelo": "{antes} × {novo}",
    "duelo_txt": "Esto escribió cada juez que podía votar, con A a la izquierda y B a la derecha:",
    "como": [
-    "{n} dibujos válidos, un intento por modelo. Modelos nuevos: {novo}, el {data}.",
+    "{n} dibujos válidos, un intento por dibujo. Dibujos nuevos: {novo}, el {data}.",
     "{j} votos de jueces de IA, cada par en ambos órdenes y sin el nombre de los modelos. Ningún juez votó por su propio dibujo. Ganar refleja una preferencia, no un acierto.",
     "El lado izquierdo ganó {viesA} de las veces."
    ],
