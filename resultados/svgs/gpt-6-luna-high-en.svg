@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">Capybara riding a bicycle</title>
+  <desc id="desc">A cheerful capybara pedals a bright blue bicycle beneath a sunny sky.</desc>
+
+  <rect width="800" height="600" fill="#dff4f2"/>
+  <circle cx="656" cy="105" r="48" fill="#ffd46b"/>
+  <path d="M0 390c120-32 214-20 332 2 119 22 265 13 468-23v231H0z" fill="#a9d98a"/>
+  <path d="M0 445c181-24 314 7 459 5 123-2 241-27 341-44v194H0z" fill="#88c976"/>
+  <path d="M0 520h800v80H0z" fill="#e8d8b3"/>
+
+  <!-- Bicycle wheels -->
+  <g fill="none" stroke="#344b50" stroke-width="9">
+    <circle cx="220" cy="420" r="91"/>
+    <circle cx="580" cy="420" r="91"/>
+  </g>
+  <g fill="none" stroke="#6b8587" stroke-width="3">
+    <path d="M220 329v182m-91-91h182m-155-64 128 128m0-128L156 484"/>
+    <path d="M580 329v182m-91-91h182m-155-64 128 128m0-128L516 484"/>
+  </g>
+
+  <!-- Bicycle frame -->
+  <g fill="none" stroke="#238da0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M220 420l104-121 114 121H220l76-87 142 87"/>
+    <path d="M438 420l60-122h69"/>
+    <path d="M324 299l-16-31"/>
+  </g>
+  <path d="M277 264h63" stroke="#344b50" stroke-width="11" stroke-linecap="round"/>
+  <path d="M492 298l-15-30m-14 1h44" fill="none" stroke="#344b50" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="438" cy="420" r="15" fill="#f6c452" stroke="#344b50" stroke-width="6"/>
+  <path d="M438 420l32 25m-32-25-26 27" fill="none" stroke="#344b50" stroke-width="7" stroke-linecap="round"/>
+  <path d="M470 445l15 2m-79 0-14 2" stroke="#344b50" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Capybara body -->
+  <ellipse cx="401" cy="273" rx="104" ry="72" fill="#a96f45"/>
+  <ellipse cx="374" cy="307" rx="62" ry="47" fill="#bd8052"/>
+  <path d="M333 318c-15 33-10 62 14 69 23 7 34-15 30-37m67-15c17 30 15 52-7 58-23 6-37-17-34-38" fill="#8e593c" stroke="#71452f" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Head and ears -->
+  <path d="M323 203c-5-29 6-45 23-44 16 1 21 20 14 42m62 1c-7-26 0-44 16-44 17 0 24 17 17 44" fill="#8c573a"/>
+  <path d="M331 198c0-15 5-23 12-22 7 2 8 12 5 24m65-1c-2-14 2-23 9-23 8 1 10 10 6 23" fill="#d5a17c"/>
+  <path d="M317 217c17-27 48-38 80-27 21 7 34 24 35 47 1 29-20 48-54 48h-31c-27 0-47-14-48-34-1-12 5-24 18-34z" fill="#b8794d"/>
+  <ellipse cx="316" cy="248" rx="35" ry="24" fill="#c98c60"/>
+  <ellipse cx="295" cy="246" rx="7" ry="5" fill="#342b28"/>
+  <ellipse cx="347" cy="224" rx="5" ry="6" fill="#292321"/>
+  <path d="M306 258q10 9 20 0" fill="none" stroke="#70432e" stroke-width="3" stroke-linecap="round"/>
+  <path d="M324 237q-5 6-2 12" fill="none" stroke="#70432e" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Front paws holding handlebars -->
+  <path d="M357 268c23-18 53-29 85-28 12 0 18 8 14 16-5 8-19 7-30 9-18 4-34 14-48 24" fill="#a96f45" stroke="#8b573a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M416 256c17-9 38-11 54-7 8 2 11 9 7 14-4 5-13 4-22 3-12-1-20 5-30 11" fill="#bd8052" stroke="#8b573a" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Scarf -->
+  <path d="M333 273q25 14 52 2l-4 21q-25 12-51-4z" fill="#f4a64f"/>
+  <path d="M373 286l23 17-23 1z" fill="#e98243"/>
+
+  <!-- Grass and little flowers -->
+  <g fill="none" stroke="#5aa85f" stroke-width="5" stroke-linecap="round">
+    <path d="M90 520l-8-21m8 21 8-17m130 3-4-21m4 21 10-16m445 16-5-20m5 20 11-15m85 1-7-22m7 22 10-16"/>
+  </g>
+  <g fill="#fff4cf">
+    <circle cx="79" cy="499" r="5"/><circle cx="103" cy="501" r="5"/>
+    <circle cx="643" cy="504" r="5"/><circle cx="667" cy="503" r="5"/>
+  </g>
+</svg>

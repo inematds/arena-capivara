@@ -7,14 +7,14 @@ import html
 import json
 import shutil
 
-from comum import ARENA, RES, arquivo_rodada, competidores, painel, ultima_rodada
+from comum import ARENA, RES, arquivo_rodada, competidores, da_rodada, painel, texto_pedido, ultima_rodada
 
 TXT = {
     "pt": {
         "lang": "pt-BR", "title": "Arena da Capivara — resultados",
         "h1": "Quem desenha melhor uma <span class='amb'>capivara de bicicleta</span>?",
         "lead": "{n} modelos de IA receberam o mesmo pedido. Nenhum deles é gerador de imagem: todos escrevem código SVG. Outras IAs, como juízes, compararam os desenhos dois a dois. Desde a rodada 2, elas não veem o nome de quem fez cada um.",
-        "prompt": "O pedido, igual para todos",
+        "prompt": "O pedido, igual para todos (a rodada 6 usou a versão em inglês)",
         "como": "Como foi medido",
         "como_itens": [
             "{n} modelos: {loc} rodando no próprio computador (Ollama) e {nuv} pela assinatura (Claude Code e Codex). Nenhuma API paga.",
@@ -42,7 +42,7 @@ TXT = {
         "lang": "en", "title": "Capybara Arena — results",
         "h1": "Which AI draws the best <span class='amb'>capybara riding a bicycle</span>?",
         "lead": "{n} AI models received the same prompt. None of them is an image generator: they all write SVG code. Other AIs, acting as judges, compared the drawings two at a time. Since round 2, they haven't seen the name of who made each one.",
-        "prompt": "The request, identical for everyone (in Portuguese)",
+        "prompt": "The request, identical for everyone (in Portuguese; Round 6 used the English version)",
         "como": "How it was measured",
         "como_itens": [
             "{n} models: {loc} running on the computer itself (Ollama) and {nuv} through the subscription (Claude Code and Codex). No paid API.",
@@ -70,7 +70,7 @@ TXT = {
         "lang": "es", "title": "Arena del Capibara — resultados",
         "h1": "¿Qué IA dibuja mejor un <span class='amb'>capibara en bicicleta</span>?",
         "lead": "{n} modelos de IA recibieron el mismo pedido. Ninguno de ellos es un generador de imágenes: todos escriben código SVG. Otras IA, como jueces, compararon los dibujos de dos en dos. Desde la ronda 2, no ven el nombre de quién hizo cada uno.",
-        "prompt": "El pedido, igual para todos (en portugués)",
+        "prompt": "El pedido, igual para todos (en portugués; la ronda 6 usó la versión en inglés)",
         "como": "Cómo se midió",
         "como_itens": [
             "{n} modelos: {loc} corriendo en la propia computadora (Ollama) y {nuv} por la suscripción (Claude Code y Codex). Ninguna API paga.",
@@ -230,6 +230,20 @@ def bloco(lg, dados, data, outubro=None):
             cartoes += f"<div class='card'><div class='info nm'>{html.escape(nome)}</div><div class='niv'>{figs}</div></div>"
         niveis = f"<section><h2>{tx['niveis']}</h2><p class='mut'>{tx['niveis_txt']}</p><div class='nivs'>{cartoes}</div></section>"
 
+    idiomas = ""
+    if dados.get("idiomas"):  # o mesmo modelo e esforço, com o pedido em outro idioma
+        cartoes = ""
+        for d in dados["idiomas"]:
+            tot = d["votos_antes"] + d["votos_novo"]
+            figs = "".join(
+                f"<div><img src='{pre}png/{i}.png' alt='{html.escape(nome)}' loading='lazy'><div class='info'><b>{nome}</b><br>"
+                f"<span class='mut'>{tx['votos'].format(v=v, t=tot)}</span></div></div>"
+                for i, nome, v in ((d["antes"], tx["idioma_antes"], d["votos_antes"]), (d["novo"], tx["idioma_novo"], d["votos_novo"])))
+            rot = next(r["rotulo"] for r in rk if r["id"] == d["novo"]).rsplit(" · ", 1)[0]
+            cartoes += f"<div class='card'><div class='info nm'>{html.escape(rot)}</div><div class='niv'>{figs}</div></div>"
+        idiomas = f"<section><h2>{tx['idiomas']}</h2><p>{tx['idiomas_txt']}</p><div class='nivs'>{cartoes}</div></section>"
+    pedido = f"<h3>{tx['pedido_h']}</h3><div class='prompt'>{html.escape(dados['pedido'])}</div>" if dados.get("pedido") else ""
+
     local = ""
     locs = [r for r in validos if r["familia"] == "Local"]
     nuvs = [r for r in validos if r["familia"] != "Local"]
@@ -239,7 +253,7 @@ def bloco(lg, dados, data, outubro=None):
                  + "</p></section>")
 
     cab = (f"<span class='chip'>{RODADAS[lg]['chip'].format(n=rod, data=data)}</span>"
-           + (f"<h2>{tx['titulo'].format(**extra)}</h2><p>{tx['intro']}</p>" if rod > 1 else nota))
+           + (f"<h2>{tx['titulo'].format(**extra)}</h2><p>{tx['intro']}</p>{pedido}" if rod > 1 else nota))
     cols = "".join(f"<th class='{'hide-m' if i > 5 else ''}'>{c}</th>" for i, c in enumerate(t["cols"]))
     if juizes:  # um placar por juiz do painel
         cab_v = f"<th class=''>{t['cols'][4]}</th>"
@@ -250,14 +264,14 @@ def bloco(lg, dados, data, outubro=None):
         cols = cols.replace(cab_v, f"<th>{t['cols'][4]} · {dados['juiz'].split(':', 1)[1]}</th><th>{t['cols'][4]} · {dados['segundo_juiz'].split(':', 1)[1]}</th>")
     return f"""<div class="rodada" id="rodada{rod}">{cab}
 <section><h2>{t['podio']}</h2><div class="podio">{podio}</div></section>
-{niveis}{duelo if rod > 1 else ''}<section><h2>{t['ranking']}</h2><div class="tblw"><table class="tbl"><thead><tr>{cols}</tr></thead>
+{idiomas}{niveis}{duelo if rod > 1 else ''}<section><h2>{t['ranking']}</h2><div class="tblw"><table class="tbl"><thead><tr>{cols}</tr></thead>
 <tbody>{''.join(linhas)}</tbody></table></div></section>
 <section><h2>{t['como']}</h2><ul class="como">{''.join(f'<li>{i}</li>' for i in itens)}</ul></section>
 {local}{duelo if rod == 1 else ''}</div>"""
 
 
 def r_duelo(lg, dados):
-    rot = {x["id"]: x["rotulo"] for x in dados["ranking"]}
+    rot = {c["id"]: c["rotulo"] for c in competidores()}
     return RODADAS[lg][str(dados["rodada"])]["duelo"].format(antes=html.escape(rot[dados["duelo_par"][0]]), novo=html.escape(rot[dados["duelo_par"][1]]))
 
 
@@ -364,9 +378,15 @@ def main():
         if not dados["sem_duelo"]:
             shutil.copy(origem, RES / destino)  # pares/ não vai pro git
         dados["duelo_par"] = par
+        outro = next((c["prompt"] for c in da_rodada(n) if c.get("prompt")), None)
+        if outro:
+            dados["pedido"] = texto_pedido(outro)
         if painel(n):
             arqs = {j["rotulo"]: arquivo_rodada(f"painel-{j['id']}", n, "jsonl") for j in painel(n)}
             regs = [(r, registro(a, *par)) for r, a in arqs.items()]
+            if not any(x for _, x in regs):  # confronto entre idiomas: os votos ficam à parte
+                extras = {j["rotulo"]: arquivo_rodada(f"idioma-{j['id']}", n, "jsonl") for j in painel(n)}
+                regs = [(r, registro(a, *par)) for r, a in extras.items() if a.exists()]
             dados["duelo_motivos"] = [(r, x["vencedor_lado"], x["motivo"]) for r, x in regs if x]
             trocas = [troca_de_lado(a) for a in arqs.values()]
             dados["troca"] = {k: sum(x[k] for x in trocas) for k in ("virou", "pares")}
@@ -380,7 +400,7 @@ def main():
             dados["duelo_motivo2"] = veredito(arquivo_rodada("julgamentos-codex", n, "jsonl"), *par)
         dados["troca"] = troca_de_lado(arquivo_rodada("julgamentos", n, "jsonl"))
         rodadas.append((dados, data))
-    prompt = (ARENA / "prompt.txt").read_text().strip()
+    prompt = texto_pedido()
     outubro = repetidos() if ultima_rodada() > 1 else None
     for lg in ("pt", "en", "es"):
         pasta = RES if lg == "pt" else RES / lg

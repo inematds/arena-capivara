@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fd8f5"/>
+      <stop offset="1" stop-color="#eaf8fd"/>
+    </linearGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b57d4a"/>
+      <stop offset="1" stop-color="#8f5d33"/>
+    </linearGradient>
+    <g id="wheel">
+      <circle r="82" fill="none" stroke="#2b2b2b" stroke-width="11"/>
+      <circle r="74" fill="none" stroke="#c9ced3" stroke-width="4"/>
+      <g stroke="#aab0b6" stroke-width="2">
+        <path d="M-73 0H73M0-73V73M-52-52L52 52M-52 52L52-52M-67-28L67 28M-67 28L67-28M-28-67L28 67M-28 67L28-67"/>
+      </g>
+      <circle r="9" fill="#555"/>
+    </g>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <circle cx="690" cy="90" r="45" fill="#ffd95a"/>
+  <g fill="#fff" opacity="0.9">
+    <ellipse cx="150" cy="100" rx="60" ry="22"/>
+    <ellipse cx="180" cy="82" rx="36" ry="24"/>
+    <ellipse cx="520" cy="65" rx="48" ry="17"/>
+    <ellipse cx="498" cy="52" rx="28" ry="18"/>
+  </g>
+  <path d="M0 440Q180 340 400 430T800 400V600H0Z" fill="#a5d68a"/>
+  <rect y="500" width="800" height="100" fill="#7d858c"/>
+  <rect y="494" width="800" height="10" fill="#6fae57"/>
+  <path d="M20 560H800" stroke="#fff" stroke-width="6" stroke-dasharray="60 40"/>
+  <ellipse cx="400" cy="520" rx="260" ry="10" fill="#000" opacity="0.2"/>
+
+  <!-- Wheels -->
+  <use href="#wheel" x="240" y="430"/>
+  <use href="#wheel" x="560" y="430"/>
+
+  <!-- Far leg and pedal -->
+  <path d="M385 430L364 393" stroke="#555" stroke-width="8" stroke-linecap="round"/>
+  <path d="M335 305Q415 325 398 350L366 384" fill="none" stroke="#704725" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="373" cy="387" rx="25" ry="11" fill="#573619"/>
+
+  <!-- Frame -->
+  <g fill="none" stroke="#e0483e" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M240 430L320 335L385 430ZM320 335L510 320L385 430M320 335L309 312"/>
+    <path d="M502 285L516 340Q525 385 560 430"/>
+  </g>
+  <path d="M502 288L494 259Q515 248 535 263" fill="none" stroke="#333" stroke-width="9" stroke-linecap="round"/>
+  <path d="M265 307Q305 296 347 307Q340 322 308 322Q275 324 265 307Z" fill="#333"/>
+  <path d="M240 421L385 410M240 439L385 450" stroke="#444" stroke-width="3"/>
+  <circle cx="385" cy="430" r="21" fill="#ccd1d5" stroke="#444" stroke-width="5"/>
+
+  <!-- Far arm -->
+  <path d="M438 230Q480 270 526 259" fill="none" stroke="#704725" stroke-width="23" stroke-linecap="round"/>
+
+  <!-- Body -->
+  <path d="M258 286C235 215 295 156 375 146C430 138 480 160 477 207C474 260 415 310 345 315C300 318 268 312 258 286Z" fill="url(#fur)"/>
+  <path d="M330 306Q420 292 459 235Q440 305 345 315Z" fill="#c99664" opacity="0.65"/>
+
+  <!-- Head -->
+  <ellipse cx="432" cy="100" rx="15" ry="19" fill="#704725" transform="rotate(-20 432 100)"/>
+  <path d="M405 170C400 122 435 98 480 102L548 112C582 117 594 137 590 163C587 190 566 200 535 200L475 207C435 209 410 198 405 170Z" fill="url(#fur)"/>
+  <path d="M548 112C582 117 594 137 590 163C587 190 566 200 541 199C552 170 555 140 548 112Z" fill="#75492a"/>
+  <ellipse cx="452" cy="104" rx="15" ry="19" fill="#8f5d33" transform="rotate(-15 452 104)"/>
+  <ellipse cx="453" cy="107" rx="8" ry="11" fill="#5b371c" transform="rotate(-15 453 107)"/>
+  <ellipse cx="501" cy="133" rx="8" ry="9" fill="#1d120a"/>
+  <circle cx="504" cy="130" r="3" fill="#fff"/>
+  <path d="M489 124Q501 116 513 124" fill="none" stroke="#5b371c" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="577" cy="138" rx="5" ry="7" fill="#24140a"/>
+  <path d="M582 172Q560 185 536 174" fill="none" stroke="#321c0d" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="506" cy="169" rx="13" ry="8" fill="#e38f6d" opacity="0.5"/>
+
+  <!-- Orange on head -->
+  <circle cx="490" cy="82" r="21" fill="#f79a1e"/>
+  <path d="M490 62Q500 45 516 51Q508 66 490 62Z" fill="#4c9b3b"/>
+
+  <!-- Near leg and pedal -->
+  <path d="M385 430L406 467" stroke="#444" stroke-width="8" stroke-linecap="round"/>
+  <path d="M320 278Q412 305 414 350L402 451" fill="none" stroke="#9a6539" stroke-width="37" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="412" cy="460" rx="29" ry="13" fill="#6a4122"/>
+  <rect x="386" y="471" width="46" height="8" rx="4" fill="#222"/>
+
+  <!-- Near arm -->
+  <path d="M412 224Q445 285 502 262" fill="none" stroke="#a56d3e" stroke-width="26" stroke-linecap="round"/>
+  <ellipse cx="507" cy="260" rx="16" ry="13" fill="#6a4122"/>
+
+  <!-- Motion lines -->
+  <path d="M65 330H135M40 375H120M75 420H130" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+</svg>

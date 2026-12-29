@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <!-- Background -->
+  <rect width="600" height="450" fill="#cfeaf7"/>
+  <circle cx="510" cy="80" r="38" fill="#ffd95a"/>
+  <rect y="370" width="600" height="80" fill="#8cc66a"/>
+  <rect y="366" width="600" height="8" fill="#6fae50"/>
+
+  <!-- Wheels -->
+  <g fill="none" stroke="#2b2b2b" stroke-width="8">
+    <circle cx="170" cy="310" r="60"/>
+    <circle cx="430" cy="310" r="60"/>
+  </g>
+  <g stroke="#9a9a9a" stroke-width="2">
+    <line x1="170" y1="250" x2="170" y2="370"/>
+    <line x1="110" y1="310" x2="230" y2="310"/>
+    <line x1="128" y1="268" x2="212" y2="352"/>
+    <line x1="212" y1="268" x2="128" y2="352"/>
+    <line x1="430" y1="250" x2="430" y2="370"/>
+    <line x1="370" y1="310" x2="490" y2="310"/>
+    <line x1="388" y1="268" x2="472" y2="352"/>
+    <line x1="472" y1="268" x2="388" y2="352"/>
+  </g>
+  <circle cx="170" cy="310" r="7" fill="#2b2b2b"/>
+  <circle cx="430" cy="310" r="7" fill="#2b2b2b"/>
+
+  <!-- Frame -->
+  <g fill="none" stroke="#d6402f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M170 310 L240 220 L380 220 L300 310 Z"/>
+    <line x1="240" y1="220" x2="300" y2="310"/>
+    <line x1="430" y1="310" x2="375" y2="195"/>
+    <line x1="240" y1="220" x2="232" y2="200"/>
+  </g>
+  <!-- Seat -->
+  <rect x="205" y="190" width="60" height="12" rx="6" fill="#2b2b2b"/>
+  <!-- Handlebar -->
+  <path d="M375 195 L400 185" stroke="#2b2b2b" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Back leg -->
+  <path d="M250 190 Q290 250 285 300" stroke="#8a5f38" stroke-width="24" fill="none" stroke-linecap="round"/>
+
+  <!-- Body -->
+  <ellipse cx="275" cy="150" rx="100" ry="62" fill="#a9763f" transform="rotate(-8 275 150)"/>
+
+  <!-- Head -->
+  <ellipse cx="385" cy="100" rx="62" ry="44" fill="#a9763f"/>
+  <rect x="395" y="72" width="62" height="56" rx="24" fill="#b5834c"/>
+  <!-- Ears -->
+  <ellipse cx="345" cy="60" rx="11" ry="13" fill="#8a5f38"/>
+  <ellipse cx="372" cy="56" rx="11" ry="13" fill="#8a5f38"/>
+  <!-- Eye -->
+  <circle cx="395" cy="85" r="6" fill="#1e1410"/>
+  <circle cx="397" cy="83" r="2" fill="#fff"/>
+  <!-- Nose and mouth -->
+  <ellipse cx="449" cy="92" rx="5" ry="7" fill="#4a3220"/>
+  <path d="M425 116 Q440 122 455 113" stroke="#4a3220" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- Front leg / arm to handlebar -->
+  <path d="M335 150 Q370 165 398 186" stroke="#96683a" stroke-width="22" fill="none" stroke-linecap="round"/>
+  <!-- Front leg to pedal -->
+  <path d="M265 195 Q320 240 312 322" stroke="#96683a" stroke-width="24" fill="none" stroke-linecap="round"/>
+
+  <!-- Pedal and crank -->
+  <circle cx="300" cy="310" r="12" fill="#2b2b2b"/>
+  <line x1="300" y1="310" x2="312" y2="332" stroke="#2b2b2b" stroke-width="6"/>
+  <rect x="296" y="330" width="34" height="8" rx="4" fill="#2b2b2b"/>
+</svg>

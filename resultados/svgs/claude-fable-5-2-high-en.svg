@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe6ff"/>
+      <stop offset="1" stop-color="#eaf7ff"/>
+    </linearGradient>
+    <g id="wheel">
+      <circle r="100" fill="none" stroke="#2b2b2b" stroke-width="12"/>
+      <circle r="91" fill="none" stroke="#c9c9c9" stroke-width="4"/>
+      <g stroke="#b5b5b5" stroke-width="2">
+        <line x1="-90" y1="0" x2="90" y2="0"/>
+        <line x1="0" y1="-90" x2="0" y2="90"/>
+        <line x1="-78" y1="-45" x2="78" y2="45"/>
+        <line x1="-78" y1="45" x2="78" y2="-45"/>
+        <line x1="-45" y1="-78" x2="45" y2="78"/>
+        <line x1="-45" y1="78" x2="45" y2="-78"/>
+      </g>
+      <circle r="9" fill="#666"/>
+    </g>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <circle cx="700" cy="90" r="45" fill="#ffd95a"/>
+  <g fill="#ffffff" opacity="0.9">
+    <ellipse cx="150" cy="100" rx="60" ry="22"/>
+    <ellipse cx="190" cy="85" rx="40" ry="20"/>
+    <ellipse cx="420" cy="60" rx="50" ry="18"/>
+  </g>
+  <rect y="545" width="800" height="55" fill="#8ccf6e"/>
+  <rect y="545" width="800" height="8" fill="#76bd58"/>
+  <ellipse cx="400" cy="552" rx="250" ry="10" fill="#000" opacity="0.15"/>
+
+  <!-- Motion lines -->
+  <g stroke="#9fc7de" stroke-width="5" stroke-linecap="round">
+    <line x1="40" y1="300" x2="110" y2="300"/>
+    <line x1="20" y1="360" x2="100" y2="360"/>
+    <line x1="50" y1="420" x2="105" y2="420"/>
+  </g>
+
+  <!-- Far leg and far pedal -->
+  <path d="M350 280 L402 372 L364 466" fill="none" stroke="#7a4f24" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="390" y1="440" x2="360" y2="475" stroke="#555" stroke-width="7" stroke-linecap="round"/>
+  <rect x="343" y="471" width="34" height="9" rx="3" fill="#333"/>
+  <ellipse cx="364" cy="466" rx="20" ry="9" fill="#6b4420"/>
+
+  <!-- Far arm -->
+  <path d="M478 232 L512 256" fill="none" stroke="#7a4f24" stroke-width="22" stroke-linecap="round"/>
+
+  <!-- Wheels -->
+  <use href="#wheel" x="230" y="440"/>
+  <use href="#wheel" x="570" y="440"/>
+
+  <!-- Chain -->
+  <g stroke="#555" stroke-width="3" fill="none">
+    <line x1="390" y1="418" x2="230" y2="430"/>
+    <line x1="390" y1="462" x2="230" y2="450"/>
+  </g>
+  <circle cx="230" cy="440" r="11" fill="#777"/>
+
+  <!-- Frame -->
+  <g fill="none" stroke="#e63946" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M230 440 L390 440 L351 304"/>
+    <path d="M354 314 L230 440"/>
+    <path d="M356 314 L504 293"/>
+    <path d="M517 324 L390 440"/>
+    <path d="M500 285 L517 324"/>
+  </g>
+  <path d="M517 324 L570 440" fill="none" stroke="#444" stroke-width="8" stroke-linecap="round"/>
+  <path d="M500 285 L491 263" fill="none" stroke="#444" stroke-width="7" stroke-linecap="round"/>
+  <path d="M480 262 L522 255" fill="none" stroke="#222" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- Seat -->
+  <path d="M308 300 Q345 292 386 300 Q388 310 372 310 L322 312 Q306 312 308 300 Z" fill="#2b2b2b"/>
+
+  <!-- Chainring -->
+  <circle cx="390" cy="440" r="23" fill="#888" stroke="#555" stroke-width="4"/>
+  <circle cx="390" cy="440" r="8" fill="#444"/>
+
+  <!-- Capybara body -->
+  <ellipse cx="380" cy="225" rx="128" ry="80" transform="rotate(-10 380 225)" fill="#a8763e"/>
+  <ellipse cx="395" cy="262" rx="85" ry="32" transform="rotate(-10 395 262)" fill="#bd8a50" opacity="0.6"/>
+
+  <!-- Near leg -->
+  <ellipse cx="325" cy="255" rx="58" ry="52" fill="#9e6c36"/>
+  <path d="M340 272 L424 332" fill="none" stroke="#96642f" stroke-width="38" stroke-linecap="round"/>
+  <path d="M424 332 L422 396" fill="none" stroke="#96642f" stroke-width="24" stroke-linecap="round"/>
+
+  <!-- Near crank and pedal -->
+  <line x1="390" y1="440" x2="420" y2="408" stroke="#555" stroke-width="7" stroke-linecap="round"/>
+  <rect x="405" y="405" width="36" height="9" rx="3" fill="#333"/>
+  <ellipse cx="428" cy="399" rx="22" ry="10" fill="#7a4f24"/>
+
+  <!-- Head -->
+  <ellipse cx="528" cy="97" rx="11" ry="14" fill="#7a4f24"/>
+  <path d="M478 150 Q476 108 520 102 L585 104 Q618 106 620 140 L620 165 Q618 192 585 192 L520 194 Q480 192 478 150 Z" fill="#a8763e"/>
+  <ellipse cx="604" cy="146" rx="14" ry="24" fill="#7a4f24" opacity="0.7"/>
+  <ellipse cx="502" cy="103" rx="12" ry="15" fill="#8a5a2b"/>
+  <ellipse cx="503" cy="105" rx="6" ry="9" fill="#5e3b1a"/>
+  <circle cx="548" cy="132" r="7" fill="#1e1410"/>
+  <circle cx="550" cy="130" r="2.2" fill="#fff"/>
+  <ellipse cx="611" cy="136" rx="3" ry="5" transform="rotate(15 611 136)" fill="#3a2412"/>
+  <path d="M620 170 Q602 176 588 168" fill="none" stroke="#5e3b1a" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="565" cy="160" rx="10" ry="6" fill="#e58f7a" opacity="0.45"/>
+
+  <!-- Orange on head -->
+  <circle cx="556" cy="90" r="14" fill="#ff9f1c"/>
+  <path d="M556 77 Q566 66 574 72 Q566 80 556 77 Z" fill="#4caf50"/>
+
+  <!-- Near arm -->
+  <path d="M462 228 L512 256" fill="none" stroke="#96642f" stroke-width="28" stroke-linecap="round"/>
+  <ellipse cx="514" cy="256" rx="15" ry="12" fill="#7a4f24"/>
+</svg>

@@ -33,6 +33,16 @@ def do_juiz(juiz):
     return {c["id"] for c in competidores() if c["modelo"] == juiz["modelo"]}
 
 
+def texto_pedido(idioma=None):
+    """O pedido do desenho: arena/prompt.txt, ou arena/prompt-<idioma>.txt para quem tem "prompt" em modelos.json."""
+    return (ARENA / (f"prompt-{idioma}.txt" if idioma else "prompt.txt")).read_text().strip()
+
+
+def pares_de_idioma(rodada):
+    """(desenho anterior, desenho novo): mesmo modelo e esforço, pedido em outro idioma."""
+    return [(c["anterior"], c["id"]) for c in da_rodada(rodada) if c.get("prompt") and c.get("anterior")]
+
+
 def painel(rodada):
     """Os juízes do painel desta rodada. Sem painel próprio, vale o último cadastrado; as rodadas 1 a 3 não têm."""
     todos = json.loads((ARENA / "modelos.json").read_text()).get("juizes", {})
@@ -70,11 +80,12 @@ def rodar_ollama(modelo, prompt, timeout=900):
         return json.loads(r.read())["response"]
 
 
-def rodar_claude(modelo, prompt, timeout=600, ferramentas="", imagem=None, esforco=None):
+def rodar_claude(modelo, prompt, timeout=600, ferramentas="", imagem=None, esforco=None,
+                 sistema="Você é um assistente."):
     """claude -p limpo: sem hooks, plugins, MCP nem skills do usuário. Usa a assinatura logada."""
     cmd = ["claude", "-p", prompt, "--model", modelo,
            "--setting-sources", "", "--strict-mcp-config", "--disable-slash-commands",
-           "--no-session-persistence", "--system-prompt", "Você é um assistente.",
+           "--no-session-persistence", "--system-prompt", sistema,
            "--tools", ferramentas]
     if esforco:
         cmd += ["--effort", esforco]

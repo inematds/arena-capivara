@@ -18,7 +18,7 @@ import json
 import random
 from collections import defaultdict
 
-from comum import RES, arquivo_rodada, competidores, da_rodada, do_juiz, painel
+from comum import RES, arquivo_rodada, competidores, da_rodada, do_juiz, painel, pares_de_idioma
 
 
 def carregar(arq):
@@ -145,6 +145,10 @@ def calcular(rodada, tabela):
     if niveis:
         resumo["esforcos"] = {m: {"ids": ids, "votos": {e: sum(j["vencedor"] == i for j in jogos if {j["a"], j["b"]} <= set(ids.values()))
                                                         for e, i in ids.items()}} for m, ids in niveis.items()}
+    if pares_de_idioma(rodada):  # fora do ranking: cada desenho contra o do mesmo modelo com o pedido no outro idioma
+        vs = [v for j in juizes for v in carregar(arquivo_rodada(f"idioma-{j['id']}", rodada, "jsonl"))]
+        resumo["idiomas"] = [{"antes": x, "novo": y, "votos_antes": sum(v["vencedor"] == x for v in vs if {v["a"], v["b"]} == {x, y}),
+                              "votos_novo": sum(v["vencedor"] == y for v in vs if {v["a"], v["b"]} == {x, y})} for x, y in pares_de_idioma(rodada)]
     arquivo_rodada("ranking", rodada, "json").write_text(json.dumps(resumo, ensure_ascii=False, indent=2))
     if tabela:
         print(f"\n== rodada {rodada} ==")

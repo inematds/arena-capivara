@@ -148,6 +148,13 @@
 </div></section>
 
 <section id="rodada"><div class="wrap">
+  <span class="chip">Round 6 · December 29, 2026</span>
+  <h2>Does asking in English improve the drawing?</h2>
+  <p class="sub">We repeated Round 5 with the prompt in English: the same six models, at low and high, and the same judges. Then each drawing went up against the one the same model made in Portuguese. The result was 42 votes for Portuguese and 38 for English: overall, there was no clear difference. GPT-6.2 Sol and Claude Opus 5.6 did better in English; Claude Fable 5.2 and GPT-6 Luna, in Portuguese.</p>
+  <div class="ex" style="grid-template-columns:1fr">
+    <figure><img src="../assets/duelo-rodada6.jpg" alt="GPT-6.2 Sol at low with the prompt in Portuguese on the left and in English on the right" loading="lazy"><figcaption>GPT-6.2 Sol at low: on the left, with the prompt in Portuguese; on the right, in English. English won all 6 votes. <a href="../../resultados/en/#rodada6">See the 12 drawings and the votes →</a></figcaption></figure>
+  </div>
+  <p class="sub" style="margin:18px 0 44px">In the English-only contest, Claude Opus 5.6 placed 1st (low) and 2nd (high). It's one drawing per model, effort level, and language, so the difference could be luck. The lesson for your own test: write in your own language and switch to English only if it wins on your task.</p>
   <span class="chip">Round 5 · December 29, 2026</span>
   <h2>Low vs. high: does thinking more help with drawing?</h2>
   <p class="sub">Six models drew again, once at low effort and once at high effort. This is a separate contest with only these 12 drawings. Claude Fable 5.2 on high won all 54 votes it got; on low, it won 32 of 54. In total votes, high came out ahead for all six models. Head-to-head, the advantage was clear for Fable 5.2, GPT-6.3 Astra, and GPT-6 Luna, small for Claude Sonnet 5.6, and it was a tie for Claude Opus 5.6 and GPT-6.2 Sol. The request was for GPT-6.2 Luna, which isn't available on the subscription; GPT-6 Luna was used instead.</p>
@@ -255,7 +262,7 @@
 
   <div class="step"><div class="b">5</div><div>
     <h3>Call the judge (and a second judge)</h3>
-    <p>The judges are listed in <code>modelos.json</code>, in the <code>juizes</code> field: today there are four, two from Claude and two from GPT. To use other judges, register a panel with your round number (for example, <code>"6"</code>) and leave the round 4 one as it is. No judge votes on its own drawing.</p>
+    <p>The judges are listed in <code>modelos.json</code>, in the <code>juizes</code> field: today there are four, two from Claude and two from GPT. To use other judges, register a panel with your round number (for example, <code>"7"</code>) and leave the round 4 one as it is. No judge votes on its own drawing.</p>
 <pre><span class="k">python3 arena/julgar.py --paralelo 4</span></pre>
   </div></div>
 
@@ -264,12 +271,13 @@
 <pre><span class="k">python3 arena/ranking.py --tabela</span>  <span class="c"># table in terminal + resultados/ranking.json</span>
 <span class="k">python3 arena/galeria.py</span>          <span class="c"># resultados/index.html (+ en/ es/)</span>
 <span class="k">python3 -m http.server 8000</span>      <span class="c"># open http://localhost:8000/resultados/</span></pre>
-    <p>Is there a new model out? Add it to <code>modelos.json</code> with <code>"rodada": 6</code> and run the five steps again: the new round gets its own files and the old one doesn't change.</p>
+    <p>Is there a new model out? Add it to <code>modelos.json</code> with <code>"rodada": 7</code> and run the five steps again: the new round gets its own files and the old one doesn't change.</p>
     <p>Want to compare effort levels? Put <code>"esforco": "low"</code> or <code>"high"</code> on each drawing and the round number in <code>"fechadas"</code>: it becomes a separate contest, like Round 5, and doesn't affect the others. For example, the same model with two IDs:</p>
-<pre>{"id": "meu-modelo-low",  "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · low",  "familia": "Anthropic", "rodada": 6, "esforco": "low"},
-{"id": "meu-modelo-high", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · high", "familia": "Anthropic", "rodada": 6, "esforco": "high"}
+<pre>{"id": "meu-modelo-low",  "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · low",  "familia": "Anthropic", "rodada": 7, "esforco": "low"},
+{"id": "meu-modelo-high", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · high", "familia": "Anthropic", "rodada": 7, "esforco": "high"}
 
-"fechadas": [5, 6]</pre>
+"fechadas": [5, 6, 7]</pre>
+    <p>Want to compare languages? Write the prompt in <code>arena/prompt-en.txt</code> and give each drawing <code>"prompt": "en"</code> and, in <code>"anterior"</code>, the id of the drawing made in Portuguese. After the regular judging, <code>python3 arena/julgar.py --rodada 7 --idioma</code> runs the matchups between languages.</p>
   </div></div>
 </div></section>
 
@@ -296,6 +304,7 @@
   <div class="phase"><div class="tag">Done</div><div class="d"><strong>Round 3 · 2026-12-27</strong><span>GPT-6.2 Sol, GPT-6.3 Astra and Claude Fable 5.2 joined, with two judges on all 462 matchups.</span></div></div>
   <div class="phase"><div class="tag">Done</div><div class="d"><strong>Round 4 · December 28, 2026</strong><span>Four judges, 25 drawings, and 2,208 votes. Claude Sonnet 5.6, Claude Haiku 5.5, and GPT-6.2 Astra joined.</span></div></div>
   <div class="phase"><div class="tag">Done</div><div class="d"><strong>Round 5 · December 29, 2026</strong><span>Six models on low and high: 12 new drawings and 360 votes, in a separate contest.</span></div></div>
+  <div class="phase"><div class="tag">Done</div><div class="d"><strong>Round 6 · December 29, 2026</strong><span>The Round 5 test with the prompt in English: 12 new drawings, 360 votes in the contest and 80 between Portuguese and English.</span></div></div>
   <div class="phase"><div class="tag">Next</div><div class="d"><strong>Three attempts per model</strong><span>To separate good models from lucky drawings.</span></div></div>
   <div class="phase"><div class="tag">Idea</div><div class="d"><strong>Community rounds</strong><span>Each person runs the benchmark on their own machine with the models they have; the ranking combines the results.</span></div></div>
   <div class="phase"><div class="tag">Sibling</div><div class="d"><strong>Lethal Trifecta</strong><span>From the same talk: when an AI agent can leak your data. <a href="https://inematds.github.io/triade-letal/guia/en/" target="_blank" rel="noopener">View the checklist</a></span></div></div>

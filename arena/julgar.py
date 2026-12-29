@@ -22,7 +22,7 @@ import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from comum import RES, arquivo_rodada, da_rodada, do_juiz, painel, rodar_claude, rodar_codex, ultima_rodada
+from comum import RES, arquivo_rodada, da_rodada, do_juiz, painel, pares_de_idioma, rodar_claude, rodar_codex, ultima_rodada
 
 PERGUNTA = """A imagem mostra dois desenhos lado a lado, marcados A (esquerda) e B (direita).
 Os dois tentam ilustrar "uma capivara andando de bicicleta".
@@ -92,14 +92,15 @@ def julgar(par, juiz, modelo, saida, pergunta=PERGUNTA, esforco=None):
 def julgar_painel(a):
     """Cada juiz do painel julga todos os confrontos, menos os do próprio desenho. Um arquivo por juiz."""
     dentro = {c["id"] for c in da_rodada(a.rodada)}
+    idiomas = {f"{x}__{y}" for p in pares_de_idioma(a.rodada) for x, y in (p, p[::-1])}
     for j in painel(a.rodada):
         if a.painel not in ("todos", j["id"]):
             continue
-        saida = arquivo_rodada(f"painel-{j['id']}", a.rodada, "jsonl")
+        saida = arquivo_rodada(f"{'idioma' if a.idioma else 'painel'}-{j['id']}", a.rodada, "jsonl")
         feitos = set()
         if saida.exists():
             feitos = {f"{r['a']}__{r['b']}" for r in map(json.loads, saida.read_text().splitlines()) if r["vencedor"]}
-        pares = [p for p in sorted((RES / "pares").glob("*.png")) if set(p.stem.split("__")) <= dentro
+        pares = [p for p in sorted((RES / "pares").glob("*.png")) if (p.stem in idiomas if a.idioma else set(p.stem.split("__")) <= dentro)
                  and not do_juiz(j) & set(p.stem.split("__")) and p.stem not in feitos]
         random.Random(42).shuffle(pares)
         if a.amostra:
@@ -119,6 +120,7 @@ def main():
     ap.add_argument("--rodada", type=int, default=ultima_rodada(), help="padrão: a mais nova de modelos.json")
     ap.add_argument("--paralelo", type=int, default=4)
     ap.add_argument("--painel", metavar="ID", help="um juiz do painel da rodada (modelos.json), ou 'todos'")
+    ap.add_argument("--idioma", action="store_true", help="julga cada desenho contra o do mesmo modelo com o pedido no outro idioma")
     a = ap.parse_args()
     if not a.juiz and painel(a.rodada):  # da rodada 4 em diante o padrão é o painel
         a.painel = a.painel or "todos"

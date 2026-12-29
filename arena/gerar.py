@@ -13,7 +13,7 @@ import json
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-from comum import ARENA, RES, competidores, extrair_svg, rodar
+from comum import RES, competidores, extrair_svg, rodar, texto_pedido
 
 
 def gerar_um(comp, prompt, refazer):
@@ -25,7 +25,12 @@ def gerar_um(comp, prompt, refazer):
     inicio = time.time()
     erro, texto = None, ""
     try:
-        texto = rodar(comp, prompt, **({"esforco": comp["esforco"]} if comp.get("esforco") else {}))
+        extra = {"esforco": comp["esforco"]} if comp.get("esforco") else {}
+        if comp.get("prompt"):  # pedido em outro idioma: arena/prompt-<idioma>.txt
+            prompt = texto_pedido(comp["prompt"])
+            if comp["motor"] == "claude" and comp["prompt"] == "en":
+                extra["sistema"] = "You are an assistant."
+        texto = rodar(comp, prompt, **extra)
     except Exception as e:  # falha do motor ≠ "não soube desenhar"
         erro = str(e)
     svg = extrair_svg(texto)
@@ -37,7 +42,7 @@ def gerar_um(comp, prompt, refazer):
     elif svg_arq.exists():
         svg_arq.unlink()
     meta = {**comp, "segundos": segundos, "tem_svg": bool(svg), "erro": erro,
-            "bytes_svg": len(svg or ""), "data": dt.datetime.now().isoformat(timespec="seconds")}
+            "bytes_svg": len(svg or ""), "pedido": prompt, "data": dt.datetime.now().isoformat(timespec="seconds")}
     meta_arq.write_text(json.dumps(meta, ensure_ascii=False, indent=2))
     status = "ok" if svg else ("ERRO " + erro[:120] if erro else "sem SVG na resposta")
     print(f"[fim ] {comp['id']}: {status} em {segundos}s", flush=True)
@@ -49,7 +54,7 @@ def main():
     ap.add_argument("--refazer", action="store_true")
     ap.add_argument("--paralelo", type=int, default=3)
     a = ap.parse_args()
-    prompt = (ARENA / "prompt.txt").read_text().strip()
+    prompt = texto_pedido()
     comps = competidores(a.so)
     locais = [c for c in comps if c["motor"] == "ollama"]
     nuvem = [c for c in comps if c["motor"] != "ollama"]

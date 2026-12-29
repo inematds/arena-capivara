@@ -12,7 +12,7 @@ import re
 import cairosvg
 from PIL import Image, ImageDraw, ImageFont
 
-from comum import RES, competidores, da_rodada
+from comum import RES, competidores, da_rodada, pares_de_idioma
 
 LADO = 512
 
@@ -66,11 +66,11 @@ def confronto(a, b):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rodada", type=int)
-    a = ap.parse_args()
+    args = ap.parse_args()
     for pasta in ("png", "pares"):  # pares/ não vem no repositório
         (RES / pasta).mkdir(parents=True, exist_ok=True)
     validos = []
-    for c in da_rodada(a.rodada) if a.rodada else competidores():
+    for c in da_rodada(args.rodada) if args.rodada else competidores():
         meta = RES / "respostas" / f"{c['id']}.json"
         if not meta.exists():
             continue
@@ -85,6 +85,11 @@ def main():
         confronto(a, b)
         confronto(b, a)  # as duas ordens, contra viés de posição
         n += 2
+    for a_, b_ in pares_de_idioma(args.rodada) if args.rodada else []:  # o mesmo modelo, pedido em outro idioma
+        if b_ in validos and (RES / "png" / f"{a_}.png").exists():
+            confronto(a_, b_)
+            confronto(b_, a_)
+            n += 2
     print(f"{len(validos)} imagens válidas, {n} confrontos montados")
 
 

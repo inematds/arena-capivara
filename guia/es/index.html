@@ -148,6 +148,13 @@
 </div></section>
 
 <section id="rodada"><div class="wrap">
+  <span class="chip">Ronda 6 · 29/12/2026</span>
+  <h2>¿Hacer el pedido en inglés mejora el dibujo?</h2>
+  <p class="sub">Repetimos la ronda 5 con el pedido en inglés: los mismos seis modelos, en low y en high, y los mismos jueces. Después, cada dibujo se enfrentó al que el mismo modelo hizo en portugués. Hubo 42 votos para el portugués y 38 para el inglés: en conjunto, no hubo una diferencia clara. GPT-6.2 Sol y Claude Opus 5.6 fueron mejores en inglés; Claude Fable 5.2 y GPT-6 Luna, en portugués.</p>
+  <div class="ex" style="grid-template-columns:1fr">
+    <figure><img src="../assets/duelo-rodada6.jpg" alt="GPT-6.2 Sol en low con el pedido en portugués a la izquierda y en inglés a la derecha" loading="lazy"><figcaption>GPT-6.2 Sol en low: a la izquierda, con el pedido en portugués; a la derecha, en inglés. El inglés ganó los 6 votos. <a href="../../resultados/es/#rodada6">Ver los 12 dibujos y los votos →</a></figcaption></figure>
+  </div>
+  <p class="sub" style="margin:18px 0 44px">En la competencia solo en inglés, Claude Opus 5.6 quedó en 1.º (low) y en 2.º lugar (high). Es un dibujo por modelo, esfuerzo e idioma, así que la diferencia puede ser suerte. Lección para tu prueba: escribe en tu idioma y cambia al inglés solo si gana en tu tarea.</p>
   <span class="chip">Ronda 5 · 29/12/2026</span>
   <h2>Low contra high: ¿pensar más ayuda a dibujar?</h2>
   <p class="sub">Seis modelos volvieron a dibujar, una vez con el esfuerzo bajo (low) y otra con el alto (high). Es una competencia aparte, solo con esos 12 dibujos. Claude Fable 5.2 en high ganó los 54 votos que recibió; en low, ganó 32 de 54. En el total de votos, high quedó adelante en los seis modelos. En el enfrentamiento directo, la ventaja fue clara en Fable 5.2, GPT-6.3 Astra y GPT-6 Luna, pequeña en Claude Sonnet 5.6, y hubo empate en Claude Opus 5.6 y GPT-6.2 Sol. El pedido era GPT-6.2 Luna, que no está disponible en la suscripción; en su lugar se usó GPT-6 Luna.</p>
@@ -255,7 +262,7 @@
 
   <div class="step"><div class="b">5</div><div>
     <h3>Llama al juez (y a un segundo juez)</h3>
-    <p>Los jueces están en <code>modelos.json</code>, en el campo <code>juizes</code>: hoy son cuatro, dos de Claude y dos de GPT. Para usar otros jueces, registra un panel con el número de tu ronda (por ejemplo, <code>"6"</code>) y deja el de la ronda 4 como está. Ningún juez vota por su propio dibujo.</p>
+    <p>Los jueces están en <code>modelos.json</code>, en el campo <code>juizes</code>: hoy son cuatro, dos de Claude y dos de GPT. Para usar otros jueces, registra un panel con el número de tu ronda (por ejemplo, <code>"7"</code>) y deja el de la ronda 4 como está. Ningún juez vota por su propio dibujo.</p>
 <pre><span class="k">python3 arena/julgar.py --paralelo 4</span></pre>
   </div></div>
 
@@ -264,12 +271,13 @@
 <pre><span class="k">python3 arena/ranking.py --tabela</span>  <span class="c"># tabla en la terminal + resultados/ranking.json</span>
 <span class="k">python3 arena/galeria.py</span>          <span class="c"># resultados/index.html (+ en/ es/)</span>
 <span class="k">python3 -m http.server 8000</span>      <span class="c"># abre http://localhost:8000/resultados/</span></pre>
-    <p>¿Salió un modelo nuevo? Agrégalo en <code>modelos.json</code> con <code>"rodada": 6</code> y vuelve a ejecutar los cinco pasos: la ronda nueva tiene sus propios archivos y la anterior no cambia.</p>
+    <p>¿Salió un modelo nuevo? Agrégalo en <code>modelos.json</code> con <code>"rodada": 7</code> y vuelve a ejecutar los cinco pasos: la ronda nueva tiene sus propios archivos y la anterior no cambia.</p>
     <p>¿Quieres comparar esfuerzos? Pon <code>"esforco": "low"</code> o <code>"high"</code> en cada dibujo y el número de la ronda en <code>"fechadas"</code>: así se convierte en una competencia aparte, como la ronda 5, y no afecta a las demás. Por ejemplo, el mismo modelo con dos ids:</p>
-<pre>{"id": "meu-modelo-low",  "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · low",  "familia": "Anthropic", "rodada": 6, "esforco": "low"},
-{"id": "meu-modelo-high", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · high", "familia": "Anthropic", "rodada": 6, "esforco": "high"}
+<pre>{"id": "meu-modelo-low",  "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · low",  "familia": "Anthropic", "rodada": 7, "esforco": "low"},
+{"id": "meu-modelo-high", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · high", "familia": "Anthropic", "rodada": 7, "esforco": "high"}
 
-"fechadas": [5, 6]</pre>
+"fechadas": [5, 6, 7]</pre>
+    <p>¿Quieres comparar idiomas? Escribe el pedido en <code>arena/prompt-en.txt</code> y pon en cada dibujo <code>"prompt": "en"</code> y, en <code>"anterior"</code>, el id del dibujo hecho en portugués. Después de la evaluación normal, <code>python3 arena/julgar.py --rodada 7 --idioma</code> hace los enfrentamientos entre los idiomas.</p>
   </div></div>
 </div></section>
 
@@ -296,6 +304,7 @@
   <div class="phase"><div class="tag">Hecho</div><div class="d"><strong>Ronda 3 · 27/12/2026</strong><span>Entraron GPT-6.2 Sol, GPT-6.3 Astra y Claude Fable 5.2, con dos jueces en los 462 enfrentamientos.</span></div></div>
   <div class="phase"><div class="tag">Hecho</div><div class="d"><strong>Ronda 4 · 28/12/2026</strong><span>Cuatro jueces, 25 dibujos y 2.208 votos. Se sumaron Claude Sonnet 5.6, Claude Haiku 5.5 y GPT-6.2 Astra.</span></div></div>
   <div class="phase"><div class="tag">Hecho</div><div class="d"><strong>Ronda 5 · 29/12/2026</strong><span>Seis modelos en low y en high: 12 dibujos nuevos y 360 votos, en una competencia aparte.</span></div></div>
+  <div class="phase"><div class="tag">Hecho</div><div class="d"><strong>Ronda 6 · 29/12/2026</strong><span>La prueba de la ronda 5 con el pedido en inglés: 12 dibujos nuevos, 360 votos en la competencia y 80 entre portugués e inglés.</span></div></div>
   <div class="phase"><div class="tag">Siguiente</div><div class="d"><strong>Tres intentos por modelo</strong><span>Para distinguir un buen modelo de un dibujo afortunado.</span></div></div>
   <div class="phase"><div class="tag">Idea</div><div class="d"><strong>Rondas de la comunidad</strong><span>Cada persona ejecuta la prueba con su computadora y los modelos que tiene; el ranking reúne las rondas.</span></div></div>
   <div class="phase"><div class="tag">Hermano</div><div class="d"><strong>Tríada Letal</strong><span>De la misma presentación: cuándo un agente de IA puede filtrar tus datos. <a href="https://inematds.github.io/triade-letal/guia/es/" target="_blank" rel="noopener">Ver la lista de verificación</a></span></div></div>

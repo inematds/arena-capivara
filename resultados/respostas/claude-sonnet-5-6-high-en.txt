@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <title>A capybara riding a bicycle</title>
+
+  <!-- Background -->
+  <rect width="800" height="600" fill="#cdeafd"/>
+  <circle cx="690" cy="90" r="45" fill="#ffd95a"/>
+  <g fill="#fff">
+    <ellipse cx="140" cy="100" rx="60" ry="24"/>
+    <ellipse cx="175" cy="85" rx="40" ry="28"/>
+    <ellipse cx="650" cy="220" rx="50" ry="17"/>
+  </g>
+  <path d="M0 500 Q200 460 400 500 T800 490 V600 H0Z" fill="#9ed36a"/>
+  <rect y="530" width="800" height="70" fill="#b9a58c"/>
+  <ellipse cx="410" cy="533" rx="280" ry="10" fill="#000" opacity="0.15"/>
+
+  <!-- Wheels -->
+  <g fill="none" stroke="#2b2b2b" stroke-width="14">
+    <circle cx="230" cy="430" r="95"/>
+    <circle cx="580" cy="430" r="95"/>
+  </g>
+  <g stroke="#999" stroke-width="2">
+    <path d="M230 342V518M142 430H318M168 368L292 492M292 368L168 492"/>
+    <path d="M580 342V518M492 430H668M518 368L642 492M642 368L518 492"/>
+  </g>
+
+  <!-- Far leg and pedal -->
+  <path d="M350 285 Q450 280 425 325 L370 385" fill="none" stroke="#85572f" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M390 430L360 385" stroke="#555" stroke-width="10" stroke-linecap="round"/>
+  <rect x="340" y="388" width="42" height="10" rx="4" fill="#333"/>
+  <ellipse cx="373" cy="383" rx="23" ry="12" fill="#5e3b20"/>
+
+  <!-- Far arm -->
+  <path d="M425 230 Q470 280 528 258" fill="none" stroke="#85572f" stroke-width="28" stroke-linecap="round"/>
+
+  <!-- Bicycle frame -->
+  <g fill="none" stroke="#e0463c" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M230 430L390 430L345 325L230 430"/>
+    <path d="M350 338L532 320L390 430"/>
+    <path d="M528 295L542 345L580 430"/>
+  </g>
+  <path d="M528 298L515 260L540 252" fill="none" stroke="#444" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M345 325L338 305" stroke="#444" stroke-width="9"/>
+  <path d="M298 298 Q335 290 375 302 Q360 315 320 312Z" fill="#2b2b2b"/>
+  <circle cx="230" cy="430" r="10" fill="#555"/>
+  <circle cx="580" cy="430" r="10" fill="#555"/>
+
+  <!-- Capybara body -->
+  <path d="M290 295 C255 250 285 190 355 175 C390 165 405 135 440 120 L500 180 C490 215 465 270 420 292 C380 312 315 320 290 295Z" fill="#a8733f"/>
+  <path d="M370 295 C420 280 465 235 480 195 C440 215 385 245 370 295Z" fill="#bd8a54"/>
+
+  <!-- Head -->
+  <ellipse cx="438" cy="99" rx="13" ry="18" transform="rotate(-20 438 99)" fill="#85572f"/>
+  <path d="M415 145 C415 105 450 90 495 95 L570 112 C602 120 610 175 585 193 C560 210 500 205 470 200 C435 195 415 180 415 145Z" fill="#a8733f"/>
+  <path d="M555 109 L570 112 C602 120 610 175 585 193 C575 200 560 202 545 202 C530 170 535 130 555 109Z" fill="#8c5e35"/>
+  <ellipse cx="461" cy="98" rx="13" ry="18" transform="rotate(-10 461 98)" fill="#85572f"/>
+  <ellipse cx="461" cy="100" rx="6" ry="10" transform="rotate(-10 461 100)" fill="#5e3b20"/>
+
+  <!-- Face -->
+  <path d="M488 128 Q502 118 516 129" fill="none" stroke="#3b2413" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="503" cy="134" rx="7" ry="8" fill="#1d120a"/>
+  <circle cx="505" cy="131" r="2.5" fill="#fff"/>
+  <ellipse cx="584" cy="135" rx="5" ry="9" transform="rotate(-25 584 135)" fill="#3b2413"/>
+  <path d="M592 172 Q570 187 535 176" fill="none" stroke="#3b2413" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="500" cy="163" rx="14" ry="8" fill="#e88a7a" opacity="0.5"/>
+  <g stroke="#5e3b20" stroke-width="1.5">
+    <path d="M565 160L620 152M565 167L622 170M562 174L612 188"/>
+  </g>
+
+  <!-- Yuzu on head -->
+  <circle cx="500" cy="76" r="21" fill="#ffa726"/>
+  <path d="M500 57 Q510 40 527 48 Q517 62 500 57Z" fill="#4c9a3a"/>
+
+  <!-- Scarf -->
+  <path d="M420 172 Q445 215 490 200 L483 222 Q440 235 405 190Z" fill="#2f7fc1"/>
+  <path d="M420 190 Q370 185 325 160 Q345 190 330 205 Q380 218 425 210Z" fill="#2f7fc1"/>
+
+  <!-- Near leg and pedal -->
+  <path d="M390 430L420 475" stroke="#555" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="390" cy="430" r="25" fill="#666" stroke="#333" stroke-width="5"/>
+  <ellipse cx="335" cy="277" rx="48" ry="40" fill="#976536"/>
+  <path d="M335 285 Q450 320 440 360 L418 460" fill="none" stroke="#976536" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="398" y="473" width="46" height="11" rx="4" fill="#333"/>
+  <ellipse cx="428" cy="465" rx="27" ry="13" fill="#6b4425"/>
+
+  <!-- Near arm -->
+  <path d="M405 225 Q440 295 515 263" fill="none" stroke="#976536" stroke-width="32" stroke-linecap="round"/>
+  <ellipse cx="518" cy="262" rx="17" ry="14" fill="#6b4425"/>
+
+  <!-- Motion lines -->
+  <g stroke="#fff" stroke-width="6" stroke-linecap="round">
+    <path d="M60 280H150M35 320H125M70 360H120"/>
+  </g>
+</svg>

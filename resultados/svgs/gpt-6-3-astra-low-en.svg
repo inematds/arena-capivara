@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 650" width="800" height="650" role="img" aria-labelledby="title desc">
+  <title id="title">Capybara riding a bicycle</title>
+  <desc id="desc">A cheerful brown capybara wearing a red scarf rides a teal bicycle on a sunny afternoon.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#fff5d9"/>
+      <stop offset="1" stop-color="#fce7c3"/>
+    </linearGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2=".35" y2="1">
+      <stop stop-color="#ce925a"/>
+      <stop offset="1" stop-color="#a5673d"/>
+    </linearGradient>
+    <linearGradient id="muzzle" x2="0" y2="1">
+      <stop stop-color="#e3b47d"/>
+      <stop offset="1" stop-color="#cc915d"/>
+    </linearGradient>
+    <g id="wheel">
+      <circle r="112" fill="#fffaf0" fill-opacity=".48" stroke="#343b3b" stroke-width="16"/>
+      <circle r="103" fill="none" stroke="#97aaa5" stroke-width="5"/>
+      <g stroke="#94a7a2" stroke-width="2.3">
+        <path d="M0-101V101M-101 0H101"/>
+        <path d="M0-101V101M-101 0H101" transform="rotate(22.5)"/>
+        <path d="M0-101V101M-101 0H101" transform="rotate(45)"/>
+        <path d="M0-101V101M-101 0H101" transform="rotate(67.5)"/>
+      </g>
+      <path d="M-97-48A108 108 0 0 1 42-100" fill="none" stroke="#626b68" stroke-width="3.5" stroke-linecap="round"/>
+      <circle r="12" fill="#e4e4d8" stroke="#354442" stroke-width="5"/>
+      <circle r="4" fill="#354442"/>
+    </g>
+    <g id="leaf" fill="#83ad81" stroke="#537e65" stroke-width="3" stroke-linejoin="round">
+      <path d="M0 0Q-34-9-30-40Q-3-36 0 0Z"/>
+      <path d="M0 0Q1-33 25-44Q33-16 0 0Z"/>
+    </g>
+  </defs>
+
+  <rect width="800" height="650" rx="36" fill="#fffaf0"/>
+  <circle cx="400" cy="315" r="291" fill="url(#sky)"/>
+  <circle cx="603" cy="138" r="58" fill="#f8ca63"/>
+  <g fill="none" stroke="#efb64e" stroke-width="6" stroke-linecap="round">
+    <path d="M603 61V44M658 83L672 69M680 138H698M658 193L672 207M548 83L534 69M526 138H508"/>
+  </g>
+  <g fill="#fffdf6">
+    <path d="M105 185Q83 184 85 167Q86 149 108 148Q110 120 140 120Q166 119 175 141Q201 133 211 153Q230 153 231 170Q232 185 210 185Z"/>
+    <path d="M589 268Q571 268 572 253Q573 239 590 239Q596 218 616 219Q637 219 643 237Q664 230 672 246Q689 245 690 257Q690 268 676 268Z"/>
+  </g>
+  <path d="M102 446Q181 365 277 407T462 413Q590 334 699 429L718 514Q579 582 398 580Q200 583 82 518Z" fill="#dce5bd"/>
+  <path d="M85 504Q168 448 275 480T463 477Q593 435 713 487L735 551H65Z" fill="#bdd4a2"/>
+  <g transform="translate(98 506)"><use href="#leaf"/></g>
+  <g transform="translate(716 511) scale(.8)"><use href="#leaf"/></g>
+  <ellipse cx="399" cy="570" rx="333" ry="25" fill="#d5c7a7" opacity=".55"/>
+  <path d="M54 568H746" stroke="#b7a487" stroke-width="5" stroke-linecap="round"/>
+  <path d="M105 582H175M625 583H706M341 592H438" stroke="#dccdb0" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Wheels -->
+  <use href="#wheel" x="209" y="451"/>
+  <use href="#wheel" x="593" y="451"/>
+
+  <!-- Fenders -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M91 421A122 122 0 0 1 314 388M490 386A122 122 0 0 1 708 410" stroke="#254b49" stroke-width="13"/>
+    <path d="M91 421A122 122 0 0 1 314 388M490 386A122 122 0 0 1 708 410" stroke="#4caaa0" stroke-width="6"/>
+  </g>
+
+  <!-- Far leg -->
+  <path d="M359 301Q403 301 427 337Q441 353 428 376L399 413Q388 426 371 418Q357 410 364 393L381 356L336 337Z" fill="#945834" stroke="#563b2b" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M375 395Q397 388 416 401Q427 413 413 420L376 422Q361 419 365 408Z" fill="#775037" stroke="#563b2b" stroke-width="5"/>
+  <path d="M362 426H412" stroke="#354442" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Bicycle frame -->
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M209 451L314 319L370 466Z M314 319L531 321L370 466M531 321L542 355L593 451M314 319L299 278M531 321L515 264L534 237" stroke="#244c48" stroke-width="20"/>
+    <path d="M209 451L314 319L370 466Z M314 319L531 321L370 466M531 321L542 355L593 451M314 319L299 278M531 321L515 264L534 237" stroke="#319b91" stroke-width="11"/>
+    <path d="M327 316L514 318M385 449L525 326M219 444L301 341" stroke="#80d0bd" stroke-width="3.5"/>
+    <path d="M515 264L530 237Q537 227 551 230L578 239" stroke="#384d4b" stroke-width="12"/>
+    <path d="M515 264L530 237Q537 227 551 230L578 239" stroke="#a7b9b0" stroke-width="6"/>
+    <path d="M557 232L583 241" stroke="#69432f" stroke-width="16"/>
+    <path d="M566 249Q604 274 552 328" stroke="#42504b" stroke-width="3.5"/>
+  </g>
+  <path d="M258 276Q260 266 280 267L347 271Q357 273 355 284Q353 294 335 294L275 293Q257 292 258 276Z" fill="#704733" stroke="#493226" stroke-width="6"/>
+  <path d="M274 274L331 278" stroke="#a66a48" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Chain and crank -->
+  <path d="M209 435L367 433A33 33 0 1 1 367 499L208 467A16 16 0 0 1 209 435Z" fill="#e1e6d8" fill-opacity=".65" stroke="#475551" stroke-width="5"/>
+  <circle cx="370" cy="466" r="29" fill="#f4f0df" stroke="#354b47" stroke-width="6"/>
+  <circle cx="370" cy="466" r="19" fill="none" stroke="#91a59e" stroke-width="5" stroke-dasharray="5 7"/>
+  <path d="M386 426L370 466L344 507" fill="none" stroke="#354b47" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="370" cy="466" r="7" fill="#f0bd59" stroke="#354b47" stroke-width="3"/>
+  <path d="M318 511H366" stroke="#354442" stroke-width="11" stroke-linecap="round"/>
+
+  <!-- Scarf tails -->
+  <g stroke="#8d352a" stroke-width="5.5" stroke-linejoin="round">
+    <path d="M393 195Q345 184 305 160Q259 133 204 156L223 170L203 188Q256 174 288 194Q333 224 390 225Z" fill="#e24f39"/>
+    <path d="M377 206Q329 202 291 219Q256 236 215 220L224 242L205 252Q264 268 308 242Q345 222 387 230Z" fill="#c93c30"/>
+  </g>
+  <path d="M240 154L234 178M254 151L248 175M237 230L230 252M250 232L244 254" fill="none" stroke="#ffb06b" stroke-width="6"/>
+
+  <!-- Body -->
+  <path d="M393 158Q348 151 306 177Q260 203 248 245Q239 276 260 302Q282 333 324 341Q365 351 393 327Q422 306 430 270L449 211Z" fill="url(#fur)" stroke="#563b2b" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M394 213Q421 241 407 283Q395 324 356 328Q327 328 316 303Q304 268 338 233Z" fill="#dba36c"/>
+  <path d="M267 241Q271 225 285 214M277 257L289 243M302 198L316 190M275 282L285 274" fill="none" stroke="#8f572f" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+
+  <!-- Near leg -->
+  <path d="M302 293Q325 278 353 300Q379 322 373 351L351 408Q342 427 347 450L357 481Q361 497 344 502Q323 508 314 490L298 444Q290 420 302 392L318 354Q284 353 276 330Q271 309 302 293Z" fill="url(#fur)" stroke="#563b2b" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M315 476Q330 469 348 480L366 490Q376 499 362 505L329 506Q315 506 311 494Z" fill="#815137" stroke="#563b2b" stroke-width="5"/>
+  <path d="M347 489L350 499M336 489L338 500" stroke="#563b2b" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M290 313Q303 299 320 304" fill="none" stroke="#e5ae76" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Neck and head -->
+  <path d="M373 202Q354 174 363 136Q371 99 407 87Q439 75 471 95Q495 107 504 131L539 144Q560 152 563 177L565 196Q566 219 544 228Q526 236 488 233L449 238Q399 240 373 202Z" fill="url(#fur)" stroke="#563b2b" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M390 109Q375 97 379 82Q383 67 398 70Q413 72 419 93" fill="#ba7947" stroke="#563b2b" stroke-width="7" stroke-linecap="round"/>
+  <path d="M390 96Q384 82 395 82Q403 81 407 93" fill="#825036"/>
+  <path d="M447 87Q456 66 469 73Q483 79 475 99" fill="#ab6b40" stroke="#563b2b" stroke-width="6" stroke-linecap="round"/>
+  <path d="M479 149Q506 134 539 148Q560 155 561 180L562 197Q560 218 541 224Q505 236 479 220Q462 211 462 190Q461 163 479 149Z" fill="url(#muzzle)"/>
+  <path d="M528 146Q553 145 562 161Q564 174 551 177Q538 177 529 166Q522 157 528 146Z" fill="#49362b"/>
+  <ellipse cx="544" cy="156" rx="7" ry="3.5" fill="#8a6a54" transform="rotate(20 544 156)"/>
+  <path d="M548 177Q547 202 527 205Q513 207 502 197" fill="none" stroke="#563b2b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M438 143Q449 131 462 143" fill="none" stroke="#49362b" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M437 121Q449 115 459 120" fill="none" stroke="#87512f" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="449" cy="167" rx="16" ry="8" fill="#da7e5c" opacity=".65"/>
+  <g fill="#805033">
+    <circle cx="493" cy="175" r="2.7"/>
+    <circle cx="507" cy="168" r="2.5"/>
+    <circle cx="510" cy="183" r="2.5"/>
+    <circle cx="491" cy="189" r="2.5"/>
+  </g>
+  <g fill="none" stroke="#8f5e3f" stroke-width="2.5" stroke-linecap="round">
+    <path d="M513 187L578 181M516 194L583 199M504 202L568 218"/>
+  </g>
+  <path d="M383 132L391 122M388 147L399 136M406 111L414 105" stroke="#e2a76d" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Scarf -->
+  <path d="M366 182Q382 205 411 213Q435 222 462 218L457 240Q425 249 395 236Q369 226 355 205Z" fill="#e34f3b" stroke="#8d352a" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M370 202Q395 226 441 229" fill="none" stroke="#ff9563" stroke-width="5" stroke-linecap="round"/>
+  <path d="M366 185Q349 180 342 194Q334 209 348 219Q362 230 375 216Q384 202 366 185Z" fill="#ed6247" stroke="#8d352a" stroke-width="5"/>
+
+  <!-- Arm holding handlebars -->
+  <path d="M390 249Q398 232 416 234Q433 235 447 252L468 274Q479 285 493 274L520 249Q534 239 545 250Q557 264 543 279L510 309Q486 332 458 315Q437 305 420 289L397 276Q382 267 390 249Z" fill="url(#fur)" stroke="#563b2b" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M514 255Q524 240 539 243Q553 245 555 258Q557 270 543 279L531 284Q515 282 510 270Z" fill="#895638" stroke="#563b2b" stroke-width="5"/>
+  <path d="M531 251L538 262M540 249L547 259" stroke="#563b2b" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M402 248Q413 240 425 250L447 274" fill="none" stroke="#e2a76d" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Bell -->
+  <path d="M561 229L564 217" stroke="#384d4b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M550 218Q550 203 565 203Q580 203 580 218Z" fill="#f6bd45" stroke="#704b2d" stroke-width="4"/>
+  <path d="M565 202V198" stroke="#704b2d" stroke-width="5" stroke-linecap="round"/>
+  <path d="M555 212Q557 207 562 207" fill="none" stroke="#fff1b3" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Motion accents -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M71 274H171M111 293H198M57 313H134" stroke="#d4a86d" stroke-width="5"/>
+    <path d="M51 453H74M36 470H68M67 488H82" stroke="#93b095" stroke-width="5"/>
+    <path d="M588 205L600 196M592 216L609 215M582 194L586 181" stroke="#e8a83d" stroke-width="4.5"/>
+  </g>
+</svg>

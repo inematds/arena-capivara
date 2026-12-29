@@ -11,7 +11,20 @@ Inspirado no benchmark do pelicano de bicicleta de Simon Willison.
 ## 📖 Guia e resultado
 
 - Guia (o que é, como rodar, como montar o seu benchmark): **https://inematds.github.io/arena-capivara/guia/**
-- Resultado das cinco rodadas (ranking, galeria, código de cada SVG): **https://inematds.github.io/arena-capivara/resultados/**
+- Resultado das seis rodadas (ranking, galeria, código de cada SVG): **https://inematds.github.io/arena-capivara/resultados/**
+
+## Rodada 6 (29/12/2026): o mesmo teste, com o pedido em inglês
+
+| Modelo | Low: posição e votos | High: posição e votos | Low, português × inglês | High, português × inglês |
+|---|---|---|---|---|
+| Claude Opus 5.6 | 1º, 49/54 | 2º, 47/54 | 2 × 4 | 1 × 5 |
+| Claude Fable 5.2 | 6º, 26/54 | 3º, 47/54 | 6 × 0 | 4 × 2 |
+| Claude Sonnet 5.6 | 5º, 45/72 | 4º, 59/72 | 5 × 3 | 4 × 4 |
+| GPT-6.2 Sol | 8º, 20/54 | 7º, 26/54 | 0 × 6 | 1 × 5 |
+| GPT-6.3 Astra | 10º, 12/54 | 9º, 17/54 | 1 × 5 | 5 × 1 |
+| GPT-6 Luna | 12º, 0/72 | 11º, 12/72 | 5 × 3 | 8 × 0 |
+
+Os seis modelos da rodada 5, agora com o pedido em inglês, numa disputa separada de 12 desenhos. As duas últimas colunas são o confronto do mesmo modelo, no mesmo esforço, entre os dois idiomas: 42 votos para o português e 38 para o inglês, sem diferença clara no conjunto. Mesmos quatro juízes e mesma pergunta, sem ver modelo, esforço nem idioma; nenhum votou em confronto com desenho do próprio modelo. É um desenho por modelo, esforço e idioma, então a diferença pode ser sorte. Os 440 votos, com motivo, estão em `resultados/painel-*-rodada6.jsonl` e `resultados/idioma-*-rodada6.jsonl`.
 
 ## Rodada 5 (29/12/2026): low contra high
 
@@ -104,18 +117,20 @@ python3 arena/galeria.py         # resultados/index.html (+ en/ es/)
 
 Os confrontos (`resultados/pares/`) não vão para o repositório; o `renderizar.py` recria.
 
-Modelo novo: acrescente em `arena/modelos.json` com `"rodada": 6` e rode os mesmos passos. Cada rodada tem os seus arquivos; as anteriores não mudam.
+Modelo novo: acrescente em `arena/modelos.json` com `"rodada": 7` e rode os mesmos passos. Cada rodada tem os seus arquivos; as anteriores não mudam.
 
 Para comparar esforços, ponha `"esforco": "low"` ou `"high"` em cada desenho e o número da rodada em `"fechadas"`: ela vira uma disputa separada, como a rodada 5, e não mexe nas outras. Por exemplo, o mesmo modelo com dois ids:
 
 ```
-{"id": "meu-modelo-low",  "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · low",  "familia": "Anthropic", "rodada": 6, "esforco": "low"},
-{"id": "meu-modelo-high", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · high", "familia": "Anthropic", "rodada": 6, "esforco": "high"}
+{"id": "meu-modelo-low",  "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · low",  "familia": "Anthropic", "rodada": 7, "esforco": "low"},
+{"id": "meu-modelo-high", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · high", "familia": "Anthropic", "rodada": 7, "esforco": "high"}
 
-"fechadas": [5, 6]
+"fechadas": [5, 6, 7]
 ```
 
-Os juízes estão em `modelos.json`, no campo `juizes`: hoje são quatro, dois do Claude e dois do GPT. Para usar outros juízes, cadastre um painel com o número da sua rodada (por exemplo, `"6"`) e deixe o da rodada 4 como está. Nenhum juiz vota no próprio desenho.
+Para comparar idiomas, escreva o pedido em `arena/prompt-en.txt` e ponha em cada desenho `"prompt": "en"` e, em `"anterior"`, o id do desenho feito em português. Depois do julgamento normal, `python3 arena/julgar.py --rodada 7 --idioma` faz os confrontos entre os idiomas.
+
+Os juízes estão em `modelos.json`, no campo `juizes`: hoje são quatro, dois do Claude e dois do GPT. Para usar outros juízes, cadastre um painel com o número da sua rodada (por exemplo, `"7"`) e deixe o da rodada 4 como está. Nenhum juiz vota no próprio desenho.
 
 Projeto irmão, da mesma palestra: [Tríade Letal](https://inematds.github.io/triade-letal/guia/), quando um agente de IA pode vazar seus dados.
 

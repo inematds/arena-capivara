@@ -1,0 +1,18 @@
+{
+  "id": "gpt-6-3-astra-low-en",
+  "motor": "codex",
+  "modelo": "gpt-6.3-astra",
+  "rotulo": "GPT-6.3 Astra · low · EN",
+  "familia": "OpenAI",
+  "rodada": 6,
+  "esforco": "low",
+  "prompt": "en",
+  "anterior": "gpt-6-3-astra-low",
+  "segundos": 92.5,
+  "tem_svg": true,
+  "erro": null,
+  "bytes_svg": 10729,
+  "pedido": "Generate an SVG of a capybara riding a bicycle. Respond only with the SVG code.",
+  "data": "2026-12-29T01:45:22",
+  "renderizou": true
+}

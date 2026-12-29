@@ -60,21 +60,6 @@
     "claude-opus-5-6"
    ]
   },
-  "padrao": {
-   "titulo": "{novo}: entrada na arena",
-   "intro": "Rodada nova, com as anteriores mantidas abaixo.",
-   "total": "Vitórias, soma dos juízes",
-   "duelo": "{antes} × {novo}",
-   "duelo_txt": "O que escreveu cada juiz que podia votar, com A à esquerda e B à direita:",
-   "como": [
-    "{n} desenhos válidos, uma tentativa para cada desenho. Desenhos novos: {novo}, em {data}.",
-    "{j} votos de juízes de IA, cada par nas duas ordens e sem o nome dos modelos. Nenhum juiz votou no próprio desenho. Vencer é preferência, não acerto.",
-    "O lado esquerdo venceu {viesA} das vezes."
-   ],
-   "niveis": "O mesmo modelo, low e high",
-   "niveis_txt": "Embaixo de cada desenho: a posição na rodada, a porcentagem de vitórias, os votos no confronto direto entre os dois e o tempo que o modelo levou.",
-   "direto": "direto: {v} de {t}"
-  },
   "5": {
    "titulo": "Low contra high: seis modelos, dois desenhos cada",
    "intro": "Uma disputa separada, só com 12 desenhos novos: cada modelo desenhou uma vez no esforço baixo (low) e uma no alto (high). O Claude Fable 5.2 no high venceu os 54 votos que recebeu. No total de votos, o high ficou à frente do low nos seis modelos. No confronto direto, a vantagem foi clara em três (Fable 5.2, GPT-6.3 Astra e GPT-6 Luna), pequena no Sonnet 5.6, e deu empate no Opus 5.6 e no GPT-6.2 Sol. O pedido era o GPT-6.2 Luna, que não está disponível na assinatura; no lugar entrou o GPT-6 Luna.",
@@ -97,6 +82,57 @@
     "No total, o lado esquerdo venceu {viesA} das vezes. Em {virou} de {pares} pares, somando os juízes, o vencedor mudou quando os desenhos trocaram de lado.",
     "Fonte dos dados: os 360 votos, com o motivo de cada um, estão no <a href='https://github.com/inematds/arena-capivara/tree/main/resultados'>GitHub do projeto</a>, nos arquivos painel-*-rodada5.jsonl."
    ]
+  },
+  "6": {
+   "total": "Vitórias, soma dos juízes",
+   "niveis": "O mesmo modelo, low e high",
+   "direto": "direto: {v} de {t}",
+   "titulo": "O mesmo teste, com o pedido em inglês",
+   "intro": "Os seis modelos da rodada 5 desenharam de novo, no low e no high, agora com o pedido em inglês. É outra disputa separada, só com esses 12 desenhos. O Claude Opus 5.6 ficou em 1º e em 2º, no low (49 de 54 votos) e no high (47 de 54). Depois, cada desenho enfrentou o que o mesmo modelo fez em português, no mesmo esforço: o português venceu 42 votos e o inglês, 38. No conjunto, o idioma do pedido não fez diferença clara.",
+   "pedido_h": "O pedido desta rodada, em inglês",
+   "idiomas": "Português ou inglês? O mesmo modelo, no mesmo esforço",
+   "idiomas_txt": "O inglês foi melhor no GPT-6.2 Sol (11 de 12 votos) e no Claude Opus 5.6 (9 de 12). O português foi melhor no Claude Fable 5.2 (10 de 12) e no GPT-6 Luna (13 de 16). No Claude Sonnet 5.6 (9 a 7 para o português) e no GPT-6.3 Astra (6 a 6), ficou perto. Estes 80 votos ficam fora do ranking.",
+   "idioma_antes": "português",
+   "idioma_novo": "inglês",
+   "votos": "{v} de {t} votos",
+   "niveis_txt": "Todos com o pedido em inglês. Embaixo de cada desenho: a posição entre os 12, a porcentagem de vitórias, os votos no confronto direto entre os dois e o tempo que o modelo levou. O high venceu o confronto direto em cinco modelos; no Opus 5.6 deu empate.",
+   "duelo": "Onde o inglês mais ajudou: {antes} contra {novo}",
+   "duelo_txt": "À esquerda, o pedido em português; à direita, em inglês. O que escreveu cada juiz que podia votar, com A à esquerda e B à direita:",
+   "como": [
+    "{n} desenhos válidos, todos novos, de {data}: seis modelos, uma tentativa em cada esforço. Só o idioma do pedido mudou em relação à rodada 5. Nos modelos Claude, a frase de sistema também passou para o inglês. Já a ferramenta dos modelos GPT lê, nas duas rodadas, um arquivo de instruções em português desta máquina.",
+    "Quatro juízes, os mesmos da rodada 5, com a mesma pergunta em português, no esforço baixo: Claude Fable 5.2, GPT-6.3 Astra, Claude Opus 5.6 e GPT-6.2 Sol. Cada par foi visto nas duas ordens, sem o nome dos modelos, o esforço nem o idioma.",
+    "São 360 votos na disputa e mais 80 no confronto entre idiomas. Nenhum juiz votou em confronto com desenho do próprio modelo. Por isso, na disputa, os desenhos do Sonnet e do Luna têm 72 votos, e os outros, 54.",
+    "Nos confrontos de um Claude contra um GPT, o Claude venceu 189 dos 192 votos.",
+    "Curiosidade: em três dos seis desenhos do Claude com o pedido em inglês, a capivara leva uma laranja na cabeça. Em português, nenhum.",
+    "É um desenho por modelo, esforço e idioma: as diferenças podem ser sorte daquela tentativa. As posições desta rodada e da rodada 5 não se comparam direto, porque os adversários são outros; para comparar os idiomas, valem os 80 votos.",
+    "Na disputa, o lado esquerdo venceu {viesA} das vezes. Em {virou} de {pares} pares, somando os juízes, o vencedor mudou quando os desenhos trocaram de lado.",
+    "Fonte dos dados: os 440 votos, com o motivo de cada um, estão no <a href='https://github.com/inematds/arena-capivara/tree/main/resultados'>GitHub do projeto</a>, nos arquivos painel-*-rodada6.jsonl e idioma-*-rodada6.jsonl."
+   ],
+   "par": [
+    "gpt-6-2-sol-low",
+    "gpt-6-2-sol-low-en"
+   ]
+  },
+  "padrao": {
+   "titulo": "{novo}: entrada na arena",
+   "intro": "Rodada nova, com as anteriores mantidas abaixo.",
+   "total": "Vitórias, soma dos juízes",
+   "duelo": "{antes} × {novo}",
+   "duelo_txt": "O que escreveu cada juiz que podia votar, com A à esquerda e B à direita:",
+   "como": [
+    "{n} desenhos válidos, uma tentativa para cada desenho. Desenhos novos: {novo}, em {data}.",
+    "{j} votos de juízes de IA, cada par nas duas ordens e sem o nome dos modelos. Nenhum juiz votou no próprio desenho. Vencer é preferência, não acerto.",
+    "O lado esquerdo venceu {viesA} das vezes."
+   ],
+   "niveis": "O mesmo modelo, low e high",
+   "niveis_txt": "Embaixo de cada desenho: a posição na rodada, a porcentagem de vitórias, os votos no confronto direto entre os dois e o tempo que o modelo levou.",
+   "direto": "direto: {v} de {t}",
+   "idiomas": "Português ou inglês? O mesmo modelo, no mesmo esforço",
+   "idioma_antes": "português",
+   "idioma_novo": "inglês",
+   "votos": "{v} de {t} votos",
+   "pedido_h": "O pedido desta rodada, em inglês",
+   "idiomas_txt": ""
   }
  },
  "en": {
@@ -160,21 +196,6 @@
     "claude-opus-5-6"
    ]
   },
-  "padrao": {
-   "titulo": "{novo}: entering the arena",
-   "intro": "New round, with the previous ones kept below.",
-   "total": "Wins, all judges combined",
-   "duelo": "{antes} × {novo}",
-   "duelo_txt": "Here is what each judge eligible to vote wrote, with A on the left and B on the right:",
-   "como": [
-    "{n} valid drawings, one attempt per drawing. New drawings: {novo}, on {data}.",
-    "{j} votes from AI judges, each pair in both orders and without the model names. No judge voted on its own drawing. Winning reflects preference, not correctness.",
-    "The left side won {viesA} of the time."
-   ],
-   "niveis": "Same model, low and high",
-   "niveis_txt": "Below each drawing: its rank in the round, its win percentage, the votes in the head-to-head between the two, and the time the model took.",
-   "direto": "head-to-head: {v} of {t}"
-  },
   "5": {
    "titulo": "Low vs. high: six models, two drawings each",
    "intro": "A separate contest with only 12 new drawings: each model drew once at low effort and once at high effort. Claude Fable 5.2 on high won all 54 votes it got. In total votes, high came out ahead of low for all six models. Head-to-head, the advantage was clear for three (Fable 5.2, GPT-6.3 Astra, and GPT-6 Luna), small for Sonnet 5.6, and it was a tie for Opus 5.6 and GPT-6.2 Sol. The request was for GPT-6.2 Luna, which isn't available on the subscription; GPT-6 Luna was used instead.",
@@ -202,6 +223,62 @@
     "Claude Opus 5.6": "Both are recognizable capybaras, but B has a squarer, more anatomical snout and pedals more convincingly, with both legs on the pedals, paws on the handlebars, and a bicycle with a complete crankset, while A shows only one stiff leg.",
     "GPT-6.2 Sol": "B shows a more recognizable capybara thanks to the wide, square snout, small ears, and plump body with no visible tail, and it also shows the seat and the placement of the paws on the handlebars and pedals more clearly."
    }
+  },
+  "6": {
+   "total": "Wins, all judges combined",
+   "niveis": "Same model, low and high",
+   "direto": "head-to-head: {v} of {t}",
+   "titulo": "The same test, with the prompt in English",
+   "intro": "The six models from Round 5 drew again, at low and high, this time with the prompt in English. This is a separate contest, with only these 12 drawings. Claude Opus 5.6 took 1st and 2nd place, at low (won 49 of 54 votes) and at high (47 of 54). Then each drawing went up against the one the same model made in Portuguese, at the same effort level: Portuguese won 42 votes and English won 38. Overall, the language of the prompt made no clear difference.",
+   "pedido_h": "The prompt for this round, in English",
+   "idiomas": "Portuguese or English? The same model, at the same effort level",
+   "idiomas_txt": "English did better with GPT-6.2 Sol (11 of 12 votes) and Claude Opus 5.6 (9 of 12). Portuguese did better with Claude Fable 5.2 (10 of 12) and GPT-6 Luna (13 of 16). With Claude Sonnet 5.6 (9 to 7 for Portuguese) and GPT-6.3 Astra (6 to 6), it was close. These 80 votes don't count toward the ranking.",
+   "idioma_antes": "Portuguese",
+   "idioma_novo": "English",
+   "votos": "{v} of {t} votes",
+   "niveis_txt": "All with the prompt in English. Below each drawing: its place among the 12, its win percentage, the votes in the head-to-head between the two, and the time the model took. High won the head-to-head for five models; for Opus 5.6 it was a tie.",
+   "duelo": "Where English helped the most: {antes} vs. {novo}",
+   "duelo_txt": "On the left, the prompt in Portuguese; on the right, in English. Here is what each eligible judge wrote, with A on the left and B on the right:",
+   "como": [
+    "{n} valid drawings, all new, from {data}: six models, one attempt at each effort level. Only the language of the prompt changed from Round 5. For the Claude models, the system prompt was also switched to English. The tool for the GPT models, however, reads an instructions file in Portuguese on this machine in both rounds.",
+    "Four judges, the same as in Round 5, with the same question in Portuguese, at low effort: Claude Fable 5.2, GPT-6.3 Astra, Claude Opus 5.6, and GPT-6.2 Sol. Each pair was seen in both orders, without the model names, effort level, or language.",
+    "There are 360 votes in the contest, plus 80 more in the head-to-head between languages. No judge voted on a matchup involving a drawing by its own model. That's why, in the contest, the Sonnet and Luna drawings have 72 votes and the others have 54.",
+    "In matchups of a Claude against a GPT, Claude won 189 of 192 votes.",
+    "Fun fact: in three of the six Claude drawings made with the English prompt, the capybara has an orange on its head. In Portuguese, none do.",
+    "It's one drawing per model, effort level, and language: the differences could be the luck of that attempt. Places in this round and in Round 5 can't be compared directly, because the opponents are different; to compare the languages, look at the 80 votes.",
+    "In the contest, the left side won {viesA} of the time. In {virou} of {pares} pairs, adding up the judges, the winner changed when the drawings switched sides.",
+    "Data source: all 440 votes, with the reason for each one, are on the <a href='https://github.com/inematds/arena-capivara/tree/main/resultados'>project's GitHub</a>, in the files painel-*-rodada6.jsonl and idioma-*-rodada6.jsonl."
+   ],
+   "motivos": {
+    "Claude Fable 5.2": "The animal in B has a wider, squarer snout and a plumper body, so it reads better as a capybara. It is well settled on the saddle with its paw on the pedal, and the bicycle's frame is better connected, while the one in A has a rounded snout and looks more like a bear.",
+    "GPT-6.3 Astra": "The wider, squarer snout, smaller ears, and plump body make the capybara more recognizable, and its posture on the bicycle is more convincing.",
+    "Claude Opus 5.6": "The animal in B looks more like a capybara, with a wide, square snout, small ears, and a plump body, and it is sitting on the saddle with a paw on the pedal and on the handlebars, while the one in A looks more like a bear or a dog, with big ears and a rounded snout."
+   },
+   "par": [
+    "gpt-6-2-sol-low",
+    "gpt-6-2-sol-low-en"
+   ]
+  },
+  "padrao": {
+   "titulo": "{novo}: entering the arena",
+   "intro": "New round, with the previous ones kept below.",
+   "total": "Wins, all judges combined",
+   "duelo": "{antes} × {novo}",
+   "duelo_txt": "Here is what each judge eligible to vote wrote, with A on the left and B on the right:",
+   "como": [
+    "{n} valid drawings, one attempt per drawing. New drawings: {novo}, on {data}.",
+    "{j} votes from AI judges, each pair in both orders and without the model names. No judge voted on its own drawing. Winning reflects preference, not correctness.",
+    "The left side won {viesA} of the time."
+   ],
+   "niveis": "Same model, low and high",
+   "niveis_txt": "Below each drawing: its rank in the round, its win percentage, the votes in the head-to-head between the two, and the time the model took.",
+   "direto": "head-to-head: {v} of {t}",
+   "idiomas": "Portuguese or English? The same model, at the same effort level",
+   "idioma_antes": "Portuguese",
+   "idioma_novo": "English",
+   "votos": "{v} of {t} votes",
+   "pedido_h": "The prompt for this round, in English",
+   "idiomas_txt": ""
   }
  },
  "es": {
@@ -265,21 +342,6 @@
     "claude-opus-5-6"
    ]
   },
-  "padrao": {
-   "titulo": "{novo}: ingreso a la arena",
-   "intro": "Nueva ronda, con las anteriores disponibles más abajo.",
-   "total": "Victorias, suma de los jueces",
-   "duelo": "{antes} × {novo}",
-   "duelo_txt": "Esto escribió cada juez que podía votar, con A a la izquierda y B a la derecha:",
-   "como": [
-    "{n} dibujos válidos, un intento por dibujo. Dibujos nuevos: {novo}, el {data}.",
-    "{j} votos de jueces de IA, cada par en ambos órdenes y sin el nombre de los modelos. Ningún juez votó por su propio dibujo. Ganar refleja una preferencia, no un acierto.",
-    "El lado izquierdo ganó {viesA} de las veces."
-   ],
-   "niveis": "El mismo modelo, low y high",
-   "niveis_txt": "Debajo de cada dibujo: la posición en la ronda, el porcentaje de victorias, los votos en el enfrentamiento directo entre los dos y el tiempo que tardó el modelo.",
-   "direto": "directo: {v} de {t}"
-  },
   "5": {
    "titulo": "Low contra high: seis modelos, dos dibujos cada uno",
    "intro": "Una competencia aparte, solo con 12 dibujos nuevos: cada modelo dibujó una vez con el esfuerzo bajo (low) y una con el alto (high). Claude Fable 5.2 en high ganó los 54 votos que recibió. En el total de votos, high quedó adelante de low en los seis modelos. En el enfrentamiento directo, la ventaja fue clara en tres (Fable 5.2, GPT-6.3 Astra y GPT-6 Luna), pequeña en Sonnet 5.6, y hubo empate en Opus 5.6 y GPT-6.2 Sol. El pedido era GPT-6.2 Luna, que no está disponible en la suscripción; en su lugar se usó GPT-6 Luna.",
@@ -307,6 +369,62 @@
     "Claude Opus 5.6": "Ambos son capibaras reconocibles, pero B tiene un hocico más cuadrado y anatómico y pedalea de forma más convincente, con las dos piernas en los pedales, las patas en el manubrio y una bicicleta con biela completa, mientras que A muestra solo una pierna rígida.",
     "GPT-6.2 Sol": "B muestra un capibara más reconocible por el hocico ancho y cuadrado, las orejas pequeñas y el cuerpo rechoncho sin cola visible, además de que deja más claros el asiento y el apoyo de las patas en el manubrio y en los pedales."
    }
+  },
+  "6": {
+   "total": "Victorias, suma de los jueces",
+   "niveis": "El mismo modelo, low y high",
+   "direto": "directo: {v} de {t}",
+   "titulo": "La misma prueba, con el pedido en inglés",
+   "intro": "Los seis modelos de la ronda 5 volvieron a dibujar, en low y en high, ahora con el pedido en inglés. Es otra competencia aparte, solo con estos 12 dibujos. Claude Opus 5.6 quedó en 1.º y en 2.º lugar, en low (49 de 54 votos) y en high (47 de 54). Después, cada dibujo se enfrentó al que el mismo modelo hizo en portugués, con el mismo esfuerzo: el portugués ganó 42 votos y el inglés, 38. En conjunto, el idioma del pedido no marcó una diferencia clara.",
+   "pedido_h": "El pedido de esta ronda, en inglés",
+   "idiomas": "¿Portugués o inglés? El mismo modelo, con el mismo esfuerzo",
+   "idiomas_txt": "El inglés fue mejor en GPT-6.2 Sol (11 de 12 votos) y en Claude Opus 5.6 (9 de 12). El portugués fue mejor en Claude Fable 5.2 (10 de 12) y en GPT-6 Luna (13 de 16). En Claude Sonnet 5.6 (9 a 7 para el portugués) y en GPT-6.3 Astra (6 a 6), quedó parejo. Estos 80 votos no cuentan para el ranking.",
+   "idioma_antes": "portugués",
+   "idioma_novo": "inglés",
+   "votos": "{v} de {t} votos",
+   "niveis_txt": "Todos con el pedido en inglés. Debajo de cada dibujo: la posición entre los 12, el porcentaje de victorias, los votos en el enfrentamiento directo entre los dos y el tiempo que tardó el modelo. High ganó el enfrentamiento directo en cinco modelos; en Opus 5.6 hubo empate.",
+   "duelo": "Donde más ayudó el inglés: {antes} contra {novo}",
+   "duelo_txt": "A la izquierda, el pedido en portugués; a la derecha, en inglés. Lo que escribió cada juez que podía votar, con A a la izquierda y B a la derecha:",
+   "como": [
+    "{n} dibujos válidos, todos nuevos, del {data}: seis modelos, un intento con cada esfuerzo. Solo cambió el idioma del pedido con respecto a la ronda 5. En los modelos Claude, el mensaje de sistema también pasó al inglés. En cambio, la herramienta de los modelos GPT lee, en las dos rondas, un archivo de instrucciones en portugués de esta máquina.",
+    "Cuatro jueces, los mismos de la ronda 5, con la misma pregunta en portugués, con esfuerzo bajo: Claude Fable 5.2, GPT-6.3 Astra, Claude Opus 5.6 y GPT-6.2 Sol. Cada par se vio en los dos órdenes, sin el nombre de los modelos, el esfuerzo ni el idioma.",
+    "Son 360 votos en la competencia y otros 80 en el enfrentamiento entre idiomas. Ningún juez votó en un enfrentamiento con un dibujo de su propio modelo. Por eso, en la competencia, los dibujos de Sonnet y de Luna tienen 72 votos, y los demás, 54.",
+    "En los enfrentamientos de un Claude contra un GPT, Claude ganó 189 de los 192 votos.",
+    "Dato curioso: en tres de los seis dibujos de Claude con el pedido en inglés, el capibara lleva una naranja en la cabeza. En portugués, ninguno.",
+    "Es un dibujo por modelo, esfuerzo e idioma: las diferencias pueden ser suerte de ese intento. Las posiciones de esta ronda y de la ronda 5 no se comparan directamente, porque los rivales son otros; para comparar los idiomas, valen los 80 votos.",
+    "En la competencia, el lado izquierdo ganó {viesA} de las veces. En {virou} de {pares} pares, sumando los jueces, el ganador cambió cuando los dibujos cambiaron de lado.",
+    "Fuente de los datos: los 440 votos, con el motivo de cada uno, están en el <a href='https://github.com/inematds/arena-capivara/tree/main/resultados'>GitHub del proyecto</a>, en los archivos painel-*-rodada6.jsonl e idioma-*-rodada6.jsonl."
+   ],
+   "motivos": {
+    "Claude Fable 5.2": "El animal de B tiene un hocico más ancho y cuadrado y un cuerpo más rechoncho, por lo que se reconoce mejor como capibara; está bien asentado en el sillín con la pata en el pedal y la bicicleta tiene el cuadro mejor conectado, mientras que el de A tiene un hocico redondeado y parece más un oso.",
+    "GPT-6.3 Astra": "El hocico más ancho y cuadrado, las orejas más pequeñas y el cuerpo rechoncho hacen que el capibara sea más reconocible, y la postura sobre la bicicleta es más convincente.",
+    "Claude Opus 5.6": "El animal de B se parece más a un capibara, con hocico ancho y cuadrado, orejas pequeñas y cuerpo rechoncho, y está sentado en el sillín con la pata en el pedal y en el manubrio, mientras que el de A parece más un oso o un perro, con orejas grandes y hocico redondeado."
+   },
+   "par": [
+    "gpt-6-2-sol-low",
+    "gpt-6-2-sol-low-en"
+   ]
+  },
+  "padrao": {
+   "titulo": "{novo}: ingreso a la arena",
+   "intro": "Nueva ronda, con las anteriores disponibles más abajo.",
+   "total": "Victorias, suma de los jueces",
+   "duelo": "{antes} × {novo}",
+   "duelo_txt": "Esto escribió cada juez que podía votar, con A a la izquierda y B a la derecha:",
+   "como": [
+    "{n} dibujos válidos, un intento por dibujo. Dibujos nuevos: {novo}, el {data}.",
+    "{j} votos de jueces de IA, cada par en ambos órdenes y sin el nombre de los modelos. Ningún juez votó por su propio dibujo. Ganar refleja una preferencia, no un acierto.",
+    "El lado izquierdo ganó {viesA} de las veces."
+   ],
+   "niveis": "El mismo modelo, low y high",
+   "niveis_txt": "Debajo de cada dibujo: la posición en la ronda, el porcentaje de victorias, los votos en el enfrentamiento directo entre los dos y el tiempo que tardó el modelo.",
+   "direto": "directo: {v} de {t}",
+   "idiomas": "¿Portugués o inglés? El mismo modelo, con el mismo esfuerzo",
+   "idioma_antes": "portugués",
+   "idioma_novo": "inglés",
+   "votos": "{v} de {t} votos",
+   "pedido_h": "El pedido de esta ronda, en inglés",
+   "idiomas_txt": ""
   }
  }
 }

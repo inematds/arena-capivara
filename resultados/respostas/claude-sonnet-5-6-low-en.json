@@ -1,0 +1,18 @@
+{
+  "id": "claude-sonnet-5-6-low-en",
+  "motor": "claude",
+  "modelo": "claude-sonnet-5-6",
+  "rotulo": "Claude Sonnet 5.6 · low · EN",
+  "familia": "Anthropic",
+  "rodada": 6,
+  "esforco": "low",
+  "prompt": "en",
+  "anterior": "claude-sonnet-5-6-low",
+  "segundos": 8.6,
+  "tem_svg": true,
+  "erro": null,
+  "bytes_svg": 2342,
+  "pedido": "Generate an SVG of a capybara riding a bicycle. Respond only with the SVG code.",
+  "data": "2026-12-29T01:43:58",
+  "renderizou": true
+}

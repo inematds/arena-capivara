@@ -1,0 +1,18 @@
+{
+  "id": "gpt-6-2-sol-high-en",
+  "motor": "codex",
+  "modelo": "gpt-6.2-sol",
+  "rotulo": "GPT-6.2 Sol · high · EN",
+  "familia": "OpenAI",
+  "rodada": 6,
+  "esforco": "high",
+  "prompt": "en",
+  "anterior": "gpt-6-2-sol-high",
+  "segundos": 69.8,
+  "tem_svg": true,
+  "erro": null,
+  "bytes_svg": 4978,
+  "pedido": "Generate an SVG of a capybara riding a bicycle. Respond only with the SVG code.",
+  "data": "2026-12-29T01:45:16",
+  "renderizou": true
+}

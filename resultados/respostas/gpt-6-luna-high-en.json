@@ -1,0 +1,18 @@
+{
+  "id": "gpt-6-luna-high-en",
+  "motor": "codex",
+  "modelo": "gpt-6-luna",
+  "rotulo": "GPT-6 Luna · high · EN",
+  "familia": "OpenAI",
+  "rodada": 6,
+  "esforco": "high",
+  "prompt": "en",
+  "anterior": "gpt-6-luna-high",
+  "segundos": 34.7,
+  "tem_svg": true,
+  "erro": null,
+  "bytes_svg": 3644,
+  "pedido": "Generate an SVG of a capybara riding a bicycle. Respond only with the SVG code.",
+  "data": "2026-12-29T01:44:46",
+  "renderizou": true
+}

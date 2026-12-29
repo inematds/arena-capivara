@@ -11,7 +11,20 @@ Inspired by Simon Willison's pelican-riding-a-bicycle benchmark.
 ## 📖 Guide and results
 
 - Guide (what it is, how to run it, how to build your own benchmark): **https://inematds.github.io/arena-capivara/guia/en/**
-- Results of all five rounds (ranking, gallery, code for each SVG): **https://inematds.github.io/arena-capivara/resultados/en/**
+- Results of all six rounds (ranking, gallery, code for each SVG): **https://inematds.github.io/arena-capivara/resultados/en/**
+
+## Round 6 (December 29, 2026): the same test, with the prompt in English
+
+| Model | Low: place and votes | High: place and votes | Low, Portuguese × English | High, Portuguese × English |
+|---|---|---|---|---|
+| Claude Opus 5.6 | 1st, 49/54 | 2nd, 47/54 | 2 × 4 | 1 × 5 |
+| Claude Fable 5.2 | 6th, 26/54 | 3rd, 47/54 | 6 × 0 | 4 × 2 |
+| Claude Sonnet 5.6 | 5th, 45/72 | 4th, 59/72 | 5 × 3 | 4 × 4 |
+| GPT-6.2 Sol | 8th, 20/54 | 7th, 26/54 | 0 × 6 | 1 × 5 |
+| GPT-6.3 Astra | 10th, 12/54 | 9th, 17/54 | 1 × 5 | 5 × 1 |
+| GPT-6 Luna | 12th, 0/72 | 11th, 12/72 | 5 × 3 | 8 × 0 |
+
+The six models from Round 5, this time with the prompt in English, in a separate contest of 12 drawings. The last two columns are the head-to-head of the same model, at the same effort level, between the two languages: 42 votes for Portuguese and 38 for English, with no clear difference overall. Same four judges and same question, without seeing the model, effort level, or language; none voted on a matchup involving a drawing by its own model. It's one drawing per model, effort level, and language, so the difference could be luck. All 440 votes, with reasons, are in `resultados/painel-*-rodada6.jsonl` and `resultados/idioma-*-rodada6.jsonl`.
 
 ## Round 5 (December 29, 2026): low vs. high
 
@@ -104,18 +117,20 @@ python3 arena/galeria.py         # resultados/index.html (+ en/ es/)
 
 The matchup images (`resultados/pares/`) are not in the repository; `renderizar.py` recreates them.
 
-New model: add it to `arena/modelos.json` with `"rodada": 6` and run the same steps. Each round has its own files; previous ones don't change.
+New model: add it to `arena/modelos.json` with `"rodada": 7` and run the same steps. Each round has its own files; previous ones don't change.
 
 To compare effort levels, put `"esforco": "low"` or `"high"` on each drawing and the round number in `"fechadas"`: it becomes a separate contest, like Round 5, and doesn't affect the others. For example, the same model with two IDs:
 
 ```
-{"id": "meu-modelo-low",  "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · low",  "familia": "Anthropic", "rodada": 6, "esforco": "low"},
-{"id": "meu-modelo-high", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · high", "familia": "Anthropic", "rodada": 6, "esforco": "high"}
+{"id": "meu-modelo-low",  "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · low",  "familia": "Anthropic", "rodada": 7, "esforco": "low"},
+{"id": "meu-modelo-high", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · high", "familia": "Anthropic", "rodada": 7, "esforco": "high"}
 
-"fechadas": [5, 6]
+"fechadas": [5, 6, 7]
 ```
 
-The judges are listed in `modelos.json`, in the `juizes` field: today there are four, two from Claude and two from GPT. To use other judges, register a panel with your round number (for example, `"6"`) and leave the round 4 one as it is. No judge votes on its own drawing.
+To compare languages, write the prompt in `arena/prompt-en.txt` and give each drawing `"prompt": "en"` and, in `"anterior"`, the id of the drawing made in Portuguese. After the regular judging, `python3 arena/julgar.py --rodada 7 --idioma` runs the matchups between languages.
+
+The judges are listed in `modelos.json`, in the `juizes` field: today there are four, two from Claude and two from GPT. To use other judges, register a panel with your round number (for example, `"7"`) and leave the round 4 one as it is. No judge votes on its own drawing.
 
 Sister project from the same talk: [Lethal Trifecta](https://inematds.github.io/triade-letal/guia/en/), when an AI agent can leak your data.
 

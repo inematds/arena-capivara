@@ -1,0 +1,18 @@
+{
+  "id": "claude-fable-5-2-low-en",
+  "motor": "claude",
+  "modelo": "claude-fable-5-2",
+  "rotulo": "Claude Fable 5.2 · low · EN",
+  "familia": "Anthropic",
+  "rodada": 6,
+  "esforco": "low",
+  "prompt": "en",
+  "anterior": "claude-fable-5-2-low",
+  "segundos": 16.8,
+  "tem_svg": true,
+  "erro": null,
+  "bytes_svg": 2895,
+  "pedido": "Generate an SVG of a capybara riding a bicycle. Respond only with the SVG code.",
+  "data": "2026-12-29T01:44:06",
+  "renderizou": true
+}

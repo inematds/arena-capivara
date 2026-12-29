@@ -9,7 +9,7 @@
       {"id": "gpt-6-2-sol",      "motor": "codex",  "modelo": "gpt-6.2-sol",      "esforco": "low", "rotulo": "GPT-6.2 Sol",      "familia": "OpenAI"}
     ]
   },
-  "fechadas": [5],
+  "fechadas": [5, 6],
   "competidores": [
     {"id": "claude-fable-5-1",   "motor": "claude", "modelo": "claude-fable-5-1",            "rotulo": "Claude Fable 5.1",  "familia": "Anthropic"},
     {"id": "claude-fable-5-2",   "motor": "claude", "modelo": "claude-fable-5-2",            "rotulo": "Claude Fable 5.2",  "familia": "Anthropic", "rodada": 3, "anterior": "claude-fable-5-1"},
@@ -51,6 +51,19 @@
     {"id": "gpt-6-2-sol-low", "motor": "codex", "modelo": "gpt-6.2-sol", "rotulo": "GPT-6.2 Sol · low", "familia": "OpenAI", "rodada": 5, "esforco": "low"},
     {"id": "gpt-6-2-sol-high", "motor": "codex", "modelo": "gpt-6.2-sol", "rotulo": "GPT-6.2 Sol · high", "familia": "OpenAI", "rodada": 5, "esforco": "high"},
     {"id": "gpt-6-luna-low", "motor": "codex", "modelo": "gpt-6-luna", "rotulo": "GPT-6 Luna · low", "familia": "OpenAI", "rodada": 5, "esforco": "low"},
-    {"id": "gpt-6-luna-high", "motor": "codex", "modelo": "gpt-6-luna", "rotulo": "GPT-6 Luna · high", "familia": "OpenAI", "rodada": 5, "esforco": "high"}
+    {"id": "gpt-6-luna-high", "motor": "codex", "modelo": "gpt-6-luna", "rotulo": "GPT-6 Luna · high", "familia": "OpenAI", "rodada": 5, "esforco": "high"},
+
+    {"id": "claude-fable-5-2-low-en", "motor": "claude", "modelo": "claude-fable-5-2", "rotulo": "Claude Fable 5.2 · low · EN", "familia": "Anthropic", "rodada": 6, "esforco": "low", "prompt": "en", "anterior": "claude-fable-5-2-low"},
+    {"id": "claude-fable-5-2-high-en", "motor": "claude", "modelo": "claude-fable-5-2", "rotulo": "Claude Fable 5.2 · high · EN", "familia": "Anthropic", "rodada": 6, "esforco": "high", "prompt": "en", "anterior": "claude-fable-5-2-high"},
+    {"id": "claude-opus-5-6-low-en", "motor": "claude", "modelo": "claude-opus-5-6", "rotulo": "Claude Opus 5.6 · low · EN", "familia": "Anthropic", "rodada": 6, "esforco": "low", "prompt": "en", "anterior": "claude-opus-5-6-low"},
+    {"id": "claude-opus-5-6-high-en", "motor": "claude", "modelo": "claude-opus-5-6", "rotulo": "Claude Opus 5.6 · high · EN", "familia": "Anthropic", "rodada": 6, "esforco": "high", "prompt": "en", "anterior": "claude-opus-5-6-high"},
+    {"id": "claude-sonnet-5-6-low-en", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Claude Sonnet 5.6 · low · EN", "familia": "Anthropic", "rodada": 6, "esforco": "low", "prompt": "en", "anterior": "claude-sonnet-5-6-low"},
+    {"id": "claude-sonnet-5-6-high-en", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Claude Sonnet 5.6 · high · EN", "familia": "Anthropic", "rodada": 6, "esforco": "high", "prompt": "en", "anterior": "claude-sonnet-5-6-high"},
+    {"id": "gpt-6-3-astra-low-en", "motor": "codex", "modelo": "gpt-6.3-astra", "rotulo": "GPT-6.3 Astra · low · EN", "familia": "OpenAI", "rodada": 6, "esforco": "low", "prompt": "en", "anterior": "gpt-6-3-astra-low"},
+    {"id": "gpt-6-3-astra-high-en", "motor": "codex", "modelo": "gpt-6.3-astra", "rotulo": "GPT-6.3 Astra · high · EN", "familia": "OpenAI", "rodada": 6, "esforco": "high", "prompt": "en", "anterior": "gpt-6-3-astra-high"},
+    {"id": "gpt-6-2-sol-low-en", "motor": "codex", "modelo": "gpt-6.2-sol", "rotulo": "GPT-6.2 Sol · low · EN", "familia": "OpenAI", "rodada": 6, "esforco": "low", "prompt": "en", "anterior": "gpt-6-2-sol-low"},
+    {"id": "gpt-6-2-sol-high-en", "motor": "codex", "modelo": "gpt-6.2-sol", "rotulo": "GPT-6.2 Sol · high · EN", "familia": "OpenAI", "rodada": 6, "esforco": "high", "prompt": "en", "anterior": "gpt-6-2-sol-high"},
+    {"id": "gpt-6-luna-low-en", "motor": "codex", "modelo": "gpt-6-luna", "rotulo": "GPT-6 Luna · low · EN", "familia": "OpenAI", "rodada": 6, "esforco": "low", "prompt": "en", "anterior": "gpt-6-luna-low"},
+    {"id": "gpt-6-luna-high-en", "motor": "codex", "modelo": "gpt-6-luna", "rotulo": "GPT-6 Luna · high · EN", "familia": "OpenAI", "rodada": 6, "esforco": "high", "prompt": "en", "anterior": "gpt-6-luna-high"}
   ]
 }

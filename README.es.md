@@ -11,7 +11,20 @@ Inspirado en el benchmark del pelícano en bicicleta de Simon Willison.
 ## 📖 Guía y resultados
 
 - Guía (qué es, cómo correrlo, cómo armar tu propio benchmark): **https://inematds.github.io/arena-capivara/guia/es/**
-- Resultado de las cinco rondas (clasificación, galería, código de cada SVG): **https://inematds.github.io/arena-capivara/resultados/es/**
+- Resultado de las seis rondas (clasificación, galería, código de cada SVG): **https://inematds.github.io/arena-capivara/resultados/es/**
+
+## Ronda 6 (29/12/2026): la misma prueba, con el pedido en inglés
+
+| Modelo | Low: posición y votos | High: posición y votos | Low, portugués × inglés | High, portugués × inglés |
+|---|---|---|---|---|
+| Claude Opus 5.6 | 1.º, 49/54 | 2.º, 47/54 | 2 × 4 | 1 × 5 |
+| Claude Fable 5.2 | 6.º, 26/54 | 3.º, 47/54 | 6 × 0 | 4 × 2 |
+| Claude Sonnet 5.6 | 5.º, 45/72 | 4.º, 59/72 | 5 × 3 | 4 × 4 |
+| GPT-6.2 Sol | 8.º, 20/54 | 7.º, 26/54 | 0 × 6 | 1 × 5 |
+| GPT-6.3 Astra | 10.º, 12/54 | 9.º, 17/54 | 1 × 5 | 5 × 1 |
+| GPT-6 Luna | 12.º, 0/72 | 11.º, 12/72 | 5 × 3 | 8 × 0 |
+
+Los seis modelos de la ronda 5, ahora con el pedido en inglés, en una competencia aparte de 12 dibujos. Las dos últimas columnas son el enfrentamiento del mismo modelo, con el mismo esfuerzo, entre los dos idiomas: 42 votos para el portugués y 38 para el inglés, sin una diferencia clara en conjunto. Los mismos cuatro jueces y la misma pregunta, sin ver el modelo, el esfuerzo ni el idioma; ninguno votó en un enfrentamiento con un dibujo de su propio modelo. Es un dibujo por modelo, esfuerzo e idioma, así que la diferencia puede ser suerte. Los 440 votos, con su motivo, están en `resultados/painel-*-rodada6.jsonl` y `resultados/idioma-*-rodada6.jsonl`.
 
 ## Ronda 5 (29/12/2026): low contra high
 
@@ -104,18 +117,20 @@ python3 arena/galeria.py         # resultados/index.html (+ en/ es/)
 
 Las imágenes de los enfrentamientos (`resultados/pares/`) no están en el repositorio; `renderizar.py` las recrea.
 
-Modelo nuevo: agrégalo en `arena/modelos.json` con `"rodada": 6` y ejecuta los mismos pasos. Cada ronda tiene sus archivos; las anteriores no cambian.
+Modelo nuevo: agrégalo en `arena/modelos.json` con `"rodada": 7` y ejecuta los mismos pasos. Cada ronda tiene sus archivos; las anteriores no cambian.
 
 Para comparar esfuerzos, pon `"esforco": "low"` o `"high"` en cada dibujo y el número de la ronda en `"fechadas"`: así se convierte en una competencia aparte, como la ronda 5, y no afecta a las demás. Por ejemplo, el mismo modelo con dos ids:
 
 ```
-{"id": "meu-modelo-low",  "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · low",  "familia": "Anthropic", "rodada": 6, "esforco": "low"},
-{"id": "meu-modelo-high", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · high", "familia": "Anthropic", "rodada": 6, "esforco": "high"}
+{"id": "meu-modelo-low",  "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · low",  "familia": "Anthropic", "rodada": 7, "esforco": "low"},
+{"id": "meu-modelo-high", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · high", "familia": "Anthropic", "rodada": 7, "esforco": "high"}
 
-"fechadas": [5, 6]
+"fechadas": [5, 6, 7]
 ```
 
-Los jueces están en `modelos.json`, en el campo `juizes`: hoy son cuatro, dos de Claude y dos de GPT. Para usar otros jueces, registra un panel con el número de tu ronda (por ejemplo, `"6"`) y deja el de la ronda 4 como está. Ningún juez vota por su propio dibujo.
+Para comparar idiomas, escribe el pedido en `arena/prompt-en.txt` y pon en cada dibujo `"prompt": "en"` y, en `"anterior"`, el id del dibujo hecho en portugués. Después de la evaluación normal, `python3 arena/julgar.py --rodada 7 --idioma` hace los enfrentamientos entre los idiomas.
+
+Los jueces están en `modelos.json`, en el campo `juizes`: hoy son cuatro, dos de Claude y dos de GPT. Para usar otros jueces, registra un panel con el número de tu ronda (por ejemplo, `"7"`) y deja el de la ronda 4 como está. Ningún juez vota por su propio dibujo.
 
 Proyecto hermano, de la misma charla: [Tríada Letal](https://inematds.github.io/triade-letal/guia/es/), cuando un agente de IA puede filtrar tus datos.
 
