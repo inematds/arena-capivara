@@ -8,3 +8,4 @@
 - [x] rodada 6 publicada em 29/12 (pedido em inglês, 440 votos; revisor: arena 10 na conferência final, capacidades-ia 9)
 - [x] rodada 7 publicada em 29/12 (Codex com e sem as regras do usuário, 300 votos; revisor: PT 10, ES 9, EN 9 na conferência final)
 - [x] guia com a rodada 7 publicado em 29/12 (PT/EN/ES, `b71f1ef`; revisor: EN 9 aprovado, PT 8 e ES 8 reprovados por um caso raro do código, corrigido sem nova revisão; publicação aprovada pelo Nei)
+- [x] rodada 8 publicada em 29/12 (Claude contra Codex, os dois sem regras, 840 votos; revisor: PT 9, EN 10, ES 9 na conferência final); nota dos 50% da rodada 7 corrigida
