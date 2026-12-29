@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <title>Capivara andando de bicicleta</title>
+
+  <!-- Céu, sol e nuvens -->
+  <rect width="800" height="600" fill="#bfe6ff"/>
+  <circle cx="690" cy="90" r="45" fill="#ffd94a"/>
+  <g fill="#fff">
+    <ellipse cx="140" cy="100" rx="60" ry="25"/>
+    <ellipse cx="175" cy="85" rx="40" ry="30"/>
+    <ellipse cx="600" cy="200" rx="50" ry="18"/>
+    <ellipse cx="625" cy="190" rx="30" ry="22"/>
+  </g>
+
+  <!-- Chão -->
+  <path d="M0 500 Q200 470 400 500 T800 495 V600 H0 Z" fill="#8ccf5f"/>
+  <rect y="530" width="800" height="70" fill="#8a8f98"/>
+  <path d="M0 565 H800" stroke="#fff" stroke-width="6" stroke-dasharray="40 30"/>
+  <ellipse cx="410" cy="533" rx="270" ry="10" fill="#000" opacity="0.2"/>
+
+  <!-- Rodas -->
+  <g fill="none" stroke="#222" stroke-width="14">
+    <circle cx="250" cy="430" r="95"/>
+    <circle cx="570" cy="430" r="95"/>
+  </g>
+  <g stroke="#999" stroke-width="2">
+    <path d="M250 342V518 M162 430H338 M188 368L312 492 M312 368L188 492"/>
+    <path d="M570 342V518 M482 430H658 M508 368L632 492 M632 368L508 492"/>
+  </g>
+
+  <!-- Perna e pedal de trás -->
+  <path d="M345 255 Q430 270 420 315 L365 390" fill="none" stroke="#7a5230" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M390 430 L360 395" stroke="#555" stroke-width="10" stroke-linecap="round"/>
+  <rect x="340" y="392" width="44" height="12" rx="4" fill="#333"/>
+
+  <!-- Quadro -->
+  <g fill="none" stroke="#e0433a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M250 430 L390 430 L340 305 Z"/>
+    <path d="M340 320 L515 310 L390 430"/>
+    <path d="M508 285 L525 335 L570 430"/>
+  </g>
+  <path d="M510 290 L500 258 L475 255" fill="none" stroke="#444" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M305 298 Q340 285 372 297 Q345 312 305 298Z" fill="#333"/>
+
+  <!-- Corpo da capivara -->
+  <ellipse cx="355" cy="218" rx="108" ry="70" transform="rotate(-28 355 218)" fill="#a8743f"/>
+  <ellipse cx="385" cy="230" rx="62" ry="38" transform="rotate(-32 385 230)" fill="#bf8d55"/>
+
+  <!-- Cabeça -->
+  <path d="M390 180 Q395 110 440 95 Q470 87 530 108 Q560 118 558 150 Q558 180 525 185 Q490 190 470 195 Q450 220 420 220 Z" fill="#a8743f"/>
+  <path d="M520 106 Q560 115 558 150 Q558 180 525 185 Q505 165 508 135 Q510 112 520 106Z" fill="#8c5d32"/>
+
+  <!-- Orelha -->
+  <ellipse cx="423" cy="112" rx="14" ry="18" transform="rotate(-25 423 112)" fill="#8c5d32"/>
+  <ellipse cx="424" cy="113" rx="6" ry="10" transform="rotate(-25 424 113)" fill="#5c3a1e"/>
+
+  <!-- Rosto -->
+  <circle cx="478" cy="128" r="8" fill="#1d120a"/>
+  <circle cx="481" cy="125" r="2.5" fill="#fff"/>
+  <path d="M466 117 Q478 110 490 118" fill="none" stroke="#5c3a1e" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="542" cy="131" rx="5" ry="8" transform="rotate(-25 542 131)" fill="#3b2412"/>
+  <path d="M553 165 Q530 172 505 162 Q498 158 497 151" fill="none" stroke="#3b2412" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="480" cy="153" rx="12" ry="7" fill="#e8806f" opacity="0.5"/>
+
+  <!-- Capacete -->
+  <path d="M425 101 Q430 58 470 58 Q505 62 510 101 Q468 85 425 101Z" fill="#2f7de1"/>
+  <path d="M445 75 Q465 66 488 73" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M440 96 Q450 160 470 190" fill="none" stroke="#333" stroke-width="3"/>
+
+  <!-- Cachecol -->
+  <path d="M400 165 Q420 205 472 195 L468 215 Q415 228 388 182Z" fill="#f2b22e"/>
+  <path d="M400 185 Q350 170 310 190 Q345 190 340 210 Q370 195 405 205Z" fill="#f2b22e"/>
+
+  <!-- Perna da frente -->
+  <path d="M325 250 Q440 275 445 335 L420 460" fill="none" stroke="#96663a" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="428" cy="462" rx="28" ry="13" fill="#6b4525"/>
+
+  <!-- Pedivela e pedal da frente -->
+  <circle cx="390" cy="430" r="22" fill="#666" stroke="#333" stroke-width="5"/>
+  <path d="M390 430 L422 472" stroke="#444" stroke-width="10" stroke-linecap="round"/>
+  <rect x="398" y="470" width="50" height="12" rx="4" fill="#222"/>
+
+  <!-- Braço -->
+  <path d="M405 215 Q430 265 488 256" fill="none" stroke="#8c5d32" stroke-width="30" stroke-linecap="round"/>
+  <ellipse cx="490" cy="256" rx="18" ry="14" fill="#6b4525"/>
+  <path d="M497 250 L505 252 M499 258 L507 260" stroke="#3b2412" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Cubos -->
+  <circle cx="250" cy="430" r="10" fill="#444"/>
+  <circle cx="570" cy="430" r="10" fill="#444"/>
+
+  <!-- Linhas de velocidade -->
+  <path d="M60 280 H170 M40 320 H130 M80 360 H140" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+</svg>

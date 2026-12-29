@@ -1,0 +1,17 @@
+{
+  "id": "claude-opus-5-6-r8-3",
+  "motor": "claude",
+  "modelo": "claude-opus-5-6",
+  "rotulo": "Claude Opus 5.6 · 3",
+  "familia": "Anthropic",
+  "rodada": 8,
+  "esforco": "high",
+  "amostra": 3,
+  "segundos": 24.0,
+  "tem_svg": true,
+  "erro": null,
+  "bytes_svg": 5681,
+  "pedido": "Gere um SVG de uma capivara andando de bicicleta. Responda apenas com o código SVG.",
+  "data": "2026-12-29T17:30:47",
+  "renderizou": true
+}

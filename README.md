@@ -129,22 +129,22 @@ Antes, instale o `claude` e o `codex` e entre na sua conta nos dois: os juízes 
 
 Os confrontos (`resultados/pares/`) não vão para o repositório; o `renderizar.py` recria.
 
-Modelo novo: acrescente em `arena/modelos.json` com `"rodada": 8` e rode os mesmos passos. Cada rodada tem os seus arquivos; as anteriores não mudam.
+Modelo novo: acrescente em `arena/modelos.json` com `"rodada": 9` e rode os mesmos passos. Cada rodada tem os seus arquivos; as anteriores não mudam.
 
 Para comparar esforços, ponha `"esforco": "low"` ou `"high"` em cada desenho e o número da rodada em `"fechadas"`: ela vira uma disputa separada, como a rodada 5, e não mexe nas outras. Por exemplo, o mesmo modelo com dois ids:
 
 ```
-{"id": "meu-modelo-low",  "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · low",  "familia": "Anthropic", "rodada": 8, "esforco": "low"},
-{"id": "meu-modelo-high", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · high", "familia": "Anthropic", "rodada": 8, "esforco": "high"}
+{"id": "meu-modelo-low",  "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · low",  "familia": "Anthropic", "rodada": 9, "esforco": "low"},
+{"id": "meu-modelo-high", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · high", "familia": "Anthropic", "rodada": 9, "esforco": "high"}
 
-"fechadas": [5, 6, 7, 8]
+"fechadas": [5, 6, 7, 8, 9]
 ```
 
-Para comparar idiomas, escreva o pedido em `arena/prompt-en.txt` e ponha em cada desenho `"prompt": "en"` e, em `"anterior"`, o id do desenho feito em português. Depois do julgamento normal e antes do ranking, `python3 arena/julgar.py --rodada 8 --idioma` faz os confrontos entre os idiomas.
+Para comparar idiomas, escreva o pedido em `arena/prompt-en.txt` e ponha em cada desenho `"prompt": "en"` e, em `"anterior"`, o id do desenho feito em português. Depois do julgamento normal e antes do ranking, `python3 arena/julgar.py --rodada 9 --idioma` faz os confrontos entre os idiomas.
 
-Para rodar o Codex sem as suas regras, skills e plugins, ponha `"braco": "limpo"` na linha do desenho em `arena/modelos.json` (ele usa o login gravado em `auth.json`, na pasta do Codex). Para comparar os dois jeitos, como na rodada 7, cadastre para cada modelo pelo menos dois desenhos com `"braco": "maquina"` e dois com `"braco": "limpo"`, todos com ids novos e numerados em `"amostra"`. Depois, acrescente o número da rodada nova às duas listas: `"fechadas": [5, 6, 7, 8]` e `"mesmo_modelo": [7, 8]`. Antes de julgar, rode `python3 arena/renderizar.py --rodada 8` e confira se cada modelo ficou com pelo menos dois desenhos válidos de cada jeito; se faltar, cadastre mais um e gere de novo.
+Para rodar o Codex sem as suas regras, skills e plugins, ponha `"braco": "limpo"` na linha do desenho em `arena/modelos.json` (ele usa o login gravado em `auth.json`, na pasta do Codex). Para comparar os dois jeitos, como na rodada 7, cadastre para cada modelo pelo menos dois desenhos com `"braco": "maquina"` e dois com `"braco": "limpo"`, todos com ids novos e numerados em `"amostra"`. Depois, acrescente o número da rodada nova às duas listas: `"fechadas": [5, 6, 7, 8, 9]` e `"mesmo_modelo": [7, 9]`. Antes de julgar, rode `python3 arena/renderizar.py --rodada 9` e confira se cada modelo ficou com pelo menos dois desenhos válidos de cada jeito; se faltar, cadastre mais um e gere de novo.
 
-Os juízes estão em `modelos.json`, no campo `juizes`: hoje são quatro, dois do Claude e dois do GPT. Para usar outros juízes, cadastre um painel com o número da sua rodada (por exemplo, `"8"`) e deixe o da rodada 4 como está. Nenhum juiz vota no próprio desenho.
+Os juízes estão em `modelos.json`, no campo `juizes`: hoje são quatro, dois do Claude e dois do GPT. Para usar outros juízes, cadastre um painel com o número da sua rodada (por exemplo, `"9"`) e deixe o da rodada 4 como está. Nenhum juiz vota no próprio desenho.
 
 Projeto irmão, da mesma palestra: [Tríade Letal](https://inematds.github.io/triade-letal/guia/), quando um agente de IA pode vazar seus dados.
 

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Capivara andando de bicicleta">
+  <defs>
+    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fd3f4"/>
+      <stop offset="1" stop-color="#e8f8ff"/>
+    </linearGradient>
+    <linearGradient id="pelo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b07a48"/>
+      <stop offset="1" stop-color="#8a5a32"/>
+    </linearGradient>
+    <g id="roda">
+      <circle r="82" fill="none" stroke="#2b2b2b" stroke-width="11"/>
+      <circle r="74" fill="none" stroke="#c9ced3" stroke-width="4"/>
+      <g stroke="#9aa1a8" stroke-width="2">
+        <path d="M-73 0H73M0-73V73M-52-52L52 52M-52 52L52-52M-67-28L67 28M-67 28L67-28M-28-67L28 67M28-67L-28 67"/>
+      </g>
+      <circle r="9" fill="#555"/>
+    </g>
+  </defs>
+
+  <!-- Cenário -->
+  <rect width="800" height="600" fill="url(#ceu)"/>
+  <circle cx="690" cy="95" r="48" fill="#ffd94d"/>
+  <g fill="#fff" opacity="0.9">
+    <path d="M90 120a26 26 0 0 1 30-32a36 36 0 0 1 66 4a25 25 0 0 1 14 48H100a20 20 0 0 1-10-20z"/>
+    <path d="M590 190a18 18 0 0 1 22-22a26 26 0 0 1 48 3a18 18 0 0 1 8 34H598a14 14 0 0 1-8-15z"/>
+  </g>
+  <path d="M0 430Q160 330 340 410T800 380V600H0z" fill="#9ed67a"/>
+  <path d="M0 480Q220 420 430 470T800 450V600H0z" fill="#7cc05a"/>
+  <rect y="530" width="800" height="70" fill="#6d6f75"/>
+  <path d="M20 567H780" stroke="#f6e58d" stroke-width="6" stroke-dasharray="50 35"/>
+  <ellipse cx="405" cy="540" rx="260" ry="9" fill="#000" opacity="0.22"/>
+
+  <!-- Linhas de movimento -->
+  <g stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.8">
+    <path d="M60 300H160M30 350H130M70 400H140"/>
+  </g>
+
+  <!-- Perna e pedal de trás -->
+  <path d="M390 455L370 412" stroke="#777" stroke-width="8" stroke-linecap="round"/>
+  <path d="M365 315Q440 330 430 360Q415 385 378 402" fill="none" stroke="#6f4726" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="380" cy="404" rx="26" ry="12" fill="#4a2f1a"/>
+
+  <!-- Rodas -->
+  <use href="#roda" x="250" y="450"/>
+  <use href="#roda" x="570" y="450"/>
+
+  <!-- Bicicleta -->
+  <g fill="none" stroke="#e63946" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M250 450L355 350L390 455Z"/>
+    <path d="M355 350L525 335L390 455"/>
+    <path d="M518 305L530 350Q540 400 570 450"/>
+  </g>
+  <path d="M250 440L390 437M250 460L390 473" stroke="#444" stroke-width="3"/>
+  <path d="M355 350L348 325" stroke="#888" stroke-width="9"/>
+  <path d="M305 318Q345 308 392 320Q385 334 350 334Q315 336 305 318z" fill="#2b2b2b"/>
+  <path d="M518 305L512 280Q535 270 556 284" fill="none" stroke="#555" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Braço de trás -->
+  <path d="M455 240Q500 280 545 278" fill="none" stroke="#6f4726" stroke-width="24" stroke-linecap="round"/>
+
+  <!-- Corpo -->
+  <path d="M275 285Q265 205 345 175Q410 145 470 150Q520 190 490 250Q465 310 390 325Q290 340 275 285z" fill="url(#pelo)"/>
+  <path d="M345 318Q430 315 475 255Q460 300 400 320Q370 327 345 318z" fill="#c99762" opacity="0.7"/>
+  <g stroke="#754a28" stroke-width="3" stroke-linecap="round" opacity="0.6">
+    <path d="M310 230l-10 12M340 205l-10 12M375 190l-10 12M330 255l-10 12M370 235l-10 12M410 210l-10 12"/>
+  </g>
+
+  <!-- Cabeça -->
+  <ellipse cx="452" cy="88" rx="14" ry="18" fill="#6f4726" transform="rotate(-20 452 88)"/>
+  <path d="M425 165Q415 100 470 88Q520 80 575 105Q612 115 612 150Q612 188 575 192Q530 198 500 212Q440 220 425 165z" fill="url(#pelo)"/>
+  <path d="M572 105Q612 112 612 150Q612 188 575 192Q556 150 572 105z" fill="#6f4726"/>
+  <ellipse cx="598" cy="130" rx="5" ry="7" fill="#2e1b0e"/>
+  <path d="M605 165Q580 178 555 168" fill="none" stroke="#2e1b0e" stroke-width="4" stroke-linecap="round"/>
+  <path d="M582 173h12v11h-12z" fill="#fff8e7"/>
+  <circle cx="520" cy="122" r="9" fill="#1d120a"/>
+  <circle cx="523" cy="119" r="3" fill="#fff"/>
+  <path d="M507 111Q519 103 532 111" fill="none" stroke="#5c3a1e" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="528" cy="153" rx="13" ry="7" fill="#e58f6b" opacity="0.5"/>
+
+  <!-- Capacete -->
+  <path d="M436 103Q445 48 500 52Q545 57 550 98Q490 84 436 103z" fill="#2a9df4"/>
+  <path d="M465 82Q474 62 492 58M500 80Q504 66 515 61" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <path d="M470 94Q474 160 496 208" fill="none" stroke="#1b5e91" stroke-width="5"/>
+  <ellipse cx="450" cy="106" rx="13" ry="17" fill="#8a5a32" transform="rotate(-20 450 106)"/>
+  <ellipse cx="451" cy="108" rx="6" ry="10" fill="#5c3a1e" transform="rotate(-20 451 108)"/>
+
+  <!-- Braço da frente -->
+  <path d="M435 245Q470 300 520 284" fill="none" stroke="#9a6739" stroke-width="28" stroke-linecap="round"/>
+  <ellipse cx="524" cy="282" rx="17" ry="13" fill="#4a2f1a"/>
+
+  <!-- Coroa, perna e pedal da frente -->
+  <circle cx="390" cy="455" r="20" fill="#d0d4d8" stroke="#555" stroke-width="5"/>
+  <path d="M390 455L410 500" stroke="#555" stroke-width="9" stroke-linecap="round"/>
+  <path d="M340 290Q450 315 448 365Q440 420 412 482" fill="none" stroke="#9a6739" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="388" y="500" width="50" height="9" rx="4" fill="#2b2b2b"/>
+  <path d="M392 484Q410 472 432 482Q452 488 450 500H392z" fill="#4a2f1a"/>
+</svg>

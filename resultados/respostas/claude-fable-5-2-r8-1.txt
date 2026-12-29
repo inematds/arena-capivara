@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fd3f4"/>
+      <stop offset="1" stop-color="#e0f7fa"/>
+    </linearGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9825a"/>
+      <stop offset="1" stop-color="#96623f"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fundo -->
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <circle cx="680" cy="100" r="50" fill="#ffe066"/>
+  <g fill="#ffffff" opacity="0.9">
+    <ellipse cx="150" cy="110" rx="60" ry="22"/>
+    <ellipse cx="190" cy="95" rx="45" ry="20"/>
+    <ellipse cx="420" cy="60" rx="50" ry="16"/>
+  </g>
+  <rect y="540" width="800" height="60" fill="#7cc36a"/>
+  <rect y="536" width="800" height="10" fill="#5fa552"/>
+
+  <!-- Linhas de movimento -->
+  <g stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.8">
+    <line x1="40" y1="330" x2="110" y2="330"/>
+    <line x1="20" y1="380" x2="100" y2="380"/>
+    <line x1="50" y1="430" x2="105" y2="430"/>
+  </g>
+
+  <!-- Rodas -->
+  <g fill="none" stroke="#2b2b2b">
+    <circle cx="220" cy="450" r="88" stroke-width="10"/>
+    <circle cx="580" cy="450" r="88" stroke-width="10"/>
+  </g>
+  <g fill="none" stroke="#c9c9c9" stroke-width="3">
+    <circle cx="220" cy="450" r="80"/>
+    <circle cx="580" cy="450" r="80"/>
+  </g>
+  <g stroke="#9a9a9a" stroke-width="2">
+    <line x1="220" y1="370" x2="220" y2="530"/>
+    <line x1="140" y1="450" x2="300" y2="450"/>
+    <line x1="163" y1="393" x2="277" y2="507"/>
+    <line x1="163" y1="507" x2="277" y2="393"/>
+    <line x1="580" y1="370" x2="580" y2="530"/>
+    <line x1="500" y1="450" x2="660" y2="450"/>
+    <line x1="523" y1="393" x2="637" y2="507"/>
+    <line x1="523" y1="507" x2="637" y2="393"/>
+  </g>
+  <circle cx="220" cy="450" r="8" fill="#555"/>
+  <circle cx="580" cy="450" r="8" fill="#555"/>
+
+  <!-- Perna de trás (lado oposto) -->
+  <g fill="none" stroke="#7d5033" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M330 285 L405 330" stroke-width="30"/>
+    <path d="M405 330 L368 414" stroke-width="20"/>
+  </g>
+  <line x1="390" y1="450" x2="368" y2="422" stroke="#444" stroke-width="7" stroke-linecap="round"/>
+  <rect x="350" y="417" width="36" height="9" rx="4" fill="#222"/>
+
+  <!-- Quadro da bicicleta -->
+  <g fill="none" stroke="#e63946" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="390" y1="450" x2="345" y2="305"/>
+    <line x1="350" y1="318" x2="520" y2="300"/>
+    <line x1="525" y1="315" x2="390" y2="450"/>
+    <line x1="390" y1="450" x2="220" y2="450"/>
+    <line x1="350" y1="318" x2="220" y2="450"/>
+    <line x1="515" y1="285" x2="530" y2="325"/>
+    <line x1="530" y1="325" x2="580" y2="450"/>
+  </g>
+  <!-- Guidão -->
+  <g fill="none" stroke="#333" stroke-width="8" stroke-linecap="round">
+    <line x1="515" y1="285" x2="510" y2="262"/>
+    <line x1="510" y1="262" x2="540" y2="254"/>
+  </g>
+  <!-- Selim -->
+  <ellipse cx="343" cy="302" rx="38" ry="10" fill="#222"/>
+
+  <!-- Coroa e pedivela da frente -->
+  <circle cx="390" cy="450" r="22" fill="#666" stroke="#333" stroke-width="4"/>
+  <circle cx="390" cy="450" r="6" fill="#222"/>
+  <line x1="390" y1="450" x2="412" y2="478" stroke="#333" stroke-width="7" stroke-linecap="round"/>
+  <rect x="394" y="476" width="38" height="9" rx="4" fill="#222"/>
+
+  <!-- Corpo da capivara -->
+  <ellipse cx="350" cy="225" rx="125" ry="85" fill="url(#fur)" transform="rotate(-12 350 225)"/>
+
+  <!-- Perna da frente -->
+  <g fill="none" stroke="#a06c47" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M330 285 L425 355" stroke-width="34"/>
+    <path d="M425 355 L413 468" stroke-width="22"/>
+  </g>
+  <ellipse cx="418" cy="471" rx="20" ry="9" fill="#5b3a25"/>
+
+  <!-- Cabeça -->
+  <ellipse cx="462" cy="112" rx="14" ry="17" fill="#7d5033"/>
+  <ellipse cx="462" cy="114" rx="7" ry="9" fill="#5b3a25"/>
+  <rect x="430" y="108" width="152" height="96" rx="42" fill="url(#fur)"/>
+  <path d="M545 112 Q582 115 582 155 Q582 200 545 203 Q560 158 545 112 Z" fill="#7d5033" opacity="0.7"/>
+  <ellipse cx="568" cy="140" rx="5" ry="7" fill="#3a2416"/>
+  <path d="M580 172 Q560 182 540 176" fill="none" stroke="#3a2416" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="508" cy="142" r="8" fill="#1e1e1e"/>
+  <circle cx="511" cy="139" r="2.5" fill="#ffffff"/>
+  <path d="M497 128 Q508 122 519 128" fill="none" stroke="#5b3a25" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Laranjinha na cabeça -->
+  <circle cx="505" cy="95" r="15" fill="#ff9f1c"/>
+  <path d="M505 81 Q512 70 522 74 Q515 82 505 81 Z" fill="#3a9d4a"/>
+
+  <!-- Braço -->
+  <path d="M432 232 Q480 262 524 259" fill="none" stroke="#a06c47" stroke-width="26" stroke-linecap="round"/>
+  <circle cx="527" cy="259" r="12" fill="#5b3a25"/>
+</svg>

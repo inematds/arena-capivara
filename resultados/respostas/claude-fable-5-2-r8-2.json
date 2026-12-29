@@ -1,0 +1,17 @@
+{
+  "id": "claude-fable-5-2-r8-2",
+  "motor": "claude",
+  "modelo": "claude-fable-5-2",
+  "rotulo": "Claude Fable 5.2 · 2",
+  "familia": "Anthropic",
+  "rodada": 8,
+  "esforco": "high",
+  "amostra": 2,
+  "segundos": 39.1,
+  "tem_svg": true,
+  "erro": null,
+  "bytes_svg": 4569,
+  "pedido": "Gere um SVG de uma capivara andando de bicicleta. Responda apenas com o código SVG.",
+  "data": "2026-12-29T17:31:01",
+  "renderizou": true
+}

@@ -175,6 +175,8 @@ def bloco(lg, dados, data, outubro=None):
 
     if dados.get("bracos"):
         return bloco_bracos(lg, dados, tx, itens, data, pre, extra)
+    if dados.get("modelos"):
+        return bloco_modelos(lg, dados, tx, itens, data, pre, extra)
 
     def img(r):
         return f"{pre}png/{r['id']}.png"
@@ -303,9 +305,47 @@ def bloco_bracos(lg, dados, tx, itens, data, pre, extra):
 <section><h2>{t['como']}</h2><ul class="como">{''.join(f'<li>{i}</li>' for i in itens)}</ul></section></div>"""
 
 
+def bloco_modelos(lg, dados, tx, itens, data, pre, extra):
+    """Rodada com vários desenhos por modelo, todos contra todos: placar do modelo, e uma empresa contra a outra."""
+    t = TXT[lg]
+    seg = {r["id"]: r["segundos"] for r in dados["ranking"]}
+    nb = lambda nome: html.escape(nome).replace("-", "&#8209;", 1)
+    cartoes, linhas = "", ""
+    for n, m in enumerate(dados["modelos"], 1):
+        if not m["votos"]:
+            continue
+        nome = html.escape(m["rotulo"])
+        tag = f"<span class='tag {m['familia']}'>{t['fam'][m['familia']]}</span>"
+        tempos = [seg[d["id"]] for d in m["desenhos"]]
+        linhas += (f"<tr><td><b>{n}</b></td><td><b>{nb(m['rotulo'])}</b><br>{tag}</td><td>{m['vitorias']}/{m['votos']}</td>"
+                   f"<td><div class='bar'><i style='width:{pct(m['taxa'])}'></i></div>{pct(m['taxa'])}</td>"
+                   f"<td>{' · '.join(pct(d['vitorias'] / d['votos']) for d in m['desenhos'] if d['votos'])}</td><td>{round(sum(tempos) / len(tempos))}{t['seg']}</td></tr>")
+        cartoes += (f"<div class='card'><div class='info'><b class='nm'>{n}º · {nome}</b> <span class='mut'>{pct(m['taxa'])}</span></div><div class='tri'>"
+                    + "".join(f"<div><img src='{pre}png/{d['id']}.png' alt='{nome}, {i}' loading='lazy'><small class='mut'>{tx['votos'].format(v=d['vitorias'], t=d['votos'])}</small></div>"
+                              for i, d in enumerate(m["desenhos"], 1)) + "</div></div>")
+    cols = "".join(f"<th>{c}</th>" for c in tx["modelos_cols"])
+    empresas, e = "", dados.get("empresas")
+    if e:
+        rot = {m["modelo"]: nb(m["rotulo"]) for m in dados["modelos"]}
+        ordem = [m["modelo"] for m in dados["modelos"]]
+        contra = sorted({c["contra"] for c in e["cruzamentos"]}, key=ordem.index)
+        placar = {(c["modelo"], c["contra"]): f"{c['vitorias']}/{c['votos']}" for c in e["cruzamentos"]}
+        corpo = "".join(f"<tr><td><b>{rot[m]}</b></td>" + "".join(f"<td>{placar.get((m, c), '–')}</td>" for c in contra) + "</tr>"
+                        for m in ordem if any((m, c) in placar for c in contra))
+        empresas = (f"<section><h2>{tx['empresas']}</h2><p>{tx['empresas_txt'].format(**extra)}</p><div class='tblw'><table class='tbl'><thead><tr><th>{tx['empresas_col']}</th>"
+                    + "".join(f"<th>{rot[c]}</th>" for c in contra) + f"</tr></thead><tbody>{corpo}</tbody></table></div></section>")
+    return f"""<div class="rodada" id="rodada{dados['rodada']}"><span class='chip'>{RODADAS[lg]['chip'].format(n=dados['rodada'], data=data)}</span><h2>{tx['titulo'].format(**extra)}</h2><p>{tx['intro'].format(**extra)}</p>
+{empresas}<section><h2>{tx['modelos']}</h2><p>{tx['modelos_txt']}</p><div class="tblw"><table class="tbl"><thead><tr>{cols}</tr></thead><tbody>{linhas}</tbody></table></div><div class="nivs" style="margin-top:20px">{cartoes}</div></section>
+<section><h2>{t['como']}</h2><ul class="como">{''.join(f'<li>{i}</li>' for i in itens)}</ul></section></div>"""
+
+
 def r_duelo(lg, dados):
     rot = {c["id"]: c["rotulo"] for c in competidores()}
     return RODADAS[lg][str(dados["rodada"])]["duelo"].format(antes=html.escape(rot[dados["duelo_par"][0]]), novo=html.escape(rot[dados["duelo_par"][1]]))
+
+
+def fechada(dados):
+    return bool(dados.get("esforcos") or dados.get("bracos") or dados.get("modelos"))
 
 
 def pagina(lg, rodadas, prompt, outubro):
@@ -313,11 +353,11 @@ def pagina(lg, rodadas, prompt, outubro):
     t = TXT[lg]
     pre = "" if lg == "pt" else "../"
     # número de modelos e galeria vêm da última rodada aberta; as fechadas (mesmos modelos, outro esforço) entram no fim da galeria
-    aberta = next(d for d, _ in rodadas if not d.get("esforcos") and not d.get("bracos"))
+    aberta = next(d for d, _ in rodadas if not fechada(d))
     rk = aberta["ranking"]
     validos = [r for r in rk if r["valido"]]
     n = len([r for r in rk if r["rodou"]])
-    fechados = [{**r, "rod": d["rodada"]} for d, _ in rodadas if d.get("esforcos") or d.get("bracos") for r in d["ranking"] if r["valido"]]
+    fechados = [{**r, "rod": d["rodada"]} for d, _ in rodadas if fechada(d) for r in d["ranking"] if r["valido"]]
     blocos = "".join(bloco(lg, d, dt, outubro) for d, dt in rodadas)
 
     def img(r):
@@ -410,7 +450,7 @@ def main():
             destino = f"duelo-rodada{n}.png"
             data = data_de(dados["novos"])
         origem = RES / "pares" / f"{par[0]}__{par[1]}.png"
-        dados["sem_duelo"] = not origem.exists() or (n > 1 and not set(dados["novos"]) & set(validos))  # modelo novo sem SVG válido não tem confronto
+        dados["sem_duelo"] = bool(dados.get("modelos")) or not origem.exists() or (n > 1 and not set(dados["novos"]) & set(validos))  # modelo novo sem SVG válido não tem confronto
         if not dados["sem_duelo"]:
             shutil.copy(origem, RES / destino)  # pares/ não vai pro git
         dados["duelo_par"] = par
@@ -429,6 +469,9 @@ def main():
             cg = [v for v in dados["claude_x_gpt"].values()]
             dados["extra"] = {"un": dados["unanimes"]["iguais"], "unp": dados["unanimes"]["pares"], "cg": cg[0]["pares"],
                               **{f"c{i}": v["claude"] for i, v in enumerate(cg, 1)}}
+            if dados.get("empresas"):
+                e = dados["empresas"]
+                dados["extra"] |= {"ev": e["vitorias"], "et": e["votos"], "empresa": e["empresa"], "outra": e["outra"]}
             rodadas.append((dados, data))
             continue
         dados["duelo_motivo"] = veredito(arquivo_rodada("julgamentos", n, "jsonl"), *par)

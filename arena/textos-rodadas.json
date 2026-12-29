@@ -171,7 +171,20 @@
    "braco_maquina": "com as regras",
    "braco_limpo": "limpo",
    "bracos": "Com as regras ou limpo? O mesmo modelo, dos dois jeitos",
-   "bracos_nota": "As duas últimas colunas dizem, em média, que parte dos votos foi para o desenho preferido de cada par. Mesmo se cada voto fosse no cara ou coroa, esse número daria uns {acaso}, porque são poucos votos por par. A última coluna mostra o peso da sorte."
+   "bracos_nota": "As duas últimas colunas dizem, em média, que parte dos votos foi para o desenho preferido de cada par. Mesmo se cada voto fosse no cara ou coroa, esse número daria uns {acaso}, porque são poucos votos por par. A última coluna mostra o peso da sorte.",
+   "modelos": "Placar por modelo",
+   "modelos_txt": "Soma os desenhos de cada modelo, contando só os confrontos com os outros modelos. A coluna \"Cada desenho\" mostra quanto o resultado varia de uma tentativa para outra.",
+   "modelos_cols": [
+    "#",
+    "Modelo",
+    "Vitórias",
+    "Taxa",
+    "Cada desenho",
+    "Tempo médio"
+   ],
+   "empresas": "Claude contra GPT, modelo a modelo",
+   "empresas_txt": "Votos que o modelo da linha levou contra o da coluna, somando todos os desenhos dos dois.",
+   "empresas_col": "Votos do Claude"
   }
  },
  "en": {
@@ -356,7 +369,20 @@
    "braco_maquina": "with the rules",
    "braco_limpo": "clean",
    "bracos": "With the rules or clean? The same model, both ways",
-   "bracos_nota": "The last two columns show, on average, what share of the votes went to the favorite drawing in each pair. Even if every vote were a coin toss, this number would come out to about {acaso}, because there are only a few votes per pair. The last column shows how much luck matters."
+   "bracos_nota": "The last two columns show, on average, what share of the votes went to the favorite drawing in each pair. Even if every vote were a coin toss, this number would come out to about {acaso}, because there are only a few votes per pair. The last column shows how much luck matters.",
+   "modelos": "Model leaderboard",
+   "modelos_txt": "Adds up each model's drawings, counting only matchups against other models. The \"Each drawing\" column shows how much results vary from one attempt to the next.",
+   "modelos_cols": [
+    "#",
+    "Model",
+    "Wins",
+    "Win rate",
+    "Each drawing",
+    "Average time"
+   ],
+   "empresas": "Claude vs. GPT, model by model",
+   "empresas_txt": "Votes the model in the row got against the model in the column, adding up all drawings from both.",
+   "empresas_col": "Claude votes"
   }
  },
  "es": {
@@ -541,7 +567,20 @@
    "braco_maquina": "con las reglas",
    "braco_limpo": "limpio",
    "bracos": "¿Con las reglas o limpio? El mismo modelo, de las dos formas",
-   "bracos_nota": "Las dos últimas columnas indican, en promedio, qué parte de los votos se llevó el dibujo preferido de cada par. Incluso si cada voto se decidiera a cara o cruz, esa cifra daría alrededor de {acaso}, porque son pocos votos por par. La última columna muestra cuánto pesa la suerte."
+   "bracos_nota": "Las dos últimas columnas indican, en promedio, qué parte de los votos se llevó el dibujo preferido de cada par. Incluso si cada voto se decidiera a cara o cruz, esa cifra daría alrededor de {acaso}, porque son pocos votos por par. La última columna muestra cuánto pesa la suerte.",
+   "modelos": "Clasificación por modelo",
+   "modelos_txt": "Suma los dibujos de cada modelo, contando solo los enfrentamientos contra los otros modelos. La columna \"Cada dibujo\" muestra cuánto cambia el resultado de un intento a otro.",
+   "modelos_cols": [
+    "#",
+    "Modelo",
+    "Victorias",
+    "Porcentaje",
+    "Cada dibujo",
+    "Tiempo medio"
+   ],
+   "empresas": "Claude contra GPT, modelo a modelo",
+   "empresas_txt": "Votos que se llevó el modelo de la fila frente al de la columna, sumando todos los dibujos de ambos.",
+   "empresas_col": "Votos de Claude"
   }
  }
 }

@@ -1,0 +1,62 @@
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#bfe6ff"/>
+  <circle cx="690" cy="95" r="50" fill="#ffd93d"/>
+  <g fill="#fff">
+    <ellipse cx="150" cy="100" rx="60" ry="24"/>
+    <ellipse cx="185" cy="85" rx="42" ry="28"/>
+    <ellipse cx="450" cy="70" rx="55" ry="20"/>
+  </g>
+  <path d="M0 430 Q200 340 420 420 T800 400 V600 H0Z" fill="#8fd16a"/>
+  <rect y="510" width="800" height="90" fill="#b89a72"/>
+
+  <!-- perna de trás -->
+  <path d="M330 340 Q410 370 405 425" stroke="#80542f" stroke-width="30" fill="none" stroke-linecap="round"/>
+  <ellipse cx="412" cy="432" rx="24" ry="12" fill="#5a3a20"/>
+  <line x1="390" y1="440" x2="415" y2="440" stroke="#222" stroke-width="10" stroke-linecap="round"/>
+  <line x1="390" y1="440" x2="380" y2="420" stroke="#555" stroke-width="7"/>
+
+  <!-- rodas -->
+  <g fill="none" stroke="#222" stroke-width="14">
+    <circle cx="220" cy="420" r="90"/>
+    <circle cx="580" cy="420" r="90"/>
+  </g>
+  <g stroke="#888" stroke-width="3">
+    <path d="M220 330V510M130 420H310M156 356L284 484M284 356L156 484"/>
+    <path d="M580 330V510M490 420H670M516 356L644 484M644 356L516 484"/>
+  </g>
+
+  <!-- quadro -->
+  <g fill="none" stroke="#e63946" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M220 420L380 420L320 320L220 420M320 320L505 310L380 420M505 310L580 420"/>
+    <path d="M320 320L312 295M505 310L492 265L530 255"/>
+  </g>
+  <path d="M275 292Q315 280 350 294L320 304Z" fill="#222" stroke="#222" stroke-width="8" stroke-linejoin="round"/>
+  <line x1="518" y1="258" x2="545" y2="253" stroke="#222" stroke-width="13" stroke-linecap="round"/>
+
+  <!-- corpo -->
+  <path d="M255 270 C250 205 320 170 390 185 C440 185 465 205 470 245 C465 300 420 320 350 310 C290 315 258 305 255 270Z" fill="#a8713f"/>
+
+  <!-- cabeça -->
+  <ellipse cx="412" cy="143" rx="13" ry="18" fill="#80542f"/>
+  <path d="M385 180 C385 135 425 125 480 135 L540 150 C570 160 570 215 540 225 C505 235 470 235 440 250 C400 250 385 220 385 180Z" fill="#a8713f"/>
+  <ellipse cx="445" cy="138" rx="14" ry="19" fill="#a8713f"/>
+  <ellipse cx="445" cy="141" rx="7" ry="11" fill="#5a3a20"/>
+  <path d="M525 146 C570 155 575 215 540 225 C515 225 510 160 525 146Z" fill="#80542f"/>
+  <ellipse cx="552" cy="169" rx="5" ry="8" fill="#2b1a0e"/>
+  <circle cx="478" cy="167" r="8" fill="#1a1008"/>
+  <circle cx="481" cy="164" r="2.5" fill="#fff"/>
+  <path d="M512 210Q530 218 548 208" stroke="#2b1a0e" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- braço -->
+  <path d="M420 250 Q455 295 522 257" stroke="#8f5e34" stroke-width="30" fill="none" stroke-linecap="round"/>
+  <circle cx="526" cy="255" r="16" fill="#5a3a20"/>
+
+  <!-- pedivela e perna da frente -->
+  <circle cx="380" cy="420" r="24" fill="#ddd" stroke="#444" stroke-width="6"/>
+  <line x1="380" y1="420" x2="365" y2="460" stroke="#444" stroke-width="8" stroke-linecap="round"/>
+  <path d="M315 290 Q405 330 362 445" stroke="#8f5e34" stroke-width="36" fill="none" stroke-linecap="round"/>
+  <ellipse cx="372" cy="453" rx="28" ry="13" fill="#5a3a20"/>
+  <line x1="350" y1="465" x2="385" y2="465" stroke="#222" stroke-width="10" stroke-linecap="round"/>
+</svg>
+```

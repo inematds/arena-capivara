@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+  <title id="title">Capivara andando de bicicleta</title>
+  <desc id="desc">Uma capivara simpática pedala uma bicicleta vermelha sob o sol.</desc>
+
+  <rect width="800" height="520" fill="#eaf6ed"/>
+  <circle cx="670" cy="92" r="48" fill="#f6c85f"/>
+  <path d="M0 365 Q160 330 320 365 T640 355 T800 360 V520 H0Z" fill="#c8e5bd"/>
+  <path d="M0 414 Q180 388 360 416 T800 408 V520 H0Z" fill="#a8d19d"/>
+
+  <g fill="none" stroke="#394b40" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="235" cy="365" r="82" stroke="#52685a" stroke-width="7"/>
+    <circle cx="565" cy="365" r="82" stroke="#52685a" stroke-width="7"/>
+    <path d="M235 365 L352 365 L304 270 L235 365"/>
+    <path d="M352 365 L435 270 L565 365"/>
+    <path d="M304 270 L435 270"/>
+    <path d="M435 270 L455 237"/>
+    <path d="M426 237 L484 237"/>
+    <path d="M352 365 L365 391 M352 365 L326 386"/>
+    <path d="M302 270 L273 251 M281 247 L316 247"/>
+    <path d="M235 365 L270 365 M565 365 L532 365"/>
+  </g>
+
+  <g fill="#ee765d" stroke="#394b40" stroke-width="7" stroke-linejoin="round">
+    <path d="M304 270 L435 270 L426 282 L312 282Z"/>
+    <path d="M273 243 Q299 232 321 243 L318 254 Q294 247 272 255Z"/>
+    <path d="M450 228 Q471 218 491 228 L488 240 Q466 234 446 242Z"/>
+  </g>
+
+  <g stroke="#394b40" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M352 365 L378 365"/>
+    <path d="M364 351 L364 379"/>
+    <path d="M348 352 L379 378 M379 352 L348 378"/>
+  </g>
+
+  <g>
+    <path d="M334 189 Q346 148 391 152 Q432 157 442 199 L432 259 Q402 282 361 264 Q337 246 329 215Z" fill="#b97948" stroke="#704b36" stroke-width="5"/>
+    <path d="M366 164 Q384 130 417 143 Q439 153 438 182 L427 204 L380 198Z" fill="#bd8051" stroke="#704b36" stroke-width="5"/>
+    <path d="M380 151 Q375 131 390 128 Q406 129 408 151Z" fill="#a96e43" stroke="#704b36" stroke-width="4"/>
+    <path d="M416 147 Q425 128 440 138 Q449 151 438 165Z" fill="#a96e43" stroke="#704b36" stroke-width="4"/>
+    <ellipse cx="442" cy="180" rx="27" ry="19" fill="#c88c5c" stroke="#704b36" stroke-width="5"/>
+    <ellipse cx="463" cy="184" rx="12" ry="9" fill="#49372f"/>
+    <circle cx="425" cy="168" r="4.5" fill="#2f2925"/>
+    <path d="M433 192 Q441 199 451 192" fill="none" stroke="#704b36" stroke-width="3" stroke-linecap="round"/>
+    <path d="M354 251 Q377 263 395 252 L407 272 L385 291 L355 273Z" fill="#f2c66d" stroke="#704b36" stroke-width="5"/>
+    <path d="M379 268 L410 286 L424 272" fill="none" stroke="#704b36" stroke-width="12" stroke-linecap="round"/>
+    <path d="M424 272 L435 267" fill="none" stroke="#704b36" stroke-width="10" stroke-linecap="round"/>
+    <path d="M357 216 Q375 225 393 216" fill="none" stroke="#a46742" stroke-width="4" stroke-linecap="round"/>
+    <path d="M352 237 Q371 245 391 236" fill="none" stroke="#a46742" stroke-width="4" stroke-linecap="round"/>
+    <path d="M404 225 Q419 232 432 223" fill="none" stroke="#a46742" stroke-width="4" stroke-linecap="round"/>
+    <path d="M349 263 L340 286 L356 294 L370 276" fill="#f2c66d" stroke="#704b36" stroke-width="5"/>
+  </g>
+
+  <path d="M93 294 Q120 273 147 294 M115 279 Q130 260 145 279" fill="none" stroke="#8ab985" stroke-width="5" stroke-linecap="round"/>
+  <path d="M648 290 Q676 267 704 290 M672 277 Q688 256 705 277" fill="none" stroke="#8ab985" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#f0a8a0">
+    <circle cx="103" cy="448" r="5"/><circle cx="121" cy="438" r="4"/><circle cx="687" cy="444" r="5"/><circle cx="706" cy="432" r="4"/>
+  </g>
+</svg>

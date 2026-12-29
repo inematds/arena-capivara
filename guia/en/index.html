@@ -282,7 +282,7 @@
 
   <div class="step"><div class="b">5</div><div>
     <h3>Call the judge (and a second judge)</h3>
-    <p>The judges are listed in <code>modelos.json</code>, in the <code>juizes</code> field: today there are four, two from Claude and two from GPT. To use other judges, register a panel with your round number (for example, <code>"8"</code>) and leave the round 4 one as it is. No judge votes on its own drawing.</p>
+    <p>The judges are listed in <code>modelos.json</code>, in the <code>juizes</code> field: today there are four, two from Claude and two from GPT. To use other judges, register a panel with your round number (for example, <code>"9"</code>) and leave the round 4 one as it is. No judge votes on its own drawing.</p>
 <pre><span class="k">python3 arena/julgar.py --paralelo 4</span></pre>
   </div></div>
 
@@ -291,14 +291,14 @@
 <pre><span class="k">python3 arena/ranking.py --tabela</span>  <span class="c"># table in terminal + resultados/ranking.json</span>
 <span class="k">python3 arena/galeria.py</span>          <span class="c"># resultados/index.html (+ en/ es/)</span>
 <span class="k">python3 -m http.server 8000</span>      <span class="c"># open http://localhost:8000/resultados/</span></pre>
-    <p>Is there a new model out? Add it to <code>modelos.json</code> with <code>"rodada": 8</code> and run the five steps again: the new round gets its own files and the old one doesn't change.</p>
+    <p>Is there a new model out? Add it to <code>modelos.json</code> with <code>"rodada": 9</code> and run the five steps again: the new round gets its own files and the old one doesn't change.</p>
     <p>Want to compare effort levels? Put <code>"esforco": "low"</code> or <code>"high"</code> on each drawing and the round number in <code>"fechadas"</code>: it becomes a separate contest, like Round 5, and doesn't affect the others. For example, the same model with two IDs:</p>
-<pre>{"id": "meu-modelo-low",  "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · low",  "familia": "Anthropic", "rodada": 8, "esforco": "low"},
-{"id": "meu-modelo-high", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · high", "familia": "Anthropic", "rodada": 8, "esforco": "high"}
+<pre>{"id": "meu-modelo-low",  "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · low",  "familia": "Anthropic", "rodada": 9, "esforco": "low"},
+{"id": "meu-modelo-high", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · high", "familia": "Anthropic", "rodada": 9, "esforco": "high"}
 
-"fechadas": [5, 6, 7, 8]</pre>
-    <p>Want to compare languages? Write the prompt in <code>arena/prompt-en.txt</code> and give each drawing <code>"prompt": "en"</code> and, in <code>"anterior"</code>, the id of the drawing made in Portuguese. After the normal judging and before the ranking, <code>python3 arena/julgar.py --rodada 8 --idioma</code> runs the matchups between languages.</p>
-    <p>To run Codex without your rules, skills and plugins, add <code>"braco": "limpo"</code> to the drawing's line in <code>arena/modelos.json</code> (it uses the login saved in <code>auth.json</code>, in the Codex folder). To compare the two setups, as in round 7, register at least two drawings with <code>"braco": "maquina"</code> and two with <code>"braco": "limpo"</code> for each model, all with new ids and numbered in <code>"amostra"</code>. Then add the new round number to both lists: <code>"fechadas": [5, 6, 7, 8]</code> and <code>"mesmo_modelo": [7, 8]</code>. Before judging, run <code>python3 arena/renderizar.py --rodada 8</code> and check that each model has at least two valid drawings for each setup; if any are missing, register one more and generate again.</p>
+"fechadas": [5, 6, 7, 8, 9]</pre>
+    <p>Want to compare languages? Write the prompt in <code>arena/prompt-en.txt</code> and give each drawing <code>"prompt": "en"</code> and, in <code>"anterior"</code>, the id of the drawing made in Portuguese. After the normal judging and before the ranking, <code>python3 arena/julgar.py --rodada 9 --idioma</code> runs the matchups between languages.</p>
+    <p>To run Codex without your rules, skills and plugins, add <code>"braco": "limpo"</code> to the drawing's line in <code>arena/modelos.json</code> (it uses the login saved in <code>auth.json</code>, in the Codex folder). To compare the two setups, as in round 7, register at least two drawings with <code>"braco": "maquina"</code> and two with <code>"braco": "limpo"</code> for each model, all with new ids and numbered in <code>"amostra"</code>. Then add the new round number to both lists: <code>"fechadas": [5, 6, 7, 8, 9]</code> and <code>"mesmo_modelo": [7, 9]</code>. Before judging, run <code>python3 arena/renderizar.py --rodada 9</code> and check that each model has at least two valid drawings for each setup; if any are missing, register one more and generate again.</p>
   </div></div>
 </div></section>
 

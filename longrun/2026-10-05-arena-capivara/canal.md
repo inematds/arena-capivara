@@ -69,3 +69,4 @@ Formato: `- AAAA-MM-DD HH:MM · fato|aprendizado|glossário|armadilha · texto`
 - Simulação do critério (1.000 sorteios por caso): sem diferença, 4% de falso alarme; vantagem média, acha 30%; grande, 80%; do tamanho das rodadas 5 e 6, 99%. "Não se confirma" não quer dizer "não existe".
 - A ordem entre os seis modelos é descrição. Comparar com as rodadas 5 e 6 também é descrição: aqui não há Codex com regras, então a rodada não mede quanto as regras pesaram.
 - Geração refeita só por erro do motor, igual nos dois lados. SVG inválido sem erro do motor fica fora dos confrontos e é contado na página. Uso de ferramenta pelo Codex é anotado (o limpo ainda tem o terminal só de leitura; o Claude não tem nenhuma).
+- 29/12, gerados 18/18 sem erro do motor (anotado antes de haver placar). Codex: 9 sessões conferidas, nenhuma com as regras do Nei e nenhuma usou ferramenta.

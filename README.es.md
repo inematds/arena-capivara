@@ -129,22 +129,22 @@ Antes, instala `claude` y `codex` e inicia sesión en tu cuenta en los dos: los 
 
 Las imágenes de los enfrentamientos (`resultados/pares/`) no están en el repositorio; `renderizar.py` las recrea.
 
-Modelo nuevo: agrégalo en `arena/modelos.json` con `"rodada": 8` y ejecuta los mismos pasos. Cada ronda tiene sus archivos; las anteriores no cambian.
+Modelo nuevo: agrégalo en `arena/modelos.json` con `"rodada": 9` y ejecuta los mismos pasos. Cada ronda tiene sus archivos; las anteriores no cambian.
 
 Para comparar esfuerzos, pon `"esforco": "low"` o `"high"` en cada dibujo y el número de la ronda en `"fechadas"`: así se convierte en una competencia aparte, como la ronda 5, y no afecta a las demás. Por ejemplo, el mismo modelo con dos ids:
 
 ```
-{"id": "meu-modelo-low",  "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · low",  "familia": "Anthropic", "rodada": 8, "esforco": "low"},
-{"id": "meu-modelo-high", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · high", "familia": "Anthropic", "rodada": 8, "esforco": "high"}
+{"id": "meu-modelo-low",  "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · low",  "familia": "Anthropic", "rodada": 9, "esforco": "low"},
+{"id": "meu-modelo-high", "motor": "claude", "modelo": "claude-sonnet-5-6", "rotulo": "Sonnet 5.6 · high", "familia": "Anthropic", "rodada": 9, "esforco": "high"}
 
-"fechadas": [5, 6, 7, 8]
+"fechadas": [5, 6, 7, 8, 9]
 ```
 
-Para comparar idiomas, escribe el pedido en `arena/prompt-en.txt` y pon en cada dibujo `"prompt": "en"` y, en `"anterior"`, el id del dibujo hecho en portugués. Después del juicio normal y antes del ranking, `python3 arena/julgar.py --rodada 8 --idioma` hace los enfrentamientos entre los idiomas.
+Para comparar idiomas, escribe el pedido en `arena/prompt-en.txt` y pon en cada dibujo `"prompt": "en"` y, en `"anterior"`, el id del dibujo hecho en portugués. Después del juicio normal y antes del ranking, `python3 arena/julgar.py --rodada 9 --idioma` hace los enfrentamientos entre los idiomas.
 
-Para ejecutar Codex sin tus reglas, skills y plugins, pon `"braco": "limpo"` en la línea del dibujo en `arena/modelos.json` (usa el inicio de sesión guardado en `auth.json`, en la carpeta de Codex). Para comparar las dos formas, como en la ronda 7, registra para cada modelo al menos dos dibujos con `"braco": "maquina"` y dos con `"braco": "limpo"`, todos con ids nuevos y numerados en `"amostra"`. Después, agrega el número de la nueva ronda a las dos listas: `"fechadas": [5, 6, 7, 8]` y `"mesmo_modelo": [7, 8]`. Antes de juzgar, ejecuta `python3 arena/renderizar.py --rodada 8` y comprueba que cada modelo tenga al menos dos dibujos válidos de cada forma; si falta alguno, registra uno más y vuelve a generarlos.
+Para ejecutar Codex sin tus reglas, skills y plugins, pon `"braco": "limpo"` en la línea del dibujo en `arena/modelos.json` (usa el inicio de sesión guardado en `auth.json`, en la carpeta de Codex). Para comparar las dos formas, como en la ronda 7, registra para cada modelo al menos dos dibujos con `"braco": "maquina"` y dos con `"braco": "limpo"`, todos con ids nuevos y numerados en `"amostra"`. Después, agrega el número de la nueva ronda a las dos listas: `"fechadas": [5, 6, 7, 8, 9]` y `"mesmo_modelo": [7, 9]`. Antes de juzgar, ejecuta `python3 arena/renderizar.py --rodada 9` y comprueba que cada modelo tenga al menos dos dibujos válidos de cada forma; si falta alguno, registra uno más y vuelve a generarlos.
 
-Los jueces están en `modelos.json`, en el campo `juizes`: hoy son cuatro, dos de Claude y dos de GPT. Para usar otros jueces, registra un panel con el número de tu ronda (por ejemplo, `"8"`) y deja el de la ronda 4 como está. Ningún juez vota por su propio dibujo.
+Los jueces están en `modelos.json`, en el campo `juizes`: hoy son cuatro, dos de Claude y dos de GPT. Para usar otros jueces, registra un panel con el número de tu ronda (por ejemplo, `"9"`) y deja el de la ronda 4 como está. Ningún juez vota por su propio dibujo.
 
 Proyecto hermano, de la misma charla: [Tríada Letal](https://inematds.github.io/triade-letal/guia/es/), cuando un agente de IA puede filtrar tus datos.
 
