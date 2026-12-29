@@ -4,3 +4,4 @@
 - [x] portal: 952acfe (projetos + novidades), e37404a (EN/ES); inemabuscas 3fd610e; inemapro 88821c6
 - [ ] short da Arena: não feito (precisa protótipo aprovado pelo Nei)
 - [x] rodada 4 publicada em 28/12 (capacidades-ia aprovada 10; arena: última ressalva do kit corrigida sem nova conferência)
+- [x] rodada 5 publicada em 29/12 (low × high, 12 desenhos, 360 votos; revisor: arena 10 na conferência final, capacidades-ia 9)
