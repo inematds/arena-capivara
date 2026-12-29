@@ -128,7 +128,7 @@ To compare effort levels, put `"esforco": "low"` or `"high"` on each drawing and
 "fechadas": [5, 6, 7]
 ```
 
-To compare languages, write the prompt in `arena/prompt-en.txt` and give each drawing `"prompt": "en"` and, in `"anterior"`, the id of the drawing made in Portuguese. After the regular judging, `python3 arena/julgar.py --rodada 7 --idioma` runs the matchups between languages.
+To compare languages, write the prompt in `arena/prompt-en.txt` and give each drawing `"prompt": "en"` and, in `"anterior"`, the id of the drawing made in Portuguese. After the normal judging and before the ranking, `python3 arena/julgar.py --rodada 7 --idioma` runs the matchups between languages.
 
 The judges are listed in `modelos.json`, in the `juizes` field: today there are four, two from Claude and two from GPT. To use other judges, register a panel with your round number (for example, `"7"`) and leave the round 4 one as it is. No judge votes on its own drawing.
 

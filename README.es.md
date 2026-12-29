@@ -128,7 +128,7 @@ Para comparar esfuerzos, pon `"esforco": "low"` o `"high"` en cada dibujo y el n
 "fechadas": [5, 6, 7]
 ```
 
-Para comparar idiomas, escribe el pedido en `arena/prompt-en.txt` y pon en cada dibujo `"prompt": "en"` y, en `"anterior"`, el id del dibujo hecho en portugués. Después de la evaluación normal, `python3 arena/julgar.py --rodada 7 --idioma` hace los enfrentamientos entre los idiomas.
+Para comparar idiomas, escribe el pedido en `arena/prompt-en.txt` y pon en cada dibujo `"prompt": "en"` y, en `"anterior"`, el id del dibujo hecho en portugués. Después del juicio normal y antes del ranking, `python3 arena/julgar.py --rodada 7 --idioma` hace los enfrentamientos entre los idiomas.
 
 Los jueces están en `modelos.json`, en el campo `juizes`: hoy son cuatro, dos de Claude y dos de GPT. Para usar otros jueces, registra un panel con el número de tu ronda (por ejemplo, `"7"`) y deja el de la ronda 4 como está. Ningún juez vota por su propio dibujo.
 
